@@ -1,23 +1,21 @@
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { gsap } from '../lib/gsapSetup';
 import { SequentialText } from '../components/SequentialText';
 import { CourseSlider3D } from '../components/CourseSlider3D';
+import { Logo3D } from '../components/Logo3D';
 import {
   BookOpen,
   Sparkles,
   Code2,
-  CheckCircle2,
   ArrowLeft,
   ArrowRight,
   GraduationCap,
-  Terminal,
   Star,
   Bot,
   ClipboardCheck,
   UserCheck,
   BarChart3,
-  Wrench,
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -34,7 +32,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   const { courses, language, t } = useAuth();
   const isAr = language === 'ar';
   const pageRef = useRef<HTMLDivElement>(null);
-  const [heroBugFixed, setHeroBugFixed] = useState(false);
 
   const projectFeatures = isAr
     ? [
@@ -131,21 +128,28 @@ export const HomePage: React.FC<HomePageProps> = ({
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // 1. Hero Sequential Word-by-Word Typography + Symmetrical Left/Right Entrance
+        // 1. Hero Centered Vertical Reveal
+        gsap.fromTo(
+          '.hero-emblem-reveal',
+          { y: -22, scale: 0.9, opacity: 0 },
+          { y: 0, scale: 1, opacity: 1, duration: 0.65, ease: 'back.out(1.4)', clearProps: 'transform,opacity' }
+        );
+
         gsap.fromTo(
           '.hero-badge-reveal',
-          { x: 40, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, delay: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' }
         );
 
         gsap.fromTo(
           '.hero-seq-word',
-          { y: 26, opacity: 0 },
+          { y: 24, opacity: 0 },
           {
             y: 0,
             opacity: 1,
             duration: 0.55,
             stagger: 0.045,
+            delay: 0.15,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           }
@@ -153,65 +157,43 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         gsap.fromTo(
           '.hero-sub-word',
-          { y: 16, opacity: 0 },
+          { y: 14, opacity: 0 },
           {
             y: 0,
             opacity: 1,
             duration: 0.45,
-            stagger: 0.02,
-            delay: 0.25,
+            stagger: 0.018,
+            delay: 0.3,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
           }
         );
 
         gsap.fromTo(
+          '.hero-glassbar-reveal',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, delay: 0.42, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+
+        gsap.fromTo(
           '.hero-btn-reveal',
-          { y: 20, scale: 0.94, opacity: 0 },
+          { y: 18, scale: 0.95, opacity: 0 },
           {
             y: 0,
             scale: 1,
             opacity: 1,
             duration: 0.55,
             stagger: 0.12,
-            delay: 0.45,
+            delay: 0.5,
             ease: 'back.out(1.4)',
             clearProps: 'transform,opacity',
           }
         );
 
-        gsap.fromTo(
-          '.hero-ide-card',
-          { x: -64, opacity: 0, scale: 0.95 },
-          {
-            x: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.85,
-            delay: 0.22,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-          }
-        );
-
-        gsap.fromTo(
-          '.hero-robot-tooltip',
-          { y: 18, scale: 0.92, opacity: 0 },
-          {
-            y: 0,
-            scale: 1,
-            opacity: 1,
-            duration: 0.6,
-            delay: 0.7,
-            ease: 'back.out(1.6)',
-            clearProps: 'transform,opacity',
-          }
-        );
-
-        // 2. Hero Parallax Orbs & IDE Scrub
+        // 2. Hero Parallax Orbs Scrub
         gsap.to('.hero-orb-1', {
-          yPercent: 32,
-          xPercent: -12,
+          yPercent: 28,
+          xPercent: -10,
           ease: 'none',
           scrollTrigger: {
             trigger: '.hero-section',
@@ -222,7 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         });
 
         gsap.to('.hero-orb-2', {
-          yPercent: -28,
+          yPercent: -24,
           xPercent: 10,
           ease: 'none',
           scrollTrigger: {
@@ -230,17 +212,6 @@ export const HomePage: React.FC<HomePageProps> = ({
             start: 'top top',
             end: 'bottom top',
             scrub: 0.8,
-          },
-        });
-
-        gsap.to('.hero-parallax-ide', {
-          y: -36,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.hero-section',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.9,
           },
         });
 
@@ -430,264 +401,107 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div ref={pageRef} className="bg-[#F3F8FA] overflow-x-hidden">
-      {/* 1. Hero Section — Layered Navy Blue Gradient + Royal Gold + Interactive Editor with Robot Tooltip */}
-      <section className="hero-section relative overflow-hidden pt-12 pb-20 md:py-20 bg-navy-hero text-white border-b-4 border-[#D4AF37]">
-        <div className="hero-orb-1 absolute -top-24 right-0 w-[460px] h-[460px] bg-[#2E6E88]/30 rounded-full blur-3xl pointer-events-none" />
-        <div className="hero-orb-2 absolute -bottom-24 left-0 w-[400px] h-[400px] bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none" />
+      {/* 1. Hero Section — Centered Vertical Composition & #235367 Atmospheric Gradient Matching Reference Image */}
+      <section className="hero-section relative overflow-hidden pt-14 pb-28 sm:pt-16 sm:pb-36 bg-navy-hero text-white">
+        <div className="hero-orb-1 absolute -top-24 right-1/4 w-[480px] h-[480px] bg-[#2E6E88]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="hero-orb-2 absolute bottom-10 left-1/4 w-[400px] h-[400px] bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Hero Copy & CTAs */}
-            <div
-              className={`lg:col-span-6 space-y-6 text-center ${
-                isAr ? 'lg:text-right' : 'lg:text-left'
-              }`}
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center space-y-6">
+          {/* Top-Center 3D Animated Emblem */}
+          <div className="hero-emblem-reveal inline-flex items-center justify-center p-4 rounded-2xl bg-white/10 border border-white/25 backdrop-blur-md shadow-2xl">
+            <Logo3D size="lg" />
+          </div>
+
+          {/* Framed Subtitle Tag */}
+          <div className="hero-badge-reveal inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-[#0C242F]/40 border border-white/20 text-[#E5C158] text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-xs">
+            <span>{t('heroBadge')}</span>
+          </div>
+
+          {/* Centered Large Warm-Gold Main Headline */}
+          <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-[#F0D685] tracking-tight leading-[1.3] font-['Cairo'] text-balance max-w-4xl mx-auto drop-shadow-[0_4px_20px_rgba(0,0,0,0.22)]">
+            <SequentialText
+              text={`${t('heroHeadlineStart')} ${t('heroHeadlineEnd')}`}
+              wordClassName="hero-seq-word"
+            />
+          </h1>
+
+          {/* Centered Clean Light Subtext */}
+          <SequentialText
+            as="p"
+            text={t('heroSubtext')}
+            className="text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto font-medium"
+            wordClassName="hero-sub-word"
+          />
+
+          {/* Centered Dark-Glass Info Bar */}
+          <div className="hero-glassbar-reveal inline-flex flex-wrap items-center justify-center gap-4 sm:gap-7 px-5 sm:px-7 py-3 rounded-2xl bg-[#0B222C]/45 border border-white/15 backdrop-blur-md text-xs sm:text-sm text-white/95 shadow-lg">
+            <button
+              type="button"
+              onClick={() => setCurrentView('courses')}
+              className="flex items-center gap-2 hover:text-[#F0D685] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <div className="hero-badge-reveal inline-flex items-center gap-2 text-[#E5C158] text-xs font-bold tracking-wide">
-                <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
-                <span>{t('heroBadge')}</span>
-              </div>
+              <GraduationCap className="w-4 h-4 text-[#E5C158] shrink-0" />
+              <span>{t('badgeAccreditedCert')}</span>
+            </button>
 
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-[1.3] font-['Cairo'] text-balance">
-                <SequentialText
-                  text={t('heroHeadlineStart')}
-                  wordClassName="hero-seq-word"
-                />{' '}
-                <span className="text-[#E5C158] relative inline-block">
-                  <SequentialText
-                    text={t('heroHeadlineEnd')}
-                    wordClassName="hero-seq-word"
-                  />
-                  <svg
-                    className="absolute w-full h-3 -bottom-1 right-0 text-[#D4AF37] opacity-85"
-                    viewBox="0 0 100 20"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M0,15 Q50,0 100,15"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </h1>
+            <span className="hidden sm:inline text-white/25" aria-hidden="true">|</span>
 
-              <SequentialText
-                as="p"
-                text={t('heroSubtext')}
-                className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0"
-                wordClassName="hero-sub-word"
-              />
+            <button
+              type="button"
+              onClick={() => setCurrentView('workspace')}
+              className="flex items-center gap-2 hover:text-[#F0D685] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Code2 className="w-4 h-4 text-[#E5C158] shrink-0" />
+              <span>{t('badgeBuiltinIde')}</span>
+            </button>
 
-              {/* Gold & Transparent Outlined Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
-                <button
-                  onClick={() => setCurrentView('courses')}
-                  className="hero-btn-reveal w-full sm:w-auto px-8 py-3.5 rounded-xl btn-gold text-base flex items-center justify-center gap-2 cursor-pointer group whitespace-nowrap"
-                >
-                  <span>{t('exploreCoursesBtn')}</span>
-                  {isAr ? (
-                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1.5 transition-transform duration-300" />
-                  ) : (
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
-                  )}
-                </button>
+            <span className="hidden sm:inline text-white/25" aria-hidden="true">|</span>
 
-                <button
-                  onClick={() => setCurrentView('workspace')}
-                  className="hero-btn-reveal btn-navy-animated w-full sm:w-auto px-7 py-3.5 rounded-xl bg-transparent hover:bg-white/10 text-white font-bold text-base border border-white/40 hover:border-[#D4AF37] backdrop-blur-xs flex items-center justify-center gap-2 cursor-pointer group whitespace-nowrap"
-                >
-                  <Code2 className="w-5 h-5 text-[#E5C158] group-hover:rotate-12 transition-transform duration-300" />
-                  <span>{t('startFreeBtn')}</span>
-                </button>
-              </div>
+            <button
+              type="button"
+              onClick={() => setCurrentView('ai-tutor')}
+              className="flex items-center gap-2 hover:text-[#F0D685] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Bot className="w-4 h-4 text-[#E5C158] shrink-0" />
+              <span>{t('badgeSmartTutor')}</span>
+            </button>
+          </div>
 
-              {/* Trust Indicators */}
-              <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-300">
-                <div className="hero-btn-reveal flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
-                  <span>{t('badgeBuiltinIde')}</span>
-                </div>
-                <div className="hero-btn-reveal flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
-                  <span>{t('badgeSmartTutor')}</span>
-                </div>
-                <div className="hero-btn-reveal flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
-                  <span>{t('badgeAccreditedCert')}</span>
-                </div>
-              </div>
-            </div>
+          {/* Centered Dual Action Buttons (Gold Primary + Dark-Glass Outlined) */}
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <button
+              type="button"
+              onClick={() => setCurrentView('courses')}
+              className="hero-btn-reveal px-7 py-3.5 rounded-xl btn-gold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer group whitespace-nowrap"
+            >
+              <span>{t('exploreCoursesBtn')}</span>
+              {isAr ? (
+                <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
+              ) : (
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
+              )}
+            </button>
 
-            {/* Interactive Hero Editor + Live Preview + Bottom Robot Tooltip */}
-            <div className="lg:col-span-6 relative hero-parallax-ide">
-              <div className="hero-ide-card relative mx-auto max-w-xl lg:max-w-none pb-8 sm:pb-6">
-                <div className="rounded-2xl bg-[#0D222B] p-4 sm:p-5 shadow-2xl border-2 border-[#D4AF37]/55 text-white relative">
-                  {/* Editor Chrome */}
-                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-xs">
-                    <div className="flex items-center gap-1.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-300/80" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-sky-400/80" />
-                    </div>
-                    <div className="text-slate-300 font-mono text-[11px] flex items-center gap-1.5">
-                      <Terminal className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      <span>index.html · app.js</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setCurrentView('workspace')}
-                      className="text-[10px] bg-[#D4AF37] text-[#0F2630] px-2.5 py-0.5 rounded font-extrabold hover:brightness-110 transition cursor-pointer"
-                    >
-                      LIVE IDE
-                    </button>
-                  </div>
-
-                  {/* Interactive Code Snippet */}
-                  <div
-                    className="font-mono text-xs text-left leading-relaxed text-slate-300 pb-3 space-y-0.5"
-                    dir="ltr"
-                  >
-                    <div className="text-slate-400">
-                      &lt;<span className="text-sky-300">h2</span>{' '}
-                      <span className="text-amber-200">id</span>=
-                      <span className="text-emerald-300">"title"</span>&gt;مرحباً بك في منصة التعليم&lt;/
-                      <span className="text-sky-300">h2</span>&gt;
-                    </div>
-                    <div
-                      className={`px-2 py-0.5 rounded transition-colors ${
-                        heroBugFixed
-                          ? 'bg-emerald-500/15 border border-emerald-400/35'
-                          : 'bg-red-500/20 border border-red-400/45'
-                      }`}
-                    >
-                      <span className="text-[#E5C158]">const</span> box ={' '}
-                      <span
-                        className={
-                          heroBugFixed
-                            ? 'text-emerald-300 font-bold'
-                            : 'text-red-300 underline decoration-wavy font-bold'
-                        }
-                      >
-                        {heroBugFixed ? 'document' : 'documnt'}
-                      </span>
-                      .<span className="text-sky-300">querySelector</span>(
-                      <span className="text-amber-300">'#title'</span>);
-                    </div>
-                    <div>
-                      box.<span className="text-sky-300">style</span>.color ={' '}
-                      <span className="text-emerald-300">'#D4AF37'</span>;
-                    </div>
-                  </div>
-
-                  {/* Embedded Live Output Preview */}
-                  <div
-                    className={`mt-2 p-3.5 bg-white text-[#142F3A] rounded-xl ${
-                      isAr ? 'text-right' : 'text-left'
-                    }`}
-                  >
-                    <div className="flex justify-between items-center mb-2 text-[11px] text-[#4C6B78]">
-                      <span className="font-bold text-[#235367]">
-                        {isAr ? 'المعاينة المباشرة للنتيجة' : 'Live Rendered Preview'}
-                      </span>
-                      <span className="text-[11px] font-mono text-[#235367]">
-                        {heroBugFixed ? '200 OK' : 'Syntax Warning'}
-                      </span>
-                    </div>
-                    <div className="bg-[#F3F8FA] border border-[#C9DCE3] p-3 rounded-lg flex items-center justify-between gap-3">
-                      <div
-                        className={`text-xs sm:text-sm font-bold ${
-                          heroBugFixed ? 'text-[#B58E24]' : 'text-[#235367]'
-                        }`}
-                      >
-                        {heroBugFixed
-                          ? isAr
-                            ? 'مرحباً بك في منصة التعليم — تم تشغيل الكود بنجاح!'
-                            : 'Welcome to the Platform — Code Executed Cleanly!'
-                          : isAr
-                          ? 'ReferenceError: documnt is not defined'
-                          : 'ReferenceError: documnt is not defined'}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setHeroBugFixed((prev) => !prev)}
-                        className="px-2.5 py-1 rounded-lg bg-[#235367] text-[#E5C158] text-[11px] font-bold hover:bg-[#235367] transition cursor-pointer shrink-0 whitespace-nowrap"
-                      >
-                        {heroBugFixed
-                          ? isAr
-                            ? 'إعادة الخطأ'
-                            : 'Reset Demo'
-                          : isAr
-                          ? 'تصحيح'
-                          : 'Fix'}
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Bottom Small Robot Icon + Speech Bubble Tooltip */}
-                  <div
-                    className={`hero-robot-tooltip mt-4 flex items-end gap-3 ${
-                      isAr ? 'flex-row' : 'flex-row'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setHeroBugFixed((prev) => !prev)}
-                      className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#ECCB62] to-[#B38A1F] text-[#0B1E26] flex items-center justify-center shadow-lg border-2 border-white/60 shrink-0 hover:scale-105 transition-transform cursor-pointer"
-                      aria-label={isAr ? 'المساعد الذكي' : 'Smart AI Assistant'}
-                    >
-                      <Bot className="w-6 h-6" />
-                    </button>
-
-                    <div className="relative flex-1 bg-white text-[#235367] px-4 py-3 rounded-2xl shadow-xl border border-[#D4AF37]/70 text-xs leading-relaxed">
-                      <div
-                        className={`w-3 h-3 bg-white border-b border-[#D4AF37]/70 rotate-45 absolute bottom-3 ${
-                          isAr ? '-right-1.5 border-r' : '-left-1.5 border-l'
-                        }`}
-                      />
-                      <p className="font-bold text-[#235367]">
-                        {heroBugFixed
-                          ? isAr
-                            ? 'المساعد الذكي: تم تصحيح الخطأ (documnt ← document) بنجاح! يمكنك متابعة البرمجة في المحرر الكامل.'
-                            : 'Smart AI: Fixed (documnt → document) cleanly! Ready to continue in the full IDE.'
-                          : isAr
-                          ? 'المساعد الذكي: لقد اكتشفت خطأ في الكود، هل أساعدك في تصحيحه؟'
-                          : 'Smart AI: I detected an error in your code—would you like help fixing it?'}
-                      </p>
-                      <div className="mt-2 flex flex-wrap items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setHeroBugFixed((prev) => !prev)}
-                          className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#9A7418] hover:text-[#235367] cursor-pointer transition-colors"
-                        >
-                          <Wrench className="w-3.5 h-3.5" />
-                          <span>
-                            {heroBugFixed
-                              ? isAr
-                                ? 'عرض الخطأ مجدداً'
-                                : 'Show bug again'
-                              : isAr
-                              ? 'نعم، ساعدني في تصحيحه'
-                              : 'Yes, help me fix it'}
-                          </span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setCurrentView('ai-tutor')}
-                          className="text-[11px] font-bold text-[#235367] hover:underline cursor-pointer"
-                        >
-                          {isAr ? 'فتح المساعد الذكي الكامل' : 'Open Full AI Tutor'}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => setCurrentView('workspace')}
+              className="hero-btn-reveal btn-navy-animated px-7 py-3.5 rounded-xl bg-[#0F2C38]/55 hover:bg-[#163C4B]/75 text-white font-bold text-sm sm:text-base border border-white/25 hover:border-[#E5C158]/70 backdrop-blur-md flex items-center justify-center gap-2 cursor-pointer group whitespace-nowrap shadow-lg"
+            >
+              <Code2 className="w-5 h-5 text-[#E5C158] group-hover:rotate-12 transition-transform duration-300" />
+              <span>{t('startFreeBtn')}</span>
+            </button>
           </div>
         </div>
+
+        {/* Smooth Bottom Mist Fade Transitioning into Page Background */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-24 sm:h-32 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(to top, #F3F8FA 0%, rgba(243, 248, 250, 0.72) 42%, rgba(243, 248, 250, 0) 100%)',
+          }}
+        />
       </section>
 
       {/* 2. Features Section (6 Verbatim Project Form Components) Directly Below Hero */}

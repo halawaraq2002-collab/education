@@ -268,6 +268,14 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
   const [isTheoryFullscreen, setIsTheoryFullscreen] = useState(false);
 
   useEffect(() => {
+    if (initialCourseId) setSelectedCourseId(initialCourseId);
+  }, [initialCourseId]);
+
+  useEffect(() => {
+    if (initialLessonId) setSelectedLessonId(initialLessonId);
+  }, [initialLessonId]);
+
+  useEffect(() => {
     if (initialOpenAi) {
       setIsAiOpen(true);
     }
@@ -525,7 +533,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
   );
 
   return (
-    <div className="flex flex-col h-[calc(100vh-80px)] bg-[#F3F8FA] overflow-hidden select-none">
+    <div className="flex flex-col min-h-[calc(100vh-76px)] lg:h-[calc(100vh-76px)] bg-[#F3F8FA] lg:overflow-hidden">
       {/* Workspace Top Toolbar */}
       <div className="bg-white border-b border-[#C9DCE3] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-10">
         {/* Left: Navigation & Lesson title */}
@@ -648,12 +656,12 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
       </div>
 
       {/* Main Classroom Body */}
-      <div className="flex-1 flex overflow-hidden relative">
+      <div className="flex-1 flex flex-col sm:flex-row overflow-hidden relative">
         {isSidebarOpen && (
           <aside
             ref={sidebarRef}
             data-lenis-prevent
-            className="w-full sm:w-80 md:w-96 bg-white border-l rtl:border-l ltr:border-r border-[#C9DCE3] flex flex-col shrink-0 overflow-y-auto p-5 space-y-5 text-start z-10 shadow-xs"
+            className="w-full max-h-[38vh] sm:max-h-none sm:w-80 md:w-96 bg-white border-b sm:border-b-0 sm:border-l rtl:sm:border-l ltr:sm:border-r border-[#C9DCE3] flex flex-col shrink-0 overflow-y-auto p-5 space-y-5 text-start z-10 shadow-xs"
           >
             <div className="space-y-1 pb-3 border-b border-[#E6EEF7] select-text">
               <span className="text-[11px] font-bold text-[#9A7418] uppercase tracking-wider block">

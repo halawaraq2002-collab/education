@@ -130,7 +130,11 @@
 }
 
 .bg-navy-hero {
-  background-image: linear-gradient(135deg, #0B1E26 0%, #153442 36%, #235367 72%, #2F708A 100%);
+  background-color: #0E2B38;
+  background-image:
+    radial-gradient(ellipse 75% 65% at 72% 28%, rgba(46, 110, 136, 0.48) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 22% 72%, rgba(20, 62, 80, 0.65) 0%, transparent 70%),
+    linear-gradient(135deg, #0B232E 0%, #153A4A 42%, #235367 78%, #285E74 100%);
 }
 
 .bg-navy-footer {
