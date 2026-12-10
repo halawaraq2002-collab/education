@@ -2,6 +2,7 @@ import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Course } from '../types';
 import { gsap } from '../lib/gsapSetup';
+import { SequentialText } from '../components/SequentialText';
 import {
   Users,
   BookOpen,
@@ -74,17 +75,62 @@ export const AdminDashboardPage: React.FC = () => {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         gsap.fromTo(
-          '.admin-reveal',
-          { y: 20, opacity: 0 },
+          '.admin-header-right',
+          { x: 48, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+
+        gsap.fromTo(
+          '.admin-seq-word',
+          { y: 18, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.5,
-            stagger: 0.06,
-            ease: 'power3.out',
+            duration: 0.45,
+            stagger: 0.04,
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
           }
         );
+
+        gsap.utils.toArray<HTMLElement>('.admin-kpi-card').forEach((card, idx) => {
+          const fromX = idx % 2 === 0 ? 44 : -44;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: 16, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              delay: idx * 0.06,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        });
+
+        gsap.utils.toArray<HTMLElement>('.admin-course-card').forEach((card, idx) => {
+          const fromX = idx % 2 === 0 ? 46 : -46;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: 16, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              delay: (idx % 3) * 0.07,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                once: true,
+              },
+            }
+          );
+        });
       }, pageRef);
       return () => ctx.revert();
     });
@@ -223,16 +269,18 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10">
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Admin Header */}
-        <div className="admin-reveal bg-gradient-to-r from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white p-6 sm:p-8 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-start">
+        <div className="admin-header-right bg-navy-hero text-white p-6 sm:p-8 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-start">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-bold">
               <ShieldCheck className="w-4 h-4" />
               <span>{t('adminDeanshipTag')}</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">{t('adminPageTitle')}</h1>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+              <SequentialText text={t('adminPageTitle')} wordClassName="admin-seq-word" />
+            </h1>
             <p className="text-xs sm:text-sm text-slate-200">{t('adminPageSub')}</p>
             <div className="text-[11px] font-mono text-[#E5C158] pt-1">
               {language === 'ar' ? 'المشرف المسؤول:' : 'Active Admin:'}{' '}
@@ -243,9 +291,9 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
             <button
               onClick={() => setIsAddCourseOpen(true)}
-              className="px-4 py-2.5 rounded-xl btn-gold text-xs flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl btn-gold group text-xs flex items-center gap-2 cursor-pointer"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
               <span>{t('addNewCourseBtn')}</span>
             </button>
 
@@ -258,7 +306,7 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* 4 Statistics KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="admin-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
             <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiTotalStudents')}</span>
             <div className="text-2xl font-black text-[#0F274A] mt-1">12,540</div>
             <span className="text-[11px] text-[#1D4680] font-semibold mt-1 block">
@@ -266,7 +314,7 @@ export const AdminDashboardPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="admin-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
             <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiActiveCourses')}</span>
             <div className="text-2xl font-black text-[#162235] mt-1">
               {courses.length} {language === 'ar' ? 'مسارات معتمدة' : 'Certified Tracks'}
@@ -277,7 +325,7 @@ export const AdminDashboardPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="admin-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
             <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiAvgGpa')}</span>
             <div className="text-2xl font-black text-[#9A7418] mt-1">3.78 / 4.0</div>
             <span className="text-[11px] text-[#9A7418] font-semibold mt-1 block">
@@ -285,7 +333,7 @@ export const AdminDashboardPage: React.FC = () => {
             </span>
           </div>
 
-          <div className="admin-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
             <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiCapstoneRate')}</span>
             <div className="text-2xl font-black text-[#0F274A] mt-1">94.2%</div>
             <span className="text-[11px] text-[#1D4680] font-semibold mt-1 block">
@@ -298,7 +346,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="flex border-b border-[#D3DFEE] bg-white p-2 rounded-2xl gap-2 overflow-x-auto text-xs font-bold shadow-2xs">
           <button
             onClick={() => setActiveTab('courses')}
-            className={`px-5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'courses'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
                 : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
@@ -312,7 +360,7 @@ export const AdminDashboardPage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('students')}
-            className={`px-5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'students'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
                 : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
@@ -326,7 +374,7 @@ export const AdminDashboardPage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('quizzes')}
-            className={`px-5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'quizzes'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
                 : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
@@ -338,7 +386,7 @@ export const AdminDashboardPage: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('analytics')}
-            className={`px-5 py-2.5 rounded-xl transition-all cursor-pointer flex items-center gap-2 ${
+            className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'analytics'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
                 : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
@@ -368,9 +416,9 @@ export const AdminDashboardPage: React.FC = () => {
 
               <button
                 onClick={() => setIsAddCourseOpen(true)}
-                className="px-4 py-2 rounded-xl btn-gold text-xs flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 rounded-xl btn-gold group text-xs flex items-center gap-2 cursor-pointer"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-4 h-4 transition-transform duration-300 group-hover:rotate-90" />
                 <span>{t('addNewCourseBtn')}</span>
               </button>
             </div>
@@ -385,16 +433,18 @@ export const AdminDashboardPage: React.FC = () => {
                 return (
                   <div
                     key={c.id}
-                    className="admin-reveal p-4 rounded-2xl border border-[#D3DFEE] bg-[#F5F8FC]/60 flex flex-col justify-between space-y-3 group hover:border-[#0F274A]/50 transition-all text-start"
+                    className="admin-course-card p-4 rounded-2xl border border-[#D3DFEE] bg-[#F5F8FC]/60 flex flex-col justify-between space-y-3 group hover:border-[#0F274A]/50 transition-all text-start"
                   >
                     {c.imageUrl && (
-                      <div className="w-full h-36 rounded-xl overflow-hidden bg-slate-100 border border-[#D3DFEE] relative">
+                      <div className="w-full h-36 rounded-xl navy-media-frame border border-[#D3DFEE]">
                         <img
                           src={c.imageUrl}
                           alt={titleDisplay}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full object-cover navy-media-img group-hover:scale-105 transition-transform duration-500"
                         />
-                        <span className="absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/95 text-[#0F274A] shadow-xs backdrop-blur-xs">
+                        <div className="navy-media-grade" />
+                        <div className="navy-media-scrim" />
+                        <span className="absolute top-2 right-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/95 text-[#0F274A] shadow-xs backdrop-blur-xs">
                           {c.category}
                         </span>
                       </div>
@@ -461,7 +511,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <thead>
                   <tr className="border-b border-[#D3DFEE] text-[#0F274A] bg-[#F5F8FC]">
                     <th className="p-3.5 font-bold">{t('colStudentName')}</th>
-                    <th className="p-3.5 font-bold">{t('colAcademicId')}</th>
+                    <th className="p-3.5 font-bold">{language === 'ar' ? 'المعرف' : 'ID'}</th>
                     <th className="p-3.5 font-bold">{t('colEnrolledCourse')}</th>
                     <th className="p-3.5 font-bold">{t('colProgress')}</th>
                     <th className="p-3.5 font-bold">{t('colGpa')}</th>

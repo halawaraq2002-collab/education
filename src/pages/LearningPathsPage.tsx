@@ -1,6 +1,7 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { gsap, ScrollTrigger } from '../lib/gsapSetup';
+import { SequentialText } from '../components/SequentialText';
 import {
   Milestone,
   ArrowLeft,
@@ -239,19 +240,36 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         gsap.fromTo(
-          '.track-pillar-card',
-          { y: 24, opacity: 0 },
+          '.paths-seq-word',
+          { y: 18, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.55,
-            stagger: 0.1,
-            ease: 'power3.out',
+            duration: 0.45,
+            stagger: 0.04,
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
           }
         );
 
-        // Timeline line progress scrub
+        document.querySelectorAll<HTMLElement>('.track-pillar-card').forEach((card, idx) => {
+          const fromX = idx === 0 ? 50 : idx === 2 ? -50 : 0;
+          const fromY = idx === 1 ? 30 : 0;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: fromY, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              delay: idx * 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        });
+
         gsap.fromTo(
           '.timeline-progress-line',
           { scaleY: 0, transformOrigin: 'top center' },
@@ -267,14 +285,15 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
           }
         );
 
-        document.querySelectorAll<HTMLElement>('.timeline-step-item').forEach((item) => {
+        document.querySelectorAll<HTMLElement>('.timeline-step-item').forEach((item, idx) => {
+          const fromX = idx % 2 === 0 ? 52 : -52;
           gsap.fromTo(
             item,
-            { y: 32, opacity: 0 },
+            { x: fromX, opacity: 0 },
             {
-              y: 0,
+              x: 0,
               opacity: 1,
-              duration: 0.6,
+              duration: 0.68,
               ease: 'power3.out',
               clearProps: 'transform,opacity',
               scrollTrigger: {
@@ -293,13 +312,12 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
   }, [activeTrackTab]);
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-12">
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-12 overflow-x-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Back Button */}
         <div>
           <button
             onClick={() => setCurrentView('home')}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F274A] hover:text-[#1D4680] bg-white px-4 py-2.5 rounded-xl border border-[#D3DFEE] shadow-xs hover:shadow-sm hover:border-[#0F274A]/50 transition-all cursor-pointer group"
+            className="btn-navy-animated inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F274A] hover:text-[#1D4680] bg-white px-4 py-2.5 rounded-xl border border-[#D3DFEE] shadow-xs hover:border-[#0F274A]/50 cursor-pointer group"
           >
             {isAr ? (
               <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#0F274A]" />
@@ -310,8 +328,7 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
           </button>
         </div>
 
-        {/* Header */}
-        <div className="bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white p-8 sm:p-10 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg text-center space-y-4">
+        <div className="bg-navy-hero text-white p-8 sm:p-10 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-bold">
             <Milestone className="w-4 h-4 text-[#D4AF37]" />
             <span>
@@ -319,18 +336,27 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
             </span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-white font-['Cairo']">
-            {isAr
-              ? 'خارطة الطريق: من الصفر إلى إطلاق موقع حقيقي متكامل'
-              : 'Roadmap: From Zero to a Live, Deployed Web Application'}
+            <SequentialText
+              text={
+                isAr
+                  ? 'خارطة الطريق: من الصفر إلى إطلاق موقع حقيقي متكامل'
+                  : 'Roadmap: From Zero to a Live, Deployed Web Application'
+              }
+              wordClassName="paths-seq-word"
+            />
           </h1>
-          <p className="text-xs sm:text-sm text-slate-200 max-w-3xl mx-auto leading-relaxed">
-            {isAr
-              ? 'رحلة تعليمية عملية منظمة في 11 مستوى و 3 مسارات رئيسية، لا تكتفي بتقديم المعلومات النظرية بل تتضمن تطبيقات عملية واختبارات ومشروعاً تطبيقياً في نهاية كل مرحلة.'
-              : 'A structured learning path spanning 11 progressive levels across 3 core tracks, culminating in hands-on projects and a live deployed website.'}
-          </p>
+          <SequentialText
+            as="p"
+            text={
+              isAr
+                ? 'رحلة تعليمية عملية منظمة في 11 مستوى و 3 مسارات رئيسية، لا تكتفي بتقديم المعلومات النظرية بل تتضمن تطبيقات عملية واختبارات ومشروعاً تطبيقياً في نهاية كل مرحلة.'
+                : 'A structured learning path spanning 11 progressive levels across 3 core tracks, culminating in hands-on projects and a live deployed website.'
+            }
+            className="text-xs sm:text-sm text-slate-200 max-w-3xl mx-auto leading-relaxed"
+            wordClassName="paths-seq-word"
+          />
         </div>
 
-        {/* 3 Main Tracks Presentation Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {tracks.map((tr) => {
             const Icon = tr.icon;
@@ -381,7 +407,6 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
           })}
         </div>
 
-        {/* Filter Indicator */}
         <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#D3DFEE] shadow-2xs">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#162235]">
@@ -403,7 +428,7 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
               <button
                 key={tab}
                 onClick={() => setActiveTrackTab(tab)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                className={`btn-navy-animated px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                   activeTrackTab === tab
                     ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white'
                     : 'bg-[#EAF0F8] text-[#0F274A] hover:bg-[#D3DFEE]'
@@ -418,7 +443,6 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
           </div>
         </div>
 
-        {/* Timeline Path 11 Steps with Animated GSAP Progress Line */}
         <div className="timeline-container space-y-6 relative before:absolute before:inset-0 rtl:before:right-6 rtl:md:before:right-8 ltr:before:left-6 ltr:md:before:left-8 before:w-0.5 before:bg-[#D3DFEE]">
           <div
             aria-hidden="true"
@@ -430,12 +454,10 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
               key={st.step}
               className="timeline-step-item relative flex items-start gap-5 rtl:pr-2 rtl:md:pr-4 ltr:pl-2 ltr:md:pl-4 group"
             >
-              {/* Step Number Circle */}
               <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] border-2 border-[#D4AF37] text-[#E5C158] flex items-center justify-center font-black text-sm md:text-base shrink-0 z-10 shadow-md shadow-[#0F274A]/25 group-hover:scale-110 transition-transform">
                 {st.step}
               </div>
 
-              {/* Step Card */}
               <div className="flex-1 bg-white p-6 sm:p-7 rounded-3xl border border-[#D3DFEE] shadow-xs hover:shadow-lg transition-all space-y-4 text-start">
                 <div className="flex flex-wrap justify-between items-center gap-2">
                   <div className="flex items-center gap-2">
@@ -465,7 +487,6 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
                   {isAr ? st.descriptionAr : st.descriptionEn}
                 </p>
 
-                {/* Practical Project Highlight */}
                 <div className="p-3.5 bg-[#F5F8FC] rounded-2xl border border-[#D4AF37]/40 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F274A]">
                     <Sparkles className="w-4 h-4 text-[#D4AF37]" />
@@ -488,7 +509,7 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
                   </button>
                   <button
                     onClick={() => setCurrentView('workspace')}
-                    className="px-4 py-2.5 rounded-xl border border-[#0F274A]/30 hover:bg-[#EAF0F8] text-xs font-bold text-[#0F274A] cursor-pointer flex items-center gap-1.5 transition-colors"
+                    className="btn-navy-animated px-4 py-2.5 rounded-xl border border-[#0F274A]/30 hover:bg-[#EAF0F8] text-xs font-bold text-[#0F274A] cursor-pointer flex items-center gap-1.5"
                   >
                     <Play className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>{isAr ? 'تطبيق في المحرر التفاعلي' : 'Practice in Code IDE'}</span>

@@ -3,6 +3,7 @@ import { badgesList } from '../data/coursesData';
 import { Badge } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { gsap } from '../lib/gsapSetup';
+import { SequentialText } from '../components/SequentialText';
 import {
   Award,
   BookOpen,
@@ -34,17 +35,96 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         gsap.fromTo(
-          '.dash-card-reveal',
-          { y: 22, opacity: 0 },
+          '.dash-hero-right',
+          { x: 48, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+
+        gsap.fromTo(
+          '.dash-seq-word',
+          { y: 18, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'power3.out',
+            duration: 0.45,
+            stagger: 0.04,
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
           }
         );
+
+        gsap.utils.toArray<HTMLElement>('.dash-kpi-card').forEach((card, idx) => {
+          const fromX = idx % 2 === 0 ? 44 : -44;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: 16, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              delay: idx * 0.07,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          );
+        });
+
+        gsap.fromTo(
+          '.dash-col-right',
+          { x: 52, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.dash-col-right',
+              start: 'top 90%',
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.dash-col-left',
+          { x: -52, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.dash-col-left',
+              start: 'top 90%',
+              once: true,
+            },
+          }
+        );
+
+        gsap.utils.toArray<HTMLElement>('.dash-badge-card').forEach((badge, idx) => {
+          const fromX = idx % 2 === 0 ? 36 : -36;
+          gsap.fromTo(
+            badge,
+            { x: fromX, y: 14, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.55,
+              delay: (idx % 5) * 0.05,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: badge,
+                start: 'top 93%',
+                once: true,
+              },
+            }
+          );
+        });
       }, pageRef);
       return () => ctx.revert();
     });
@@ -55,8 +135,6 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
     uid: 'guest',
     displayName: isAr ? 'أحمد بن عبد الرحمن' : 'Ahmed Al-Mansour',
     email: 'student@platform.edu',
-    academicId: 'CS-2026-8841',
-    university: 'منصة تطوير الويب',
     role: 'student' as const,
     enrolledCourseIds: ['html-fundamentals', 'css-responsive', 'javascript-programming'],
     completedLessonIds: ['html-1'],
@@ -102,11 +180,11 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
   const maxHours = Math.max(...weeklyActivity.map((d) => d.hours));
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10">
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Welcome Banner */}
         <div
-          className={`dash-card-reveal bg-gradient-to-r from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white rounded-3xl border-b-4 border-[#D4AF37] shadow-lg p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+          className={`dash-hero-right bg-navy-hero text-white rounded-3xl border-b-4 border-[#D4AF37] shadow-lg p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
             isAr ? 'text-right' : 'text-left'
           }`}
         >
@@ -117,19 +195,17 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-xl sm:text-2xl font-extrabold text-white">
-                  {t('welcomeStudentPrefix')} {profile.displayName}
+                  <SequentialText
+                    text={`${t('welcomeStudentPrefix')} ${profile.displayName}`}
+                    wordClassName="dash-seq-word"
+                  />
                 </h1>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-[#E5C158] border border-[#D4AF37]/40">
                   {t('regularStudentBadge')}
                 </span>
               </div>
               <p className="text-xs text-slate-200 mt-1 flex flex-wrap items-center gap-3">
-                <span>
-                  {t('academicIdPrefix')}{' '}
-                  <strong className="font-mono text-[#E5C158]">
-                    {profile.academicId || 'CS-2026-8841'}
-                  </strong>
-                </span>
+                <span className="font-semibold text-[#E5C158]">{t('personalAccountLabel')}</span>
                 <span>•</span>
                 <span>{profile.email}</span>
               </p>
@@ -149,7 +225,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 
         {/* 4 Overview Statistics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
               <span className="text-xs font-semibold text-[#5B6B82]">
                 {t('overallProgressCard')}
@@ -167,7 +243,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             </div>
           </div>
 
-          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
               <span className="text-xs font-semibold text-[#5B6B82]">
                 {t('enrolledCoursesCard')}
@@ -183,7 +259,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             <p className="text-[11px] text-[#5B6B82] mt-2">{t('activeSpecializedTracks')}</p>
           </div>
 
-          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
               <span className="text-xs font-semibold text-[#5B6B82]">
                 {t('completedLessonsCard')}
@@ -199,7 +275,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             <p className="text-[11px] text-[#5B6B82] mt-2">{t('successfullyApplied')}</p>
           </div>
 
-          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
               <span className="text-xs font-semibold text-[#5B6B82]">
                 {t('pointsAndBadgesCard')}
@@ -220,7 +296,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 
         {/* Middle Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="dash-card-reveal lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
+          <div className="dash-col-right lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
             <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
               <h2 className="text-lg font-bold text-[#0F274A] flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-[#D4AF37]" />
@@ -293,14 +369,14 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                               course.modules?.[0]?.lessons?.[0]?.id || 'html-1';
                             onStartLesson(course.id, firstIncomplete);
                           }}
-                          className="px-4 py-2 rounded-xl btn-gold text-xs flex items-center gap-1.5 cursor-pointer"
+                          className="px-4 py-2 rounded-xl btn-gold group text-xs flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Play className="w-3.5 h-3.5 fill-[#07152B]" />
+                          <Play className="w-3.5 h-3.5 fill-[#07152B] transition-transform duration-300 group-hover:scale-110" />
                           <span>{t('continueBtn')}</span>
                         </button>
                         <button
                           onClick={() => onSelectCourse(course.id)}
-                          className="px-3 py-2 rounded-xl border border-[#D3DFEE] hover:bg-white text-xs font-bold text-[#0F274A] cursor-pointer"
+                          className="px-3 py-2 rounded-xl border border-[#D3DFEE] bg-white btn-navy-animated text-xs font-bold text-[#0F274A] cursor-pointer"
                         >
                           {t('detailsBtn')}
                         </button>
@@ -312,7 +388,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             </div>
           </div>
 
-          <div className="dash-card-reveal lg:col-span-4 space-y-6">
+          <div className="dash-col-left lg:col-span-4 space-y-6">
             {/* Weekly Activity Bar Chart */}
             <div className="bg-white p-6 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-4">
               <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
@@ -379,7 +455,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
         </div>
 
         {/* Badges Section */}
-        <div className="dash-card-reveal bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
+        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
           <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
             <div>
               <h2 className="text-lg font-bold text-[#0F274A] flex items-center gap-2">
@@ -397,7 +473,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
               return (
                 <div
                   key={badge.id}
-                  className={`p-4 rounded-2xl border text-center transition-all flex flex-col items-center justify-between ${
+                  className={`dash-badge-card p-4 rounded-2xl border text-center transition-all flex flex-col items-center justify-between ${
                     isUnlocked
                       ? 'bg-gradient-to-b from-[#FBF6E6] to-white border-[#D4AF37]/60 shadow-xs'
                       : 'bg-slate-50 border-slate-200 opacity-40 grayscale'

@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { gsap } from '../lib/gsapSetup';
+import { SequentialText } from '../components/SequentialText';
 import {
   BookOpen,
   Sparkles,
@@ -33,35 +34,70 @@ export const HomePage: React.FC<HomePageProps> = ({
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // 1. Hero Entrance Stagger
+        // 1. Hero Sequential Word-by-Word Typography + Symmetrical Left/Right Entrance
         gsap.fromTo(
-          '.hero-stagger',
+          '.hero-badge-reveal',
+          { x: 40, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+
+        gsap.fromTo(
+          '.hero-seq-word',
           { y: 26, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
-            stagger: 0.09,
+            duration: 0.55,
+            stagger: 0.045,
             ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        gsap.fromTo(
+          '.hero-sub-word',
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.02,
+            delay: 0.25,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        gsap.fromTo(
+          '.hero-btn-reveal',
+          { y: 20, scale: 0.94, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.12,
+            delay: 0.45,
+            ease: 'back.out(1.4)',
             clearProps: 'transform,opacity',
           }
         );
 
         gsap.fromTo(
           '.hero-ide-card',
-          { y: 36, opacity: 0, scale: 0.96 },
+          { x: -64, opacity: 0, scale: 0.95 },
           {
-            y: 0,
+            x: 0,
             opacity: 1,
             scale: 1,
             duration: 0.85,
-            delay: 0.2,
+            delay: 0.22,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           }
         );
 
-        // 2. Hero Parallax Orbs & IDE Card Scrub
+        // 2. Hero Parallax Orbs & IDE Scrub
         gsap.to('.hero-orb-1', {
           yPercent: 32,
           xPercent: -12,
@@ -97,24 +133,27 @@ export const HomePage: React.FC<HomePageProps> = ({
           },
         });
 
-        // 3. Stats Counter & Reveal
-        gsap.fromTo(
-          '.stat-card',
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.6,
-            stagger: 0.08,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: '.stats-section',
-              start: 'top 86%',
-              once: true,
-            },
-          }
-        );
+        // 3. Stats Strip — Alternating Right / Left Slide + Counter
+        document.querySelectorAll<HTMLElement>('.stat-card').forEach((card, idx) => {
+          const fromX = idx % 2 === 0 ? 48 : -48;
+          gsap.fromTo(
+            card,
+            { x: fromX, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.65,
+              delay: idx * 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.stats-section',
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
 
         document.querySelectorAll<HTMLElement>('.gsap-counter').forEach((el) => {
           const target = Number(el.dataset.target || '0');
@@ -135,43 +174,75 @@ export const HomePage: React.FC<HomePageProps> = ({
           });
         });
 
-        // 4. Core Pillars Stagger
-        gsap.fromTo(
-          '.pillar-card',
-          { y: 30, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: '.pillars-grid',
-              start: 'top 86%',
-              once: true,
-            },
-          }
-        );
+        // 4. Sequential Section Headings & Descriptions
+        document.querySelectorAll<HTMLElement>('.seq-section-header').forEach((header) => {
+          const words = header.querySelectorAll('.section-seq-word');
+          if (!words.length) return;
+          gsap.fromTo(
+            words,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.45,
+              stagger: 0.04,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: header,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
 
-        // 5. Course Cards ScrollTrigger Stagger + Header Image Parallax
-        gsap.fromTo(
-          '.course-card',
-          { y: 34, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.1,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: '.courses-grid',
-              start: 'top 85%',
-              once: true,
-            },
-          }
-        );
+        // 5. Core Pillars — Harmonious Right, Center, Left Entrance
+        document.querySelectorAll<HTMLElement>('.pillar-card').forEach((card, idx) => {
+          const fromX = idx === 0 ? 55 : idx === 2 ? -55 : 0;
+          const fromY = idx === 1 ? 36 : 0;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: fromY, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: idx * 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.pillars-grid',
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        // 6. Course Cards — Alternating Right / Left Slide + Parallax Image
+        document.querySelectorAll<HTMLElement>('.course-card').forEach((card, idx) => {
+          const fromX = idx % 2 === 0 ? 52 : -52;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: 20, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: (idx % 3) * 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          );
+        });
 
         document.querySelectorAll<HTMLElement>('.parallax-img').forEach((img) => {
           gsap.fromTo(
@@ -191,33 +262,56 @@ export const HomePage: React.FC<HomePageProps> = ({
           );
         });
 
-        // 6. Why Choose Us Stagger
+        // 7. Why Choose Us — Alternating Right / Center / Left
+        document.querySelectorAll<HTMLElement>('.feature-card').forEach((card, idx) => {
+          const fromX = idx === 0 ? 56 : idx === 2 ? -56 : 0;
+          const fromY = idx === 1 ? 36 : 0;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: fromY, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: idx * 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.features-grid',
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        });
+
+        // 8. AI Banner — Text From Right, CTA From Left + Parallax Orb
         gsap.fromTo(
-          '.feature-card',
-          { y: 28, opacity: 0 },
+          '.ai-banner-text',
+          { x: 56, opacity: 0 },
           {
-            y: 0,
+            x: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.12,
+            duration: 0.75,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
-              trigger: '.features-grid',
+              trigger: '.ai-banner-card',
               start: 'top 86%',
               once: true,
             },
           }
         );
 
-        // 7. AI Banner Reveal + Parallax Orb
         gsap.fromTo(
-          '.ai-banner-card',
-          { y: 36, opacity: 0 },
+          '.ai-banner-cta',
+          { x: -56, opacity: 0 },
           {
-            y: 0,
+            x: 0,
             opacity: 1,
             duration: 0.75,
+            delay: 0.12,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
@@ -240,24 +334,29 @@ export const HomePage: React.FC<HomePageProps> = ({
           },
         });
 
-        // 8. Testimonials Stagger
-        gsap.fromTo(
-          '.testimonial-card',
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: '.testimonials-grid',
-              start: 'top 86%',
-              once: true,
-            },
-          }
-        );
+        // 9. Testimonials — Alternating Right / Center / Left
+        document.querySelectorAll<HTMLElement>('.testimonial-card').forEach((card, idx) => {
+          const fromX = idx === 0 ? 54 : idx === 2 ? -54 : 0;
+          const fromY = idx === 1 ? 32 : 0;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: fromY, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.7,
+              delay: idx * 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: '.testimonials-grid',
+                start: 'top 86%',
+                once: true,
+              },
+            }
+          );
+        });
       }, pageRef);
 
       return () => ctx.revert();
@@ -267,11 +366,11 @@ export const HomePage: React.FC<HomePageProps> = ({
   }, [courses.length]);
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC]">
-      {/* Hero Section — Rich Deep Navy Gradient + Gold CTAs + Parallax */}
-      <section className="hero-section relative overflow-hidden pt-14 pb-24 md:py-24 bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white border-b-4 border-[#D4AF37]">
-        <div className="hero-orb-1 absolute -top-24 right-0 w-[440px] h-[440px] bg-[#24569E]/30 rounded-full blur-3xl pointer-events-none" />
-        <div className="hero-orb-2 absolute -bottom-24 left-0 w-[380px] h-[380px] bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none" />
+    <div ref={pageRef} className="bg-[#F5F8FC] overflow-x-hidden">
+      {/* Hero Section — Layered Multi-Stop Royal Navy Gradient + Gold CTAs + Parallax */}
+      <section className="hero-section relative overflow-hidden pt-14 pb-24 md:py-24 bg-navy-hero text-white border-b-4 border-[#D4AF37]">
+        <div className="hero-orb-1 absolute -top-24 right-0 w-[460px] h-[460px] bg-[#2559A7]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="hero-orb-2 absolute -bottom-24 left-0 w-[400px] h-[400px] bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -282,16 +381,22 @@ export const HomePage: React.FC<HomePageProps> = ({
               }`}
             >
               {/* Badge */}
-              <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-bold shadow-2xs backdrop-blur-xs">
+              <div className="hero-badge-reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/45 text-[#E5C158] text-xs font-bold shadow-2xs backdrop-blur-xs">
                 <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
                 <span>{t('heroBadge')}</span>
               </div>
 
-              {/* Main Headline */}
-              <h1 className="hero-stagger text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.25] font-['Cairo']">
-                {t('heroHeadlineStart')}{' '}
+              {/* Main Headline with Sequential Word-by-Word Reveal */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.28] font-['Cairo']">
+                <SequentialText
+                  text={t('heroHeadlineStart')}
+                  wordClassName="hero-seq-word"
+                />{' '}
                 <span className="text-[#E5C158] relative inline-block">
-                  {t('heroHeadlineEnd')}
+                  <SequentialText
+                    text={t('heroHeadlineEnd')}
+                    wordClassName="hero-seq-word"
+                  />
                   <svg
                     className="absolute w-full h-3 -bottom-1 right-0 text-[#D4AF37] opacity-80"
                     viewBox="0 0 100 20"
@@ -308,65 +413,66 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </span>
               </h1>
 
-              {/* Supporting Copy */}
-              <p className="hero-stagger text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                {t('heroSubtext')}
-              </p>
+              {/* Supporting Copy Sequential Reveal */}
+              <SequentialText
+                as="p"
+                text={t('heroSubtext')}
+                className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0"
+                wordClassName="hero-sub-word"
+              />
 
-              {/* CTA Gold Buttons */}
+              {/* Animated Gold CTA Buttons */}
               <div
-                className={`hero-stagger flex flex-col sm:flex-row items-center justify-center ${
+                className={`flex flex-col sm:flex-row items-center justify-center ${
                   isAr ? 'lg:justify-start' : 'lg:justify-start'
                 } gap-3.5 pt-2`}
               >
                 <button
                   onClick={() => setCurrentView('courses')}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl btn-gold text-base flex items-center justify-center gap-2 cursor-pointer group"
+                  className="hero-btn-reveal w-full sm:w-auto px-8 py-3.5 rounded-xl btn-gold text-base flex items-center justify-center gap-2 cursor-pointer group"
                 >
                   <span>{t('exploreCoursesBtn')}</span>
                   {isAr ? (
-                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1.5 transition-transform duration-300" />
                   ) : (
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform duration-300" />
                   )}
                 </button>
 
                 <button
                   onClick={() => setCurrentView('workspace')}
-                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-[#D4AF37]/60 backdrop-blur-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="hero-btn-reveal btn-navy-animated w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-[#D4AF37]/65 backdrop-blur-xs shadow-xs flex items-center justify-center gap-2 cursor-pointer group"
                 >
-                  <Code2 className="w-5 h-5 text-[#E5C158]" />
+                  <Code2 className="w-5 h-5 text-[#E5C158] group-hover:rotate-12 transition-transform duration-300" />
                   <span>{t('startFreeBtn')}</span>
                 </button>
               </div>
 
               {/* Trust Indicators */}
               <div
-                className={`hero-stagger pt-4 flex flex-wrap items-center justify-center ${
+                className={`pt-4 flex flex-wrap items-center justify-center ${
                   isAr ? 'lg:justify-start' : 'lg:justify-start'
                 } gap-6 text-xs text-slate-300`}
               >
-                <div className="flex items-center gap-1.5">
+                <div className="hero-btn-reveal flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('badgeBuiltinIde')}</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="hero-btn-reveal flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('badgeSmartTutor')}</span>
                 </div>
-                <div className="flex items-center gap-1.5">
+                <div className="hero-btn-reveal flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('badgeAccreditedCert')}</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: High-Tech Interactive IDE Visual with Parallax */}
+            {/* Left Column: High-Tech Interactive IDE Visual with Parallax */}
             <div className="lg:col-span-5 relative hero-parallax-ide">
               <div className="hero-ide-card relative mx-auto max-w-md lg:max-w-none">
-                {/* Visual Midnight Navy Card */}
-                <div className="rounded-2xl bg-[#071122] p-4 sm:p-5 shadow-2xl border-2 border-[#D4AF37]/50 text-white relative">
-                  {/* Window Bar */}
+                <div className="rounded-2xl bg-[#071122] p-4 sm:p-5 shadow-2xl border-2 border-[#D4AF37]/55 text-white relative">
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-xs">
                     <div className="flex items-center gap-1.5">
                       <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -382,7 +488,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </span>
                   </div>
 
-                  {/* Code Snippet */}
                   <div
                     className="font-mono text-xs text-left leading-relaxed text-slate-300 pb-3"
                     dir="ltr"
@@ -404,7 +509,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="text-slate-400">// Mastery Level: Honor Grade (A+)</div>
                   </div>
 
-                  {/* Live Mini Preview Box */}
                   <div
                     className={`mt-2 p-3 bg-white text-[#162235] rounded-xl ${
                       isAr ? 'text-right' : 'text-left'
@@ -428,7 +532,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                   </div>
 
-                  {/* Floating AI Notification Card */}
                   <div
                     className={`absolute -bottom-6 ${
                       isAr ? '-right-4 sm:-right-7' : '-left-4 sm:-left-7'
@@ -455,7 +558,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Statistics Section with ScrollTrigger Count-up */}
+      {/* Statistics Section */}
       <section className="stats-section py-12 bg-white border-b border-[#D3DFEE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
@@ -485,7 +588,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
 
-            <div className="stat-card p-5 rounded-2xl bg-[#FBF6E6] border border-[#D4AF37]/40 shadow-2xs">
+            <div className="stat-card p-5 rounded-2xl bg-[#FBF6E6] border border-[#D4AF37]/45 shadow-2xs">
               <div
                 className="gsap-counter text-3xl sm:text-4xl font-black text-[#9A7418] font-['Cairo']"
                 data-target="140"
@@ -514,17 +617,25 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Featured Courses Section with Parallax Images */}
+      {/* Featured Courses Section with Harmonized Navy-Gold Images & Left/Right Motion */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+          <div className="seq-section-header text-center max-w-3xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-bold text-[#9A7418] tracking-wider uppercase px-3 py-1 rounded-full bg-[#FBF6E6] border border-[#D4AF37]/40 inline-block">
               {t('curriculumTag')}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F274A]">
-              {t('featuredCoursesTitle')}
+              <SequentialText
+                text={t('featuredCoursesTitle')}
+                wordClassName="section-seq-word"
+              />
             </h2>
-            <p className="text-sm sm:text-base text-[#5B6B82]">{t('featuredCoursesSub')}</p>
+            <SequentialText
+              as="p"
+              text={t('featuredCoursesSub')}
+              className="text-sm sm:text-base text-[#5B6B82]"
+              wordClassName="section-seq-word"
+            />
           </div>
 
           {/* 3 Core Tracks Pillars */}
@@ -596,23 +707,24 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={course.id}
                 className="course-card bg-white rounded-2xl border border-[#D3DFEE] overflow-hidden shadow-xs hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col group"
               >
-                {/* Course Visual Image Header with Parallax */}
-                <div className="relative h-48 w-full bg-[#0F274A] overflow-hidden">
+                {/* Course Visual Image Header — Harmonized Navy & Gold Color Grading */}
+                <div className="navy-media-frame h-48 w-full">
                   {course.imageUrl ? (
                     <img
                       src={course.imageUrl}
                       alt={isAr ? course.title : course.titleEn}
-                      className="parallax-img w-full h-full object-cover"
+                      className="parallax-img navy-media-img w-full h-full object-cover"
                     />
                   ) : (
                     <div className="w-full h-full bg-gradient-to-br from-[#08172E] to-[#1A3F73] flex items-center justify-center text-white">
                       <BookOpen className="w-12 h-12 text-[#D4AF37]" />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#061124]/90 via-[#0B1F3E]/35 to-transparent" />
+                  <div className="navy-media-grade" />
+                  <div className="navy-media-scrim" />
 
-                  <div className="absolute top-3 inset-x-3 flex justify-between items-center">
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#07152B]/70 backdrop-blur-md text-white border border-white/25">
+                  <div className="absolute top-3 inset-x-3 flex justify-between items-center z-10">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#07152B]/75 backdrop-blur-md text-white border border-white/25">
                       {course.category}
                     </span>
                     <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#07152B] shadow-xs">
@@ -620,7 +732,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3 inset-x-3">
+                  <div className="absolute bottom-3 inset-x-3 z-10">
                     <h3 className="text-lg font-bold text-white drop-shadow-sm leading-tight">
                       {isAr ? course.title : course.titleEn}
                     </h3>
@@ -655,7 +767,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </button>
                     <button
                       onClick={() => setCurrentView('workspace')}
-                      className="py-2.5 px-3.5 rounded-xl border border-[#0F274A] text-[#0F274A] hover:bg-[#EAF0F8] text-xs font-bold transition-all cursor-pointer"
+                      className="btn-navy-animated py-2.5 px-3.5 rounded-xl border border-[#0F274A] text-[#0F274A] hover:bg-[#EAF0F8] text-xs font-bold cursor-pointer"
                       title={t('startFreeBtn')}
                     >
                       <Code2 className="w-4 h-4" />
@@ -669,10 +781,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="text-center mt-12">
             <button
               onClick={() => setCurrentView('courses')}
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl btn-gold text-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl btn-gold text-sm cursor-pointer group"
             >
               <span>{t('viewAllCoursesBtn')}</span>
-              {isAr ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
+              {isAr ? (
+                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+              ) : (
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              )}
             </button>
           </div>
         </div>
@@ -681,11 +797,16 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Why Choose Our Platform Section */}
       <section className="py-20 bg-[#F5F8FC] border-y border-[#D3DFEE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <div className="seq-section-header text-center max-w-2xl mx-auto mb-16 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F274A]">
-              {t('whyChooseTitle')}
+              <SequentialText text={t('whyChooseTitle')} wordClassName="section-seq-word" />
             </h2>
-            <p className="text-sm sm:text-base text-[#5B6B82]">{t('whyChooseSub')}</p>
+            <SequentialText
+              as="p"
+              text={t('whyChooseSub')}
+              className="text-sm sm:text-base text-[#5B6B82]"
+              wordClassName="section-seq-word"
+            />
           </div>
 
           <div className="features-grid grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -718,14 +839,14 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* AI Assistant Promotional Section — Deep Navy Gradient + Gold Button */}
+      {/* AI Assistant Promotional Section — Deep Navy Gradient + Left/Right Motion */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="ai-banner-card bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#1A3F73] rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden border-2 border-[#D4AF37]/60">
+          <div className="ai-banner-card bg-navy-hero rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden border-2 border-[#D4AF37]/60">
             <div className="ai-banner-orb absolute -left-20 -bottom-20 w-80 h-80 bg-[#D4AF37]/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-              <div className="lg:col-span-8 space-y-4">
+              <div className="ai-banner-text lg:col-span-8 space-y-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-bold">
                   <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('aiBannerTag')}</span>
@@ -750,7 +871,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               <div
-                className={`lg:col-span-4 text-center ${
+                className={`ai-banner-cta lg:col-span-4 text-center ${
                   isAr ? 'lg:text-left' : 'lg:text-right'
                 }`}
               >
@@ -769,14 +890,19 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Student Testimonials */}
       <section className="py-20 bg-[#F5F8FC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <div className="seq-section-header text-center max-w-2xl mx-auto mb-16 space-y-3">
             <span className="text-xs font-bold text-[#0F274A] tracking-wider uppercase px-3 py-1 rounded-full bg-[#EAF0F8] border border-[#D3DFEE] inline-block">
               {t('testimonialsTag')}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F274A]">
-              {t('testimonialsTitle')}
+              <SequentialText text={t('testimonialsTitle')} wordClassName="section-seq-word" />
             </h2>
-            <p className="text-sm sm:text-base text-[#5B6B82]">{t('testimonialsSub')}</p>
+            <SequentialText
+              as="p"
+              text={t('testimonialsSub')}
+              className="text-sm sm:text-base text-[#5B6B82]"
+              wordClassName="section-seq-word"
+            />
           </div>
 
           <div className="testimonials-grid grid grid-cols-1 md:grid-cols-3 gap-8">

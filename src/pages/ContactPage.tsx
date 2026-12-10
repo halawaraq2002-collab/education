@@ -1,6 +1,7 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { gsap } from '../lib/gsapSetup';
+import { SequentialText } from '../components/SequentialText';
 import { Send, CheckCircle2 } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
@@ -14,13 +15,33 @@ export const ContactPage: React.FC = () => {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         gsap.fromTo(
-          '.contact-reveal',
-          { y: 24, opacity: 0 },
+          '.contact-header-right',
+          { x: 48, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+
+        gsap.fromTo(
+          '.contact-seq-word',
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
-            stagger: 0.1,
+            duration: 0.45,
+            stagger: 0.04,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        gsap.fromTo(
+          '.contact-form-left',
+          { x: -48, y: 18, opacity: 0 },
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            delay: 0.12,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
           }
@@ -41,18 +62,23 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div className="contact-reveal text-center space-y-2">
-          <span className="text-xs font-bold text-[#9A7418] tracking-wider uppercase px-3 py-1 rounded-full bg-[#FBF6E6] border border-[#D4AF37]/40 inline-block">
-            {t('contactDeanshipBadge')}
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#0F274A] font-['Cairo']">
-            {t('contactTitle')}
-          </h1>
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen overflow-x-hidden">
+      {/* Navy Gradient Hero Header */}
+      <div className="bg-navy-hero text-white py-12 border-b-4 border-[#D4AF37]">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="contact-header-right text-center space-y-2.5">
+            <span className="text-xs font-bold text-[#E5C158] tracking-wider uppercase px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/40 inline-block">
+              {t('contactDeanshipBadge')}
+            </span>
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-white font-['Cairo']">
+              <SequentialText text={t('contactTitle')} wordClassName="contact-seq-word" />
+            </h1>
+          </div>
         </div>
+      </div>
 
-        <div className="contact-reveal max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-sm">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="contact-form-left max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-sm">
           {submitted ? (
             <div className="p-8 text-center space-y-3">
               <CheckCircle2 className="w-12 h-12 text-[#0F274A] mx-auto" />
@@ -125,9 +151,9 @@ export const ContactPage: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl btn-gold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3 rounded-xl btn-gold group text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Send className="w-4 h-4 rtl:rotate-180" />
+                <Send className="w-4 h-4 rtl:rotate-180 transition-transform duration-300 group-hover:-translate-x-1 ltr:group-hover:translate-x-1" />
                 <span>{t('sendMessageBtn')}</span>
               </button>
             </form>
@@ -137,3 +163,4 @@ export const ContactPage: React.FC = () => {
     </div>
   );
 };
+

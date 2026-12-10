@@ -1,6 +1,7 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { gsap, ScrollTrigger } from '../lib/gsapSetup';
+import { SequentialText } from '../components/SequentialText';
 import {
   Search,
   BookOpen,
@@ -61,27 +62,50 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
       const ctx = gsap.context(() => {
         gsap.fromTo(
           '.courses-header-reveal',
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out', clearProps: 'transform,opacity' }
+          { x: 44, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
         );
 
         gsap.fromTo(
-          '.catalog-course-card',
-          { y: 26, opacity: 0 },
+          '.courses-seq-word',
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.55,
-            stagger: 0.08,
+            duration: 0.45,
+            stagger: 0.04,
             ease: 'power2.out',
             clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: '.catalog-grid',
-              start: 'top 90%',
-              once: true,
-            },
           }
         );
+
+        gsap.fromTo(
+          '.courses-toolbar-reveal',
+          { x: -44, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.65, delay: 0.12, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+
+        document.querySelectorAll<HTMLElement>('.catalog-course-card').forEach((card, idx) => {
+          const fromX = idx % 2 === 0 ? 50 : -50;
+          gsap.fromTo(
+            card,
+            { x: fromX, y: 18, opacity: 0 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              delay: (idx % 3) * 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                once: true,
+              },
+            }
+          );
+        });
 
         document.querySelectorAll<HTMLElement>('.catalog-parallax-img').forEach((img) => {
           gsap.fromTo(
@@ -129,11 +153,11 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
   };
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-12">
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-12 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Page Header — Navy Gradient Hero Card */}
         <div
-          className={`courses-header-reveal bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white p-8 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg text-center ${
+          className={`courses-header-reveal bg-navy-hero text-white p-8 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg text-center ${
             isAr ? 'md:text-right' : 'md:text-left'
           } flex flex-col md:flex-row justify-between items-center gap-6`}
         >
@@ -147,13 +171,18 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
               </span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
-              {t('coursesPageTitle')}
+              <SequentialText text={t('coursesPageTitle')} wordClassName="courses-seq-word" />
             </h1>
-            <p className="text-sm text-slate-200 mt-2 max-w-2xl leading-relaxed">
-              {isAr
-                ? 'خطة دراسية متكاملة مقسمة إلى 3 مسارات رئيسية و 11 مستوى تعليمي مع مشاريع عملية وتطبيقات برمجية في كل مرحلة.'
-                : 'A structured curriculum divided into 3 specialized tracks and 11 progressive levels, with hands-on coding labs and real-world projects in every level.'}
-            </p>
+            <SequentialText
+              as="p"
+              text={
+                isAr
+                  ? 'خطة دراسية متكاملة مقسمة إلى 3 مسارات رئيسية و 11 مستوى تعليمي مع مشاريع عملية وتطبيقات برمجية في كل مرحلة.'
+                  : 'A structured curriculum divided into 3 specialized tracks and 11 progressive levels, with hands-on coding labs and real-world projects in every level.'
+              }
+              className="text-sm text-slate-200 mt-2 max-w-2xl leading-relaxed"
+              wordClassName="courses-seq-word"
+            />
           </div>
 
           <div className="flex items-center gap-3">
@@ -173,10 +202,10 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
         </div>
 
         {/* 3 Main Tracks Selector */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-white p-2.5 rounded-2xl border border-[#D3DFEE] shadow-2xs text-xs font-bold">
+        <div className="courses-toolbar-reveal grid grid-cols-1 sm:grid-cols-4 gap-3 bg-white p-2.5 rounded-2xl border border-[#D3DFEE] shadow-2xs text-xs font-bold">
           <button
             onClick={() => setSelectedTrack('all')}
-            className={`py-3 px-4 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            className={`btn-navy-animated py-3 px-4 rounded-xl cursor-pointer flex items-center justify-center gap-2 ${
               selectedTrack === 'all'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-sm'
                 : 'text-[#162235] hover:bg-[#EAF0F8]'
@@ -190,7 +219,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
 
           <button
             onClick={() => setSelectedTrack('frontend')}
-            className={`py-3 px-4 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            className={`btn-navy-animated py-3 px-4 rounded-xl cursor-pointer flex items-center justify-center gap-2 ${
               selectedTrack === 'frontend'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-sm'
                 : 'text-[#162235] hover:bg-[#EAF0F8]'
@@ -202,7 +231,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
 
           <button
             onClick={() => setSelectedTrack('backend')}
-            className={`py-3 px-4 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            className={`btn-navy-animated py-3 px-4 rounded-xl cursor-pointer flex items-center justify-center gap-2 ${
               selectedTrack === 'backend'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-sm'
                 : 'text-[#162235] hover:bg-[#EAF0F8]'
@@ -214,7 +243,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
 
           <button
             onClick={() => setSelectedTrack('fullstack')}
-            className={`py-3 px-4 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 ${
+            className={`btn-navy-animated py-3 px-4 rounded-xl cursor-pointer flex items-center justify-center gap-2 ${
               selectedTrack === 'fullstack'
                 ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-sm'
                 : 'text-[#162235] hover:bg-[#EAF0F8]'
@@ -248,7 +277,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                className={`btn-navy-animated px-3 py-1.5 rounded-lg cursor-pointer whitespace-nowrap ${
                   selectedLevel === lvl
                     ? 'bg-[#0F274A] text-white shadow-2xs'
                     : 'bg-[#F5F8FC] text-[#162235] hover:bg-[#EAF0F8]'
@@ -275,23 +304,24 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
                 className="catalog-course-card bg-white rounded-3xl border border-[#D3DFEE] overflow-hidden shadow-xs hover:shadow-xl transition-all hover:-translate-y-1 flex flex-col justify-between group"
               >
                 <div>
-                  {/* Card Visual Header with Parallax Image */}
-                  <div className="relative h-48 w-full bg-[#0F274A] overflow-hidden">
+                  {/* Card Visual Header with Harmonized Navy-Gold Image */}
+                  <div className="navy-media-frame h-48 w-full">
                     {course.imageUrl ? (
                       <img
                         src={course.imageUrl}
                         alt={isAr ? course.title : course.titleEn}
-                        className="catalog-parallax-img w-full h-full object-cover"
+                        className="catalog-parallax-img navy-media-img w-full h-full object-cover"
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-[#08172E] to-[#1A3F73] flex items-center justify-center text-white">
                         <BookOpen className="w-12 h-12 text-[#D4AF37]" />
                       </div>
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#061124]/90 via-[#0B1F3E]/35 to-transparent" />
+                    <div className="navy-media-grade" />
+                    <div className="navy-media-scrim" />
 
-                    <div className="absolute top-3 inset-x-3 flex justify-between items-start">
-                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#07152B]/70 backdrop-blur-md text-white border border-white/25">
+                    <div className="absolute top-3 inset-x-3 flex justify-between items-start z-10">
+                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[#07152B]/75 backdrop-blur-md text-white border border-white/25">
                         {course.category}
                       </span>
                       <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#07152B] shadow-xs">
@@ -299,7 +329,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
                       </span>
                     </div>
 
-                    <div className="absolute bottom-3 inset-x-3 text-start">
+                    <div className="absolute bottom-3 inset-x-3 text-start z-10">
                       <h3 className="text-base sm:text-lg font-bold text-white drop-shadow-sm leading-snug">
                         {isAr ? course.title : course.titleEn}
                       </h3>
@@ -370,7 +400,7 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
 
                   <button
                     onClick={() => onSelectCourse(course.id)}
-                    className="py-3 px-3.5 rounded-xl border border-[#D3DFEE] hover:border-[#0F274A] hover:bg-[#EAF0F8] text-[#0F274A] text-xs font-bold transition-all cursor-pointer"
+                    className="btn-navy-animated py-3 px-3.5 rounded-xl border border-[#D3DFEE] hover:border-[#0F274A] hover:bg-[#EAF0F8] text-[#0F274A] text-xs font-bold cursor-pointer"
                     title={t('viewCurriculumBtn')}
                   >
                     {t('viewCurriculumBtn')}

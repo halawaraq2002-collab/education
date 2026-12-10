@@ -65,24 +65,117 @@
   background: #0F274A;
 }
 
-/* Metallic Gold CTA Button & Subtle Navy Gradient Helpers */
+/* Metallic Gold CTA Button with Sheen Motion */
 .btn-gold {
-  background-image: linear-gradient(135deg, #E6C35A 0%, #D4AF37 52%, #B88E24 100%);
-  color: #07152B;
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #ECCB62 0%, #D4AF37 50%, #B38A1F 100%);
+  color: #061226;
   font-weight: 800;
-  box-shadow: 0 8px 20px -6px rgba(212, 175, 55, 0.45);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.2s ease;
+  box-shadow: 0 8px 22px -6px rgba(212, 175, 55, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, filter 0.25s ease;
+}
+
+.btn-gold::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 65%;
+  height: 200%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }
 
 .btn-gold:hover {
+  transform: translateY(-2px) scale(1.015);
   filter: brightness(1.06);
-  box-shadow: 0 12px 24px -6px rgba(212, 175, 55, 0.55);
+  box-shadow: 0 14px 28px -6px rgba(212, 175, 55, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-gold:hover::after {
+  left: 160%;
 }
 
 .btn-gold:active {
-  transform: scale(0.97);
+  transform: translateY(0) scale(0.96);
 }
 
-.bg-navy-gradient {
-  background-image: linear-gradient(135deg, #061124 0%, #0B1F3E 48%, #16396B 100%);
+/* Animated Secondary / Outline Navy Buttons */
+.btn-navy-animated {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-navy-animated:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -8px rgba(15, 39, 74, 0.32);
+}
+
+.btn-navy-animated:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Layered Multi-Stop Royal Navy Gradients */
+.bg-navy-header {
+  background-image: linear-gradient(110deg, #040B1A 0%, #0A1B38 42%, #133161 78%, #1B4482 100%);
+}
+
+.bg-navy-hero {
+  background-image: linear-gradient(135deg, #040A18 0%, #091B3A 38%, #112F5E 72%, #1B4686 100%);
+}
+
+.bg-navy-footer {
+  background-image: linear-gradient(160deg, #050D1E 0%, #091B3A 48%, #133262 100%);
+}
+
+/* Image Color-Grading System: Harmonizes Course Artwork to Navy Blue & Royal Gold */
+.navy-media-frame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #061226 0%, #0F274A 55%, #1A3F73 100%);
+}
+
+.navy-media-img {
+  filter: saturate(0.72) contrast(1.08) brightness(0.92);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.group:hover .navy-media-img {
+  filter: saturate(0.88) contrast(1.1) brightness(0.98);
+}
+
+.navy-media-grade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(212, 175, 55, 0.28) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(13, 42, 92, 0.72) 0%, rgba(15, 39, 74, 0.52) 60%, rgba(6, 17, 36, 0.85) 100%);
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+
+.navy-media-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 13, 30, 0.92) 0%, rgba(11, 31, 62, 0.45) 55%, rgba(19, 50, 98, 0.22) 100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold::after {
+    display: none;
+  }
+  .btn-gold:hover,
+  .btn-navy-animated:hover {
+    transform: none;
+  }
 }

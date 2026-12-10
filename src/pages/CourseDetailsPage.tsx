@@ -3,6 +3,7 @@ import { Course } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { QuizModal } from '../components/QuizModal';
 import { gsap } from '../lib/gsapSetup';
+import { SequentialText } from '../components/SequentialText';
 import {
   BookOpen,
   Clock,
@@ -45,6 +46,54 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
           { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform,opacity' }
         );
 
+        gsap.fromTo(
+          '.details-seq-word',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.04,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        gsap.fromTo(
+          '.details-col-main',
+          { x: 50, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.details-grid',
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.details-col-side',
+          { x: -50, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.7,
+            delay: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.details-grid',
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+
         gsap.to('.course-hero-bg-img', {
           yPercent: 18,
           scale: 1.08,
@@ -57,23 +106,26 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
           },
         });
 
-        gsap.fromTo(
-          '.lesson-row-reveal',
-          { y: 18, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.45,
-            stagger: 0.06,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: '.curriculum-card',
-              start: 'top 86%',
-              once: true,
-            },
-          }
-        );
+        document.querySelectorAll<HTMLElement>('.lesson-row-reveal').forEach((row, idx) => {
+          const fromX = idx % 2 === 0 ? 34 : -34;
+          gsap.fromTo(
+            row,
+            { x: fromX, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.5,
+              delay: (idx % 4) * 0.05,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 92%',
+                once: true,
+              },
+            }
+          );
+        });
       }, pageRef);
       return () => ctx.revert();
     });
@@ -94,12 +146,12 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
   const firstLessonId = course.modules?.[0]?.lessons?.[0]?.id || 'wf-1';
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10">
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Prominent Back Button */}
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F274A] hover:text-[#1D4680] bg-white px-4 py-2.5 rounded-xl border border-[#D3DFEE] shadow-xs hover:shadow-sm hover:border-[#0F274A]/50 transition-all cursor-pointer group"
+          className="btn-navy-animated inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F274A] hover:text-[#1D4680] bg-white px-4 py-2.5 rounded-xl border border-[#D3DFEE] shadow-xs hover:border-[#0F274A]/50 cursor-pointer group"
         >
           {isAr ? (
             <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#0F274A]" />
@@ -111,25 +163,24 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
           </span>
         </button>
 
-        {/* Hero Course Header with Parallax Image & Deep Navy Gradient */}
+        {/* Hero Course Header with Harmonized Navy-Gold Color-Graded Image */}
         <div className="course-hero-reveal course-hero-box bg-white rounded-3xl border border-[#D3DFEE] shadow-md overflow-hidden">
-          <div className="relative overflow-hidden">
+          <div className="navy-media-frame">
             {course.imageUrl && (
               <div className="absolute inset-0 h-full w-full overflow-hidden">
                 <img
                   src={course.imageUrl}
                   alt={course.title}
-                  className="course-hero-bg-img w-full h-full object-cover"
+                  className="course-hero-bg-img navy-media-img w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#061124]/95 via-[#0B1F3E]/90 to-[#16396B]/85" />
+                <div className="navy-media-grade" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#040B1A]/95 via-[#0B1F3E]/88 to-[#16396B]/82" />
               </div>
             )}
 
             <div
-              className={`relative p-8 sm:p-12 text-white ${
-                !course.imageUrl
-                  ? 'bg-gradient-to-r from-[#061124] via-[#0B1F3E] to-[#173A6E]'
-                  : ''
+              className={`relative z-10 p-8 sm:p-12 text-white ${
+                !course.imageUrl ? 'bg-navy-hero' : ''
               }`}
             >
               <div className="max-w-3xl space-y-4">
@@ -146,18 +197,23 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
                 </div>
 
                 <h1 className="text-2xl sm:text-4xl font-extrabold font-['Cairo']">
-                  {isAr ? course.title : course.titleEn}
+                  <SequentialText
+                    text={isAr ? course.title : course.titleEn}
+                    wordClassName="details-seq-word"
+                  />
                 </h1>
 
                 <div className="text-sm text-slate-300 font-mono tracking-wide" dir="ltr">
                   {isAr ? course.titleEn : course.title}
                 </div>
 
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed pt-2">
-                  {isAr ? course.shortDescription : course.shortDescriptionEn}
-                </p>
+                <SequentialText
+                  as="p"
+                  text={isAr ? course.shortDescription : course.shortDescriptionEn}
+                  className="text-sm sm:text-base text-slate-200 leading-relaxed pt-2"
+                  wordClassName="details-seq-word"
+                />
 
-                {/* Action Buttons */}
                 <div className="pt-4 flex flex-wrap items-center gap-4">
                   <button
                     onClick={() => {
@@ -175,7 +231,7 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
                   {course.quiz && (
                     <button
                       onClick={() => setIsQuizOpen(true)}
-                      className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-[#D4AF37]/50 backdrop-blur-xs flex items-center gap-2 transition-all cursor-pointer"
+                      className="btn-navy-animated px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-[#D4AF37]/50 backdrop-blur-xs flex items-center gap-2 cursor-pointer"
                     >
                       <FileQuestion className="w-4 h-4 text-[#E5C158]" />
                       <span>
@@ -188,7 +244,6 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
             </div>
           </div>
 
-          {/* Quick Metrics Bar */}
           <div className="bg-[#F5F8FC] px-8 py-4 border-t border-[#D3DFEE] flex flex-wrap items-center justify-between gap-6 text-xs text-[#162235]">
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2 font-semibold">
@@ -222,10 +277,9 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
           </div>
         </div>
 
-        {/* Content Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left/Curriculum Column */}
-          <div className="lg:col-span-8 space-y-8">
+        {/* Content Layout: Main From Right, Sidebar From Left */}
+        <div className="details-grid grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="details-col-main lg:col-span-8 space-y-8">
             <div
               className={`bg-white p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-4 ${
                 isAr ? 'text-right' : 'text-left'
@@ -257,7 +311,6 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
               )}
             </div>
 
-            {/* Curriculum Modules & Lessons */}
             <div
               className={`curriculum-card bg-white p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6 ${
                 isAr ? 'text-right' : 'text-left'
@@ -333,9 +386,9 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
                                 enrollCourse(course.id);
                                 onStartLesson(course.id, lesson.id);
                               }}
-                              className={`px-4 py-1.5 rounded-lg text-xs font-bold shrink-0 transition-all cursor-pointer ${
+                              className={`px-4 py-1.5 rounded-lg text-xs font-bold shrink-0 cursor-pointer ${
                                 isDone
-                                  ? 'bg-white border border-[#0F274A] text-[#0F274A] hover:bg-[#EAF0F8]'
+                                  ? 'btn-navy-animated bg-white border border-[#0F274A] text-[#0F274A] hover:bg-[#EAF0F8]'
                                   : 'btn-gold'
                               }`}
                             >
@@ -352,7 +405,7 @@ export const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({
           </div>
 
           {/* Right/Sidebar Info Column */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="details-col-side lg:col-span-4 space-y-6">
             <div className="bg-white p-6 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-4 text-center">
               <div className="w-14 h-14 mx-auto rounded-2xl bg-[#EAF0F8] flex items-center justify-center text-[#0F274A]">
                 <ShieldCheck className="w-8 h-8 text-[#0F274A]" />
