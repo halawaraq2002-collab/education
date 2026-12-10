@@ -74,12 +74,12 @@ export const AboutPage: React.FC<{ setCurrentView: (view: string) => void }> = (
   }, []);
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen overflow-x-hidden">
+    <div ref={pageRef} className="bg-[#F3F8FA] min-h-screen overflow-x-hidden">
       {/* Navy Gradient Hero Header */}
       <div className="bg-navy-hero text-white py-12 border-b-4 border-[#D4AF37]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="about-hero-right flex flex-col md:flex-row items-center md:items-start gap-6 text-center md:text-start">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#1A3F73] text-white flex items-center justify-center shrink-0 shadow-lg shadow-[#020813]/40 border border-[#D4AF37]/50">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0B1E26] via-[#13303D] to-[#235367] text-white flex items-center justify-center shrink-0 shadow-lg shadow-[#020813]/40 border border-[#D4AF37]/50">
               <GraduationCap className="w-9 h-9 text-[#E5C158]" />
             </div>
 
@@ -100,9 +100,9 @@ export const AboutPage: React.FC<{ setCurrentView: (view: string) => void }> = (
 
       {/* Main Content Card */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="about-card-left bg-white p-8 sm:p-12 rounded-3xl border border-[#D3DFEE] shadow-sm space-y-6">
-          <div className="space-y-4 text-sm text-[#162235] leading-relaxed text-start">
-            <h3 className="font-bold text-[#0F274A] text-base">
+        <div className="about-card-left bg-white p-8 sm:p-12 rounded-3xl border border-[#C9DCE3] shadow-sm space-y-6">
+          <div className="space-y-4 text-sm text-[#142F3A] leading-relaxed text-start">
+            <h3 className="font-bold text-[#235367] text-base">
               {language === 'ar' ? 'الرؤية والرسالة التعليمية:' : 'Educational Vision & Mission:'}
             </h3>
             <p>
@@ -111,11 +111,11 @@ export const AboutPage: React.FC<{ setCurrentView: (view: string) => void }> = (
                 : 'Bridging the gap between theoretical curricula and modern software industry demands by providing an interactive in-browser development environment powered by pedagogical AI, training students in algorithmic problem-solving rather than rote memorization.'}
             </p>
 
-            <h3 className="font-bold text-[#0F274A] text-base pt-2">
+            <h3 className="font-bold text-[#235367] text-base pt-2">
               {language === 'ar' ? 'أبرز الخصائص والابتكارات:' : 'Key Platform Innovations:'}
             </h3>
-            <ul className="space-y-3 text-xs sm:text-sm text-[#5B6B82]">
-              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F5F8FC] border border-[#E6EEF7]">
+            <ul className="space-y-3 text-xs sm:text-sm text-[#4C6B78]">
+              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F3F8FA] border border-[#E6EEF7]">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>
                   {language === 'ar'
@@ -123,7 +123,7 @@ export const AboutPage: React.FC<{ setCurrentView: (view: string) => void }> = (
                     : 'Integrated real-time code editor supporting HTML, CSS, and JavaScript with responsive live preview.'}
                 </span>
               </li>
-              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F5F8FC] border border-[#E6EEF7]">
+              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F3F8FA] border border-[#E6EEF7]">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>
                   {language === 'ar'
@@ -131,7 +131,7 @@ export const AboutPage: React.FC<{ setCurrentView: (view: string) => void }> = (
                     : 'Dedicated pedagogical AI assistant providing diagnostic hints without spoiling answers.'}
                 </span>
               </li>
-              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F5F8FC] border border-[#E6EEF7]">
+              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F3F8FA] border border-[#E6EEF7]">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>
                   {language === 'ar'
@@ -139,7 +139,7 @@ export const AboutPage: React.FC<{ setCurrentView: (view: string) => void }> = (
                     : 'Accredited assessment system with automated grading, instant feedback, and merit badges.'}
                 </span>
               </li>
-              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F5F8FC] border border-[#E6EEF7]">
+              <li className="about-bullet-item flex items-center gap-2.5 p-3 rounded-xl bg-[#F3F8FA] border border-[#E6EEF7]">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                 <span>
                   {language === 'ar'

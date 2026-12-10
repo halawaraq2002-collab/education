@@ -73,7 +73,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ viewKey, childre
       <div
         ref={curtainRef}
         aria-hidden="true"
-        className="fixed inset-x-0 top-[104px] bottom-0 z-30 pointer-events-none opacity-0 bg-gradient-to-br from-[#061124] via-[#0F274A] to-[#1A3F73] border-t-2 border-[#D4AF37]"
+        className="fixed inset-x-0 top-[72px] bottom-0 z-30 pointer-events-none opacity-0 bg-gradient-to-br from-[#0B1E26] via-[#235367] to-[#235367] border-t-2 border-[#D4AF37]"
       />
       <div ref={containerRef} className="flex-1 flex flex-col">
         {children}

@@ -26,6 +26,7 @@ import {
 interface LearningWorkspacePageProps {
   initialCourseId?: string;
   initialLessonId?: string;
+  initialOpenAi?: boolean;
   onBackToCourses: () => void;
 }
 
@@ -64,7 +65,7 @@ function renderInlineWithCode(text: string, isFullscreen: boolean): React.ReactN
         <code
           key={idx}
           dir="ltr"
-          className={`inline-block font-mono rounded border border-[#0F274A]/20 bg-[#EAF0F8] text-[#0F274A] font-semibold align-baseline ${
+          className={`inline-block font-mono rounded border border-[#235367]/20 bg-[#E6F0F4] text-[#235367] font-semibold align-baseline ${
             isFullscreen ? 'px-2 py-0.5 text-[0.9em] mx-1' : 'px-1.5 py-0.5 text-[11px] mx-0.5'
           }`}
         >
@@ -97,7 +98,7 @@ const TheoreticalContentView: React.FC<{ content: string; isFullscreen?: boolean
       blocks.push(
         <h4
           key={`h-${i}`}
-          className={`font-bold text-[#0F274A] flex items-center gap-2 border-b border-[#EAF0F8] ${
+          className={`font-bold text-[#235367] flex items-center gap-2 border-b border-[#E6F0F4] ${
             isFullscreen
               ? 'text-xl sm:text-2xl pt-5 pb-2.5 mt-4 first:mt-0'
               : 'text-[13px] sm:text-sm pt-2.5 pb-1.5 mt-2 first:mt-0'
@@ -116,7 +117,7 @@ const TheoreticalContentView: React.FC<{ content: string; isFullscreen?: boolean
       blocks.push(
         <h4
           key={`bh-${i}`}
-          className={`font-bold text-[#0F274A] flex items-center gap-2 ${
+          className={`font-bold text-[#235367] flex items-center gap-2 ${
             isFullscreen ? 'text-lg sm:text-xl pt-4 pb-1' : 'text-xs sm:text-[13px] pt-2 pb-0.5'
           }`}
         >
@@ -145,21 +146,21 @@ const TheoreticalContentView: React.FC<{ content: string; isFullscreen?: boolean
             return (
               <li
                 key={idx}
-                className={`flex items-start gap-2.5 text-[#162235] ${
+                className={`flex items-start gap-2.5 text-[#142F3A] ${
                   isFullscreen
                     ? 'text-base sm:text-lg leading-8 sm:leading-9'
                     : 'text-xs sm:text-[13px] leading-relaxed'
                 }`}
               >
                 <span
-                  className={`rounded-full bg-[#0F274A] shrink-0 ${
+                  className={`rounded-full bg-[#235367] shrink-0 ${
                     isFullscreen ? 'w-2 h-2 mt-3.5' : 'w-1.5 h-1.5 mt-2'
                   }`}
                 />
                 <span className="flex-1">
                   {hasLabel ? (
                     <>
-                      <strong className="text-[#0F274A] font-bold">
+                      <strong className="text-[#235367] font-bold">
                         {renderInlineWithCode(item.slice(0, colonIdx + 1), isFullscreen)}
                       </strong>
                       <span>{renderInlineWithCode(item.slice(colonIdx + 1), isFullscreen)}</span>
@@ -197,14 +198,14 @@ const TheoreticalContentView: React.FC<{ content: string; isFullscreen?: boolean
             return (
               <li
                 key={idx}
-                className={`flex items-start gap-2.5 text-[#162235] ${
+                className={`flex items-start gap-2.5 text-[#142F3A] ${
                   isFullscreen
                     ? 'text-base sm:text-lg leading-8 sm:leading-9'
                     : 'text-xs sm:text-[13px] leading-relaxed'
                 }`}
               >
                 <span
-                  className={`rounded-md bg-[#EAF0F8] border border-[#0F274A]/20 text-[#0F274A] font-bold flex items-center justify-center shrink-0 ${
+                  className={`rounded-md bg-[#E6F0F4] border border-[#235367]/20 text-[#235367] font-bold flex items-center justify-center shrink-0 ${
                     isFullscreen ? 'w-7 h-7 text-sm mt-1' : 'w-5 h-5 text-[11px] mt-0.5'
                   }`}
                 >
@@ -213,7 +214,7 @@ const TheoreticalContentView: React.FC<{ content: string; isFullscreen?: boolean
                 <span className="flex-1">
                   {hasLabel ? (
                     <>
-                      <strong className="text-[#0F274A] font-bold">
+                      <strong className="text-[#235367] font-bold">
                         {renderInlineWithCode(item.text.slice(0, colonIdx + 1), isFullscreen)}
                       </strong>
                       <span>{renderInlineWithCode(item.text.slice(colonIdx + 1), isFullscreen)}</span>
@@ -233,7 +234,7 @@ const TheoreticalContentView: React.FC<{ content: string; isFullscreen?: boolean
     blocks.push(
       <p
         key={`p-${i}`}
-        className={`text-[#162235] ${
+        className={`text-[#142F3A] ${
           isFullscreen
             ? 'text-base sm:text-lg leading-8 sm:leading-9'
             : 'text-xs sm:text-[13px] leading-relaxed'
@@ -255,6 +256,7 @@ const TheoreticalContentView: React.FC<{ content: string; isFullscreen?: boolean
 export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
   initialCourseId = 'html-fundamentals',
   initialLessonId = 'html-1',
+  initialOpenAi = false,
   onBackToCourses,
 }) => {
   const { userProfile, markLessonComplete, language, t, courses } = useAuth();
@@ -262,8 +264,14 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
   const [selectedCourseId, setSelectedCourseId] = useState(initialCourseId);
   const [selectedLessonId, setSelectedLessonId] = useState(initialLessonId);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const [isAiOpen, setIsAiOpen] = useState(false);
+  const [isAiOpen, setIsAiOpen] = useState(initialOpenAi);
   const [isTheoryFullscreen, setIsTheoryFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (initialOpenAi) {
+      setIsAiOpen(true);
+    }
+  }, [initialOpenAi]);
 
   const sidebarRef = useRef<HTMLElement>(null);
   const theorySectionRef = useRef<HTMLDivElement>(null);
@@ -304,7 +312,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
       objective: 'تطبيق برمجي تفاعلي',
       explanation: 'اكتب الكود وجرب تنفيذه مباشرة.',
       starterHtml: '<h1>مرحباً بكم في المنصة التعليمية</h1>\n<p>بيئة تطوير الويب التفاعلية.</p>',
-      starterCss: 'body { font-family: sans-serif; padding: 20px; color: #0F274A; }',
+      starterCss: 'body { font-family: sans-serif; padding: 20px; color: #235367; }',
       starterJs: 'console.log("جاهز للتعلم!");',
       expectedOutputHint: 'جرب تعديل النص وتشغيل الكود.',
     };
@@ -472,7 +480,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
 
   const renderVideoResourcesCard = (fullscreenMode = false) => (
     <div
-      className={`rounded-xl border border-[#D4AF37]/45 bg-gradient-to-br from-[#FBF6E6] to-[#F5F8FC] ${
+      className={`rounded-xl border border-[#D4AF37]/45 bg-gradient-to-br from-[#FBF6E6] to-[#F3F8FA] ${
         fullscreenMode ? 'p-6 sm:p-7 space-y-4 mt-8' : 'p-4 space-y-3'
       }`}
     >
@@ -486,14 +494,14 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
         </div>
         <div className="space-y-1">
           <h4
-            className={`font-bold text-[#0F274A] ${
+            className={`font-bold text-[#235367] ${
               fullscreenMode ? 'text-lg sm:text-xl' : 'text-xs sm:text-sm'
             }`}
           >
             {t('videoSectionHeading')}
           </h4>
           <p
-            className={`text-[#162235]/85 leading-relaxed ${
+            className={`text-[#142F3A]/85 leading-relaxed ${
               fullscreenMode ? 'text-sm sm:text-base' : 'text-[11px] sm:text-xs'
             }`}
           >
@@ -517,27 +525,27 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
   );
 
   return (
-    <div className="flex flex-col h-[calc(100vh-80px)] bg-[#F5F8FC] overflow-hidden select-none">
+    <div className="flex flex-col h-[calc(100vh-80px)] bg-[#F3F8FA] overflow-hidden select-none">
       {/* Workspace Top Toolbar */}
-      <div className="bg-white border-b border-[#D3DFEE] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-10">
+      <div className="bg-white border-b border-[#C9DCE3] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-10">
         {/* Left: Navigation & Lesson title */}
         <div className="flex items-center gap-3">
           <button
             onClick={onBackToCourses}
-            className="px-3 py-1.5 rounded-lg border border-[#D3DFEE] hover:border-[#0F274A] hover:bg-[#EAF0F8] text-[#0F274A] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all shadow-2xs group"
+            className="px-3 py-1.5 rounded-lg border border-[#C9DCE3] hover:border-[#235367] hover:bg-[#E6F0F4] text-[#235367] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all shadow-2xs group"
             title={language === 'ar' ? 'الرجوع إلى الصفحة السابقة' : 'Go back to previous page'}
           >
             {language === 'ar' ? (
-              <ArrowRight className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform text-[#0F274A]" />
+              <ArrowRight className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform text-[#235367]" />
             ) : (
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform text-[#0F274A]" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform text-[#235367]" />
             )}
             <span>{language === 'ar' ? 'رجوع للصفحة السابقة' : 'Back'}</span>
           </button>
 
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="p-1.5 rounded-lg border border-[#D3DFEE] hover:bg-[#EAF0F8] hover:text-[#0F274A] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="p-1.5 rounded-lg border border-[#C9DCE3] hover:bg-[#E6F0F4] hover:text-[#235367] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
             title={isSidebarOpen ? t('hideGuideBtn') : t('showGuideBtn')}
           >
             {isSidebarOpen ? (
@@ -560,7 +568,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
                 const firstLes = targetCourse?.modules?.[0]?.lessons?.[0]?.id;
                 if (firstLes) setSelectedLessonId(firstLes);
               }}
-              className="bg-[#EAF0F8] border border-[#0F274A]/30 text-[#0F274A] rounded-lg px-2.5 py-1 text-xs font-bold max-w-[140px] sm:max-w-[200px] truncate focus:border-[#0F274A] outline-hidden cursor-pointer"
+              className="bg-[#E6F0F4] border border-[#235367]/30 text-[#235367] rounded-lg px-2.5 py-1 text-xs font-bold max-w-[140px] sm:max-w-[200px] truncate focus:border-[#235367] outline-hidden cursor-pointer"
             >
               {allAvailableCourses.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -572,7 +580,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
             <select
               value={selectedLessonId}
               onChange={(e) => setSelectedLessonId(e.target.value)}
-              className="bg-[#F5F8FC] border border-[#D3DFEE] rounded-lg px-2.5 py-1 text-xs font-bold text-[#162235] max-w-[150px] sm:max-w-[240px] truncate focus:border-[#0F274A] outline-hidden cursor-pointer"
+              className="bg-[#F3F8FA] border border-[#C9DCE3] rounded-lg px-2.5 py-1 text-xs font-bold text-[#142F3A] max-w-[150px] sm:max-w-[240px] truncate focus:border-[#235367] outline-hidden cursor-pointer"
             >
               {allLessons.map((l, idx) => (
                 <option key={l.id} value={l.id}>
@@ -589,7 +597,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
             onClick={handleCompleteLesson}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               isCompleted
-                ? 'bg-[#EAF0F8] text-[#0F274A] border border-[#0F274A]/30'
+                ? 'bg-[#E6F0F4] text-[#235367] border border-[#235367]/30'
                 : 'btn-gold'
             }`}
           >
@@ -601,8 +609,8 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
             onClick={() => setIsAiOpen(!isAiOpen)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               isAiOpen
-                ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-sm'
-                : 'bg-[#FBF6E6] text-[#9A7418] border border-[#D4AF37]/50 hover:bg-[#D4AF37] hover:text-[#07152B]'
+                ? 'bg-gradient-to-r from-[#13303D] to-[#235367] text-white shadow-sm'
+                : 'bg-[#FBF6E6] text-[#9A7418] border border-[#D4AF37]/50 hover:bg-[#D4AF37] hover:text-[#0F2630]'
             }`}
             title={t('smartTutorBtn')}
           >
@@ -610,11 +618,11 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
             <span className="hidden sm:inline">{t('smartTutorBtn')}</span>
           </button>
 
-          <div className="flex items-center border border-[#D3DFEE] rounded-lg overflow-hidden bg-white">
+          <div className="flex items-center border border-[#C9DCE3] rounded-lg overflow-hidden bg-white">
             <button
               onClick={() => prevLesson && setSelectedLessonId(prevLesson.id)}
               disabled={!prevLesson}
-              className="p-1.5 hover:bg-[#EAF0F8] disabled:opacity-30 transition-colors cursor-pointer"
+              className="p-1.5 hover:bg-[#E6F0F4] disabled:opacity-30 transition-colors cursor-pointer"
               title={t('prevLessonTooltip')}
             >
               {language === 'ar' ? (
@@ -626,7 +634,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
             <button
               onClick={() => nextLesson && setSelectedLessonId(nextLesson.id)}
               disabled={!nextLesson}
-              className="p-1.5 hover:bg-[#EAF0F8] disabled:opacity-30 transition-colors cursor-pointer"
+              className="p-1.5 hover:bg-[#E6F0F4] disabled:opacity-30 transition-colors cursor-pointer"
               title={t('nextLessonTooltip')}
             >
               {language === 'ar' ? (
@@ -645,13 +653,13 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
           <aside
             ref={sidebarRef}
             data-lenis-prevent
-            className="w-full sm:w-80 md:w-96 bg-white border-l rtl:border-l ltr:border-r border-[#D3DFEE] flex flex-col shrink-0 overflow-y-auto p-5 space-y-5 text-start z-10 shadow-xs"
+            className="w-full sm:w-80 md:w-96 bg-white border-l rtl:border-l ltr:border-r border-[#C9DCE3] flex flex-col shrink-0 overflow-y-auto p-5 space-y-5 text-start z-10 shadow-xs"
           >
             <div className="space-y-1 pb-3 border-b border-[#E6EEF7] select-text">
               <span className="text-[11px] font-bold text-[#9A7418] uppercase tracking-wider block">
                 {moduleTitleDisplay}
               </span>
-              <h2 className="text-lg font-bold text-[#0F274A] leading-snug">
+              <h2 className="text-lg font-bold text-[#235367] leading-snug">
                 {lessonTitleDisplay}
               </h2>
               {language === 'ar' && currentLesson.titleEn && (
@@ -661,25 +669,25 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
               )}
             </div>
 
-            <div className="bg-[#F5F8FC] p-4 rounded-xl border border-[#D4AF37]/40 space-y-2 select-text">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F274A]">
+            <div className="bg-[#F3F8FA] p-4 rounded-xl border border-[#D4AF37]/40 space-y-2 select-text">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#235367]">
                 <Lightbulb className="w-4 h-4 text-[#D4AF37]" />
                 <span>{t('academicObjectiveHeading')}</span>
               </div>
-              <p className="text-xs text-[#162235] leading-relaxed">{currentLesson.objective}</p>
+              <p className="text-xs text-[#142F3A] leading-relaxed">{currentLesson.objective}</p>
             </div>
 
             {/* Theoretical Content Section with Fullscreen Expand Trigger */}
             <div ref={theorySectionRef} className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-bold text-sm text-[#0F274A] flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 text-[#0F274A] shrink-0" />
+                <h3 className="font-bold text-sm text-[#235367] flex items-center gap-1.5">
+                  <BookOpen className="w-4 h-4 text-[#235367] shrink-0" />
                   <span>{t('codingConceptHeading')}</span>
                 </h3>
                 <button
                   type="button"
                   onClick={openTheoryFullscreen}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EAF0F8] hover:bg-[#0F274A] text-[#0F274A] hover:text-white border border-[#0F274A]/25 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E6F0F4] hover:bg-[#235367] text-[#235367] hover:text-white border border-[#235367]/25 text-[11px] font-bold transition-colors cursor-pointer shrink-0"
                   title={t('expandTheoryTooltip')}
                   aria-label={t('expandTheoryTooltip')}
                 >
@@ -688,7 +696,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
                 </button>
               </div>
 
-              <div className="bg-[#F5F8FC]/85 p-4 rounded-xl border border-[#D3DFEE]">
+              <div className="bg-[#F3F8FA]/85 p-4 rounded-xl border border-[#C9DCE3]">
                 <TheoreticalContentView content={theoryText} isFullscreen={false} />
               </div>
             </div>
@@ -697,25 +705,25 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
 
             <div
               ref={practicalSectionRef}
-              className="p-4 rounded-xl bg-[#EAF0F8] border border-[#0F274A]/25 space-y-3 select-text"
+              className="p-4 rounded-xl bg-[#E6F0F4] border border-[#235367]/25 space-y-3 select-text"
             >
-              <h4 className="text-xs sm:text-sm font-bold text-[#0F274A] flex items-center gap-1.5">
-                <Wrench className="w-4 h-4 text-[#0F274A] shrink-0" />
+              <h4 className="text-xs sm:text-sm font-bold text-[#235367] flex items-center gap-1.5">
+                <Wrench className="w-4 h-4 text-[#235367] shrink-0" />
                 <span>{t('practicalExerciseHeading')}</span>
               </h4>
 
               {practicalText && (
-                <div className="bg-white/90 rounded-lg p-3 border border-[#0F274A]/15">
+                <div className="bg-white/90 rounded-lg p-3 border border-[#235367]/15">
                   <TheoreticalContentView content={practicalText} isFullscreen={false} />
                 </div>
               )}
 
-              <div className="pt-1 border-t border-[#0F274A]/15 space-y-1">
-                <div className="text-[11px] font-bold text-[#0F274A] flex items-center gap-1">
+              <div className="pt-1 border-t border-[#235367]/15 space-y-1">
+                <div className="text-[11px] font-bold text-[#235367] flex items-center gap-1">
                   <HelpCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{t('implementationHintHeading')}</span>
                 </div>
-                <p className="text-xs text-[#162235] leading-relaxed">
+                <p className="text-xs text-[#142F3A] leading-relaxed">
                   {currentLesson.expectedOutputHint}
                 </p>
               </div>
@@ -723,7 +731,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
 
             <button
               onClick={handleAskAiWithCode}
-              className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all shrink-0"
+              className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#13303D] to-[#235367] hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-all shrink-0"
             >
               <Sparkles className="w-4 h-4 text-[#D4AF37]" />
               <span>{t('scanCodeAiBtn')}</span>
@@ -759,14 +767,14 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
       {/* Fullscreen Theoretical Reader Overlay */}
       {isTheoryFullscreen && (
         <div
-          className="fixed inset-0 z-50 bg-[#F5F8FC] flex flex-col overflow-hidden"
+          className="fixed inset-0 z-50 bg-[#F3F8FA] flex flex-col overflow-hidden"
           role="dialog"
           aria-modal="true"
           aria-label={lessonTitleDisplay}
         >
-          <header className="bg-white border-b border-[#D3DFEE] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-2xs">
+          <header className="bg-white border-b border-[#C9DCE3] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-2xs">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-[#EAF0F8] border border-[#0F274A]/20 flex items-center justify-center text-[#0F274A] shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-[#E6F0F4] border border-[#235367]/20 flex items-center justify-center text-[#235367] shrink-0">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div className="min-w-0">
@@ -779,7 +787,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
                     {currentLesson.duration}
                   </span>
                 </div>
-                <h2 className="text-sm sm:text-lg font-bold text-[#0F274A] truncate">
+                <h2 className="text-sm sm:text-lg font-bold text-[#235367] truncate">
                   {lessonTitleDisplay}
                 </h2>
               </div>
@@ -789,7 +797,7 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
               <button
                 type="button"
                 onClick={jumpToPracticalExercise}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F5F8FC] hover:bg-[#EAF0F8] text-[#0F274A] border border-[#0F274A]/25 text-xs font-bold transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F3F8FA] hover:bg-[#E6F0F4] text-[#235367] border border-[#235367]/25 text-xs font-bold transition-colors cursor-pointer"
               >
                 <Wrench className="w-3.5 h-3.5" />
                 <span>{language === 'ar' ? 'الانتقال للتمرين العملي' : 'Go to Practice'}</span>
@@ -813,13 +821,13 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
             onScroll={handleFullscreenScroll}
             className="flex-1 overflow-y-auto px-3 sm:px-8 py-6 sm:py-10 select-text"
           >
-            <div className="max-w-4xl mx-auto bg-white rounded-2xl border border-[#D3DFEE] p-5 sm:p-8 md:p-10 shadow-sm space-y-6">
-              <div className="bg-[#F5F8FC] p-4 sm:p-5 rounded-xl border border-[#D4AF37]/40 space-y-1.5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0F274A]">
+            <div className="max-w-4xl mx-auto bg-white rounded-2xl border border-[#C9DCE3] p-5 sm:p-8 md:p-10 shadow-sm space-y-6">
+              <div className="bg-[#F3F8FA] p-4 sm:p-5 rounded-xl border border-[#D4AF37]/40 space-y-1.5">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#235367]">
                   <Lightbulb className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('academicObjectiveHeading')}</span>
                 </div>
-                <p className="text-sm sm:text-base text-[#162235] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#142F3A] leading-relaxed">
                   {currentLesson.objective}
                 </p>
               </div>
@@ -828,11 +836,11 @@ export const LearningWorkspacePage: React.FC<LearningWorkspacePageProps> = ({
 
               {renderVideoResourcesCard(true)}
 
-              <div className="pt-6 border-t border-[#EAF0F8] flex flex-wrap items-center justify-between gap-3">
+              <div className="pt-6 border-t border-[#E6F0F4] flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={closeTheoryFullscreen}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#D3DFEE] hover:border-[#0F274A] hover:bg-[#EAF0F8] text-[#0F274A] text-sm font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#C9DCE3] hover:border-[#235367] hover:bg-[#E6F0F4] text-[#235367] text-sm font-bold transition-colors cursor-pointer"
                 >
                   <Minimize2 className="w-4 h-4" />
                   <span>{t('closeFullscreenBtn')}</span>

@@ -172,11 +172,11 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border border-[#D3DFEE] shadow-2xl overflow-hidden">
+    <div className="flex flex-col h-full bg-white rounded-xl border border-[#C9DCE3] shadow-2xl overflow-hidden">
       {/* Top Navy Gradient Header */}
-      <div className="bg-gradient-to-r from-[#08172E] via-[#0F274A] to-[#1A3F73] text-white p-4 flex items-center justify-between shadow-xs border-b-2 border-[#D4AF37]">
+      <div className="bg-gradient-to-r from-[#102935] via-[#235367] to-[#235367] text-white p-4 flex items-center justify-between shadow-xs border-b-2 border-[#D4AF37]">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-[#D4AF37] text-[#07152B] flex items-center justify-center shadow-inner">
+          <div className="w-9 h-9 rounded-full bg-[#D4AF37] text-[#0F2630] flex items-center justify-center shadow-inner">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
@@ -200,11 +200,11 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
       </div>
 
       {/* Quick Action Suggestion Buttons */}
-      <div className="bg-[#F5F8FC] border-b border-[#D3DFEE] p-2.5 flex flex-wrap gap-1.5 select-none text-xs">
+      <div className="bg-[#F3F8FA] border-b border-[#C9DCE3] p-2.5 flex flex-wrap gap-1.5 select-none text-xs">
         <button
           onClick={() => sendQuery('analyze')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-[#D4AF37]/50 text-[#162235] hover:bg-[#D4AF37] hover:text-[#07152B] transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#D4AF37]/50 text-[#142F3A] hover:bg-[#D4AF37] hover:text-[#0F2630] transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
           <AlertTriangle className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>{t('actionAnalyzeErrors')}</span>
@@ -213,7 +213,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
         <button
           onClick={() => sendQuery('hint')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-[#0F274A]/30 text-[#0F274A] hover:bg-[#0F274A] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#235367]/30 text-[#235367] hover:bg-[#235367] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
           <Lightbulb className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>{t('actionSmartHint')}</span>
@@ -222,7 +222,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
         <button
           onClick={() => sendQuery('debug')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-[#D3DFEE] text-[#162235] hover:bg-[#0F274A] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#C9DCE3] text-[#142F3A] hover:bg-[#235367] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
           <Wrench className="w-3.5 h-3.5" />
           <span>{t('actionDebugSteps')}</span>
@@ -231,15 +231,15 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
         <button
           onClick={() => sendQuery('explain')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-[#D3DFEE] text-[#162235] hover:bg-[#0F274A] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#C9DCE3] text-[#142F3A] hover:bg-[#235367] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
-          <BookOpen className="w-3.5 h-3.5 text-[#1D4680]" />
+          <BookOpen className="w-3.5 h-3.5 text-[#2B657D]" />
           <span>{t('actionExplainConcept')}</span>
         </button>
       </div>
 
       {/* Chat Messages Body */}
-      <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F5F8FC]">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F3F8FA]">
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -250,8 +250,8 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
             <div
               className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs ${
                 msg.sender === 'user'
-                  ? 'bg-[#0F274A] text-white'
-                  : 'bg-[#D4AF37] text-[#07152B]'
+                  ? 'bg-[#235367] text-white'
+                  : 'bg-[#D4AF37] text-[#0F2630]'
               }`}
             >
               {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -260,8 +260,8 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
             <div
               className={`max-w-[85%] rounded-2xl p-3.5 text-sm shadow-xs ${
                 msg.sender === 'user'
-                  ? 'bg-gradient-to-br from-[#0B1F3E] to-[#1A3F73] text-white rounded-tr-none'
-                  : 'bg-white text-[#162235] border border-[#D3DFEE] rounded-tl-none'
+                  ? 'bg-gradient-to-br from-[#13303D] to-[#235367] text-white rounded-tr-none'
+                  : 'bg-white text-[#142F3A] border border-[#C9DCE3] rounded-tl-none'
               }`}
             >
               <div className="whitespace-pre-wrap leading-relaxed font-sans select-text text-start">
@@ -276,7 +276,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
                 {msg.sender === 'ai' && (
                   <button
                     onClick={() => copyToClipboard(msg.text, msg.id)}
-                    className="hover:text-[#0F274A] flex items-center gap-1 cursor-pointer"
+                    className="hover:text-[#235367] flex items-center gap-1 cursor-pointer"
                     title={t('copyReplyBtn')}
                   >
                     {copiedId === msg.id ? (
@@ -294,13 +294,13 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
 
         {isLoading && (
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#07152B] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#0F2630] flex items-center justify-center">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="bg-white border border-[#D3DFEE] rounded-2xl rounded-tl-none p-3 shadow-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#0F274A] animate-bounce" />
-              <span className="w-2 h-2 rounded-full bg-[#0F274A] animate-bounce [animation-delay:0.2s]" />
-              <span className="w-2 h-2 rounded-full bg-[#0F274A] animate-bounce [animation-delay:0.4s]" />
+            <div className="bg-white border border-[#C9DCE3] rounded-2xl rounded-tl-none p-3 shadow-xs flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#235367] animate-bounce" />
+              <span className="w-2 h-2 rounded-full bg-[#235367] animate-bounce [animation-delay:0.2s]" />
+              <span className="w-2 h-2 rounded-full bg-[#235367] animate-bounce [animation-delay:0.4s]" />
               <span className="text-xs text-slate-500 font-medium mx-2">{t('aiThinkingMessage')}</span>
             </div>
           </div>
@@ -315,7 +315,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
           e.preventDefault();
           sendQuery('chat');
         }}
-        className="p-3 bg-white border-t border-[#D3DFEE] flex items-center gap-2"
+        className="p-3 bg-white border-t border-[#C9DCE3] flex items-center gap-2"
       >
         <input
           type="text"
@@ -323,7 +323,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
           onChange={(e) => setInputText(e.target.value)}
           placeholder={t('aiInputPlaceholder')}
           disabled={isLoading}
-          className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#D3DFEE] focus:outline-hidden focus:border-[#0F274A] text-sm text-[#162235] placeholder:text-slate-400"
+          className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#C9DCE3] focus:outline-hidden focus:border-[#235367] text-sm text-[#142F3A] placeholder:text-slate-400"
         />
         <button
           type="submit"

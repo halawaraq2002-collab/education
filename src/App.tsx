@@ -24,10 +24,14 @@ interface AppShellProps {
   handleGoBack: () => void;
   selectedCourseId: string;
   selectedLessonId: string;
+  workspaceOpenAi: boolean;
+  setWorkspaceOpenAi: (open: boolean) => void;
   handleSelectCourse: (courseId: string) => void;
   handleStartLesson: (courseId: string, lessonId: string) => void;
   isAuthModalOpen: boolean;
-  setIsAuthModalOpen: (open: boolean) => void;
+  authModalTab: 'login' | 'register';
+  openAuthModal: (tab?: 'login' | 'register') => void;
+  closeAuthModal: () => void;
 }
 
 const AppShell: React.FC<AppShellProps> = ({
@@ -36,10 +40,14 @@ const AppShell: React.FC<AppShellProps> = ({
   handleGoBack,
   selectedCourseId,
   selectedLessonId,
+  workspaceOpenAi,
+  setWorkspaceOpenAi,
   handleSelectCourse,
   handleStartLesson,
   isAuthModalOpen,
-  setIsAuthModalOpen,
+  authModalTab,
+  openAuthModal,
+  closeAuthModal,
 }) => {
   const { courses } = useAuth();
   const { scrollToTop } = useMotion();
@@ -47,11 +55,19 @@ const AppShell: React.FC<AppShellProps> = ({
   const selectedCourse = activeCourses.find((c) => c.id === selectedCourseId) || activeCourses[0];
 
   const handleNavigate = (v: string) => {
+    if (v === 'ai-tutor') {
+      setWorkspaceOpenAi(true);
+      navigateToView('workspace');
+      scrollToTop(false);
+      return;
+    }
+    setWorkspaceOpenAi(false);
     navigateToView(v);
     scrollToTop(false);
   };
 
   const handleBack = () => {
+    setWorkspaceOpenAi(false);
     handleGoBack();
     scrollToTop(false);
   };
@@ -60,14 +76,15 @@ const AppShell: React.FC<AppShellProps> = ({
     currentView === 'course-details' ? `${currentView}-${selectedCourseId}` : currentView;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F8FC] text-[#162235] selection:bg-[#EAF0F8] selection:text-[#0F274A]">
+    <div className="min-h-screen flex flex-col bg-[#F3F8FA] text-[#142F3A] selection:bg-[#E6F0F4] selection:text-[#235367]">
       {/* Navigation Bar */}
       <Navbar
         currentView={currentView}
         setCurrentView={handleNavigate}
-        openAuthModal={() => setIsAuthModalOpen(true)}
+        openAuthModal={openAuthModal}
         onGoBack={handleBack}
         canGoBack={currentView !== 'home'}
+        isAiActive={currentView === 'workspace' && workspaceOpenAi}
       />
 
       {/* Dynamic Page View with GSAP Page Transitions */}
@@ -77,7 +94,7 @@ const AppShell: React.FC<AppShellProps> = ({
             <HomePage
               setCurrentView={handleNavigate}
               onSelectCourse={handleSelectCourse}
-              openAuthModal={() => setIsAuthModalOpen(true)}
+              openAuthModal={openAuthModal}
             />
           )}
 
@@ -100,6 +117,7 @@ const AppShell: React.FC<AppShellProps> = ({
             <LearningWorkspacePage
               initialCourseId={selectedCourseId}
               initialLessonId={selectedLessonId}
+              initialOpenAi={workspaceOpenAi}
               onBackToCourses={handleBack}
             />
           )}
@@ -133,7 +151,8 @@ const AppShell: React.FC<AppShellProps> = ({
       {/* Authentication Modal */}
       <AuthModal
         isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
+        onClose={closeAuthModal}
+        defaultTab={authModalTab}
       />
     </div>
   );
@@ -144,11 +163,18 @@ export default function App() {
   const [viewHistory, setViewHistory] = useState<string[]>(['home']);
   const [selectedCourseId, setSelectedCourseId] = useState<string>('web-fundamentals');
   const [selectedLessonId, setSelectedLessonId] = useState<string>('wf-1');
+  const [workspaceOpenAi, setWorkspaceOpenAi] = useState<boolean>(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [authModalTab, setAuthModalTab] = useState<'login' | 'register'>('login');
 
   useEffect(() => {
     testFirestoreConnection();
   }, []);
+
+  const openAuthModal = (tab: 'login' | 'register' = 'login') => {
+    setAuthModalTab(tab);
+    setIsAuthModalOpen(true);
+  };
 
   const navigateToView = (v: string) => {
     setViewHistory((prev) => (prev[prev.length - 1] === v ? prev : [...prev, v]));
@@ -180,6 +206,7 @@ export default function App() {
   };
 
   const handleStartLesson = (courseId: string, lessonId: string) => {
+    setWorkspaceOpenAi(false);
     setSelectedCourseId(courseId);
     setSelectedLessonId(lessonId);
     navigateToView('workspace');
@@ -196,10 +223,14 @@ export default function App() {
           handleGoBack={handleGoBack}
           selectedCourseId={selectedCourseId}
           selectedLessonId={selectedLessonId}
+          workspaceOpenAi={workspaceOpenAi}
+          setWorkspaceOpenAi={setWorkspaceOpenAi}
           handleSelectCourse={handleSelectCourse}
           handleStartLesson={handleStartLesson}
           isAuthModalOpen={isAuthModalOpen}
-          setIsAuthModalOpen={setIsAuthModalOpen}
+          authModalTab={authModalTab}
+          openAuthModal={openAuthModal}
+          closeAuthModal={() => setIsAuthModalOpen(false)}
         />
       </SmoothScrollProvider>
     </AuthProvider>

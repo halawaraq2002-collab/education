@@ -1,4 +1,4 @@
-import React, { useState, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { useAuth, isValidEmailFormat } from '../context/AuthContext';
 import { gsap } from '../lib/gsapSetup';
 import {
@@ -34,6 +34,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [errorMsg, setErrorMsg] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      setTab(defaultTab);
+      setErrorMsg('');
+      setSuccessMsg('');
+    }
+  }, [isOpen, defaultTab]);
 
   useLayoutEffect(() => {
     if (!isOpen || !cardRef.current) return;
@@ -112,11 +120,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   return (
     <div
       data-lenis-prevent
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#061124]/70 backdrop-blur-xs p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1E26]/70 backdrop-blur-xs p-4 overflow-y-auto"
     >
       <div
         ref={cardRef}
-        className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#D3DFEE] overflow-hidden"
+        className="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-[#C9DCE3] overflow-hidden"
       >
         {/* Top Navy Gradient Header */}
         <div className="bg-navy-hero text-white p-6 text-center relative border-b-4 border-[#D4AF37]">
@@ -145,7 +153,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-[#D3DFEE] bg-[#F5F8FC] text-xs font-bold text-center">
+        <div className="flex border-b border-[#C9DCE3] bg-[#F3F8FA] text-xs font-bold text-center">
           <button
             onClick={() => {
               setTab('login');
@@ -153,8 +161,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }}
             className={`flex-1 py-3 transition-colors cursor-pointer ${
               tab === 'login'
-                ? 'border-b-2 border-[#0F274A] text-[#0F274A] bg-white'
-                : 'text-[#5B6B82] hover:text-[#0F274A]'
+                ? 'border-b-2 border-[#235367] text-[#235367] bg-white'
+                : 'text-[#4C6B78] hover:text-[#235367]'
             }`}
           >
             {isAr ? 'تسجيل الدخول' : 'Sign In'}
@@ -166,8 +174,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             }}
             className={`flex-1 py-3 transition-colors cursor-pointer ${
               tab === 'register'
-                ? 'border-b-2 border-[#0F274A] text-[#0F274A] bg-white'
-                : 'text-[#5B6B82] hover:text-[#0F274A]'
+                ? 'border-b-2 border-[#235367] text-[#235367] bg-white'
+                : 'text-[#4C6B78] hover:text-[#235367]'
             }`}
           >
             {isAr ? 'إنشاء حساب جديد' : 'Create Account'}
@@ -177,8 +185,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Form Body */}
         <div className="p-6">
           {successMsg && (
-            <div className="mb-4 p-3 rounded-lg bg-[#EAF0F8] border border-[#0F274A]/30 text-[#0F274A] text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#0F274A] shrink-0" />
+            <div className="mb-4 p-3 rounded-lg bg-[#E6F0F4] border border-[#235367]/30 text-[#235367] text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#235367] shrink-0" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -193,7 +201,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             {tab === 'register' && (
               <div>
-                <label className="block text-xs font-bold text-[#162235] mb-1">
+                <label className="block text-xs font-bold text-[#142F3A] mb-1">
                   {isAr ? 'الاسم الكامل:' : 'Full Name:'}
                 </label>
                 <div className="relative">
@@ -204,14 +212,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={isAr ? 'محمد بن عبد الله' : 'Alex Morgan'}
-                    className="w-full pr-9 pl-3 py-2 border border-[#D3DFEE] rounded-lg text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                    className="w-full pr-9 pl-3 py-2 border border-[#C9DCE3] rounded-lg text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                   />
                 </div>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-bold text-[#162235] mb-1">
+              <label className="block text-xs font-bold text-[#142F3A] mb-1">
                 {isAr ? 'البريد الإلكتروني:' : 'Email Address:'}
               </label>
               <div className="relative">
@@ -222,7 +230,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full pr-9 pl-3 py-2 border border-[#D3DFEE] rounded-lg text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                  className="w-full pr-9 pl-3 py-2 border border-[#C9DCE3] rounded-lg text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                 />
               </div>
             </div>
@@ -230,7 +238,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {tab !== 'forgot' && (
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="block text-xs font-bold text-[#162235]">
+                  <label className="block text-xs font-bold text-[#142F3A]">
                     {isAr ? 'كلمة المرور:' : 'Password:'}
                   </label>
                   {tab === 'login' && (
@@ -240,7 +248,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         setTab('forgot');
                         setErrorMsg('');
                       }}
-                      className="text-[11px] text-[#0F274A] hover:underline cursor-pointer"
+                      className="text-[11px] text-[#235367] hover:underline cursor-pointer"
                     >
                       {isAr ? 'نسيت كلمة المرور؟' : 'Forgot password?'}
                     </button>
@@ -255,7 +263,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pr-9 pl-3 py-2 border border-[#D3DFEE] rounded-lg text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                    className="w-full pr-9 pl-3 py-2 border border-[#C9DCE3] rounded-lg text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                   />
                 </div>
               </div>
@@ -286,11 +294,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           {/* Social / Google Sign-in */}
           <div className="my-5 flex items-center">
-            <div className="flex-1 border-t border-[#D3DFEE]" />
-            <span className="px-3 text-[11px] text-[#5B6B82]">
+            <div className="flex-1 border-t border-[#C9DCE3]" />
+            <span className="px-3 text-[11px] text-[#4C6B78]">
               {isAr ? 'أو عبر حساب Google الموثق' : 'Or sign in with Google'}
             </span>
-            <div className="flex-1 border-t border-[#D3DFEE]" />
+            <div className="flex-1 border-t border-[#C9DCE3]" />
           </div>
 
           <button
@@ -298,7 +306,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               await signInWithGoogle();
               onClose();
             }}
-            className="btn-navy-animated w-full py-2.5 px-4 rounded-lg border border-[#D3DFEE] hover:border-[#0F274A] bg-white hover:bg-[#F5F8FC] text-xs font-semibold text-[#162235] flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
+            className="btn-navy-animated w-full py-2.5 px-4 rounded-lg border border-[#C9DCE3] hover:border-[#235367] bg-white hover:bg-[#F3F8FA] text-xs font-semibold text-[#142F3A] flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path

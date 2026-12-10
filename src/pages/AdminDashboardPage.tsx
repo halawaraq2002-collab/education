@@ -173,7 +173,7 @@ export const AdminDashboardPage: React.FC = () => {
       totalLessons: 1,
       category: newCourseForm.category,
       iconName: 'Code',
-      color: 'bg-[#0F274A]',
+      color: 'bg-[#235367]',
       imageUrl: newCourseForm.imageUrl,
       overview: newCourseForm.descriptionAr || 'نظرة عامة على المقرر التخصصي الجديد.',
       learningObjectives: [
@@ -198,7 +198,7 @@ export const AdminDashboardPage: React.FC = () => {
               objective: newCourseForm.firstLessonObjective,
               explanation: 'ابدأ بكتابة كودك الأول وجرب النتائج في بيئة التطوير المباشرة.',
               starterHtml: `<h1>${newCourseForm.titleAr}</h1>\n<p>مرحباً بك في المقرر التعليمي الجديد.</p>`,
-              starterCss: 'body { font-family: sans-serif; padding: 24px; color: #0F274A; }',
+              starterCss: 'body { font-family: sans-serif; padding: 24px; color: #235367; }',
               starterJs: 'console.log("المقرر جاهز للتعلم!");',
               expectedOutputHint: 'جرب تعديل الكود واضغط تشغيل لرؤية النتيجة.',
             },
@@ -269,7 +269,7 @@ export const AdminDashboardPage: React.FC = () => {
   };
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10 overflow-x-hidden">
+    <div ref={pageRef} className="bg-[#F3F8FA] min-h-screen py-10 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Admin Header */}
         <div className="admin-header-right bg-navy-hero text-white p-6 sm:p-8 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-start">
@@ -306,50 +306,50 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* 4 Statistics KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
-            <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiTotalStudents')}</span>
-            <div className="text-2xl font-black text-[#0F274A] mt-1">12,540</div>
-            <span className="text-[11px] text-[#1D4680] font-semibold mt-1 block">
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs text-start">
+            <span className="text-xs font-semibold text-[#4C6B78]">{t('kpiTotalStudents')}</span>
+            <div className="text-2xl font-black text-[#235367] mt-1">12,540</div>
+            <span className="text-[11px] text-[#2B657D] font-semibold mt-1 block">
               {t('kpiIncreaseRate')}
             </span>
           </div>
 
-          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
-            <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiActiveCourses')}</span>
-            <div className="text-2xl font-black text-[#162235] mt-1">
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs text-start">
+            <span className="text-xs font-semibold text-[#4C6B78]">{t('kpiActiveCourses')}</span>
+            <div className="text-2xl font-black text-[#142F3A] mt-1">
               {courses.length} {language === 'ar' ? 'مسارات معتمدة' : 'Certified Tracks'}
             </div>
-            <span className="text-[11px] text-[#5B6B82] font-semibold mt-1 block">
+            <span className="text-[11px] text-[#4C6B78] font-semibold mt-1 block">
               {courses.reduce((acc, c) => acc + (c.totalLessons || 0), 0)}{' '}
               {language === 'ar' ? 'درساً وتكليفاً عملياً' : 'Interactive Labs'}
             </span>
           </div>
 
-          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
-            <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiAvgGpa')}</span>
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs text-start">
+            <span className="text-xs font-semibold text-[#4C6B78]">{t('kpiAvgGpa')}</span>
             <div className="text-2xl font-black text-[#9A7418] mt-1">3.78 / 4.0</div>
             <span className="text-[11px] text-[#9A7418] font-semibold mt-1 block">
               {t('kpiGpaBadge')}
             </span>
           </div>
 
-          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs text-start">
-            <span className="text-xs font-semibold text-[#5B6B82]">{t('kpiCapstoneRate')}</span>
-            <div className="text-2xl font-black text-[#0F274A] mt-1">94.2%</div>
-            <span className="text-[11px] text-[#1D4680] font-semibold mt-1 block">
+          <div className="admin-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs text-start">
+            <span className="text-xs font-semibold text-[#4C6B78]">{t('kpiCapstoneRate')}</span>
+            <div className="text-2xl font-black text-[#235367] mt-1">94.2%</div>
+            <span className="text-[11px] text-[#2B657D] font-semibold mt-1 block">
               {t('kpiReadyJobMarket')}
             </span>
           </div>
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex border-b border-[#D3DFEE] bg-white p-2 rounded-2xl gap-2 overflow-x-auto text-xs font-bold shadow-2xs">
+        <div className="flex border-b border-[#C9DCE3] bg-white p-2 rounded-2xl gap-2 overflow-x-auto text-xs font-bold shadow-2xs">
           <button
             onClick={() => setActiveTab('courses')}
             className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'courses'
-                ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
-                : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
+                ? 'bg-gradient-to-r from-[#13303D] to-[#235367] text-white shadow-xs'
+                : 'text-[#4C6B78] hover:bg-[#E6F0F4] hover:text-[#235367]'
             }`}
           >
             <BookOpen className="w-4 h-4 text-[#D4AF37]" />
@@ -362,8 +362,8 @@ export const AdminDashboardPage: React.FC = () => {
             onClick={() => setActiveTab('students')}
             className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'students'
-                ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
-                : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
+                ? 'bg-gradient-to-r from-[#13303D] to-[#235367] text-white shadow-xs'
+                : 'text-[#4C6B78] hover:bg-[#E6F0F4] hover:text-[#235367]'
             }`}
           >
             <Users className="w-4 h-4 text-[#D4AF37]" />
@@ -376,8 +376,8 @@ export const AdminDashboardPage: React.FC = () => {
             onClick={() => setActiveTab('quizzes')}
             className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'quizzes'
-                ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
-                : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
+                ? 'bg-gradient-to-r from-[#13303D] to-[#235367] text-white shadow-xs'
+                : 'text-[#4C6B78] hover:bg-[#E6F0F4] hover:text-[#235367]'
             }`}
           >
             <FileQuestion className="w-4 h-4 text-[#D4AF37]" />
@@ -388,8 +388,8 @@ export const AdminDashboardPage: React.FC = () => {
             onClick={() => setActiveTab('analytics')}
             className={`px-5 py-2.5 rounded-xl btn-navy-animated cursor-pointer flex items-center gap-2 ${
               activeTab === 'analytics'
-                ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white shadow-xs'
-                : 'text-[#5B6B82] hover:bg-[#EAF0F8] hover:text-[#0F274A]'
+                ? 'bg-gradient-to-r from-[#13303D] to-[#235367] text-white shadow-xs'
+                : 'text-[#4C6B78] hover:bg-[#E6F0F4] hover:text-[#235367]'
             }`}
           >
             <BarChart3 className="w-4 h-4 text-[#D4AF37]" />
@@ -399,15 +399,15 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* Tab 1: Courses Management */}
         {activeTab === 'courses' && (
-          <div className="bg-white rounded-3xl border border-[#D3DFEE] shadow-xs p-6 space-y-6">
+          <div className="bg-white rounded-3xl border border-[#C9DCE3] shadow-xs p-6 space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <h3 className="text-lg font-bold text-[#0F274A]">
+                <h3 className="text-lg font-bold text-[#235367]">
                   {language === 'ar'
                     ? 'إدارة المقررات والمناهج التعليمية'
                     : 'Course & Curriculum Management'}
                 </h3>
-                <p className="text-xs text-[#5B6B82]">
+                <p className="text-xs text-[#4C6B78]">
                   {language === 'ar'
                     ? 'صلاحيات كاملة للمشرف التعليمي لإضافة مواد جديدة، تحديث الدروس، أو حذف المقررات.'
                     : 'Full administrative authority to create new subjects, update syllabus, and manage courses.'}
@@ -433,10 +433,10 @@ export const AdminDashboardPage: React.FC = () => {
                 return (
                   <div
                     key={c.id}
-                    className="admin-course-card p-4 rounded-2xl border border-[#D3DFEE] bg-[#F5F8FC]/60 flex flex-col justify-between space-y-3 group hover:border-[#0F274A]/50 transition-all text-start"
+                    className="admin-course-card p-4 rounded-2xl border border-[#C9DCE3] bg-[#F3F8FA]/60 flex flex-col justify-between space-y-3 group hover:border-[#235367]/50 transition-all text-start"
                   >
                     {c.imageUrl && (
-                      <div className="w-full h-36 rounded-xl navy-media-frame border border-[#D3DFEE]">
+                      <div className="w-full h-36 rounded-xl navy-media-frame border border-[#C9DCE3]">
                         <img
                           src={c.imageUrl}
                           alt={titleDisplay}
@@ -444,7 +444,7 @@ export const AdminDashboardPage: React.FC = () => {
                         />
                         <div className="navy-media-grade" />
                         <div className="navy-media-scrim" />
-                        <span className="absolute top-2 right-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/95 text-[#0F274A] shadow-xs backdrop-blur-xs">
+                        <span className="absolute top-2 right-2 z-10 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/95 text-[#235367] shadow-xs backdrop-blur-xs">
                           {c.category}
                         </span>
                       </div>
@@ -452,19 +452,19 @@ export const AdminDashboardPage: React.FC = () => {
 
                     <div className="space-y-2">
                       <div className="flex justify-between items-start">
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EAF0F8] text-[#0F274A]">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6F0F4] text-[#235367]">
                           {c.level}
                         </span>
                         <span className="text-xs text-slate-400 font-mono" dir="ltr">
                           {c.duration}
                         </span>
                       </div>
-                      <h4 className="font-bold text-sm text-[#162235]">{titleDisplay}</h4>
-                      <p className="text-xs text-[#5B6B82] line-clamp-2">{descDisplay}</p>
+                      <h4 className="font-bold text-sm text-[#142F3A]">{titleDisplay}</h4>
+                      <p className="text-xs text-[#4C6B78] line-clamp-2">{descDisplay}</p>
                     </div>
 
                     <div className="pt-3 border-t border-[#E6EEF7] flex items-center justify-between">
-                      <span className="text-xs text-[#0F274A] font-bold">
+                      <span className="text-xs text-[#235367] font-bold">
                         {c.totalLessons} {t('lessonsCountSuffix')}
                       </span>
 
@@ -486,7 +486,7 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* Tab 2: Students Management */}
         {activeTab === 'students' && (
-          <div className="bg-white rounded-3xl border border-[#D3DFEE] shadow-xs p-6 space-y-6">
+          <div className="bg-white rounded-3xl border border-[#C9DCE3] shadow-xs p-6 space-y-6">
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
               <div className="relative w-full sm:w-80">
                 <Search className="w-4 h-4 text-slate-400 absolute rtl:right-3.5 ltr:left-3.5 top-3" />
@@ -495,11 +495,11 @@ export const AdminDashboardPage: React.FC = () => {
                   value={studentSearch}
                   onChange={(e) => setStudentSearch(e.target.value)}
                   placeholder={t('searchStudentsInput')}
-                  className="w-full rtl:pr-10 rtl:pl-4 ltr:pl-10 ltr:pr-4 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                  className="w-full rtl:pr-10 rtl:pl-4 ltr:pl-10 ltr:pr-4 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                 />
               </div>
 
-              <div className="text-xs text-[#5B6B82]">
+              <div className="text-xs text-[#4C6B78]">
                 {language === 'ar'
                   ? `عرض ${filteredStudents.length} طلاب مسجلين`
                   : `Showing ${filteredStudents.length} enrolled students`}
@@ -509,7 +509,7 @@ export const AdminDashboardPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-start text-xs">
                 <thead>
-                  <tr className="border-b border-[#D3DFEE] text-[#0F274A] bg-[#F5F8FC]">
+                  <tr className="border-b border-[#C9DCE3] text-[#235367] bg-[#F3F8FA]">
                     <th className="p-3.5 font-bold">{t('colStudentName')}</th>
                     <th className="p-3.5 font-bold">{language === 'ar' ? 'المعرف' : 'ID'}</th>
                     <th className="p-3.5 font-bold">{t('colEnrolledCourse')}</th>
@@ -520,18 +520,18 @@ export const AdminDashboardPage: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-[#E6EEF7]">
                   {filteredStudents.map((s) => (
-                    <tr key={s.id} className="hover:bg-[#F5F8FC]/80 transition-colors">
-                      <td className="p-3.5 font-bold text-[#162235]">
+                    <tr key={s.id} className="hover:bg-[#F3F8FA]/80 transition-colors">
+                      <td className="p-3.5 font-bold text-[#142F3A]">
                         {s.name}
                         <span className="block text-[10px] text-slate-400 font-normal">{s.email}</span>
                       </td>
-                      <td className="p-3.5 font-mono text-[#0F274A] font-bold">{s.academicId}</td>
-                      <td className="p-3.5 text-[#162235]">{s.enrolledCourse}</td>
+                      <td className="p-3.5 font-mono text-[#235367] font-bold">{s.academicId}</td>
+                      <td className="p-3.5 text-[#142F3A]">{s.enrolledCourse}</td>
                       <td className="p-3.5">
                         <div className="flex items-center gap-2">
-                          <div className="w-20 bg-[#D3DFEE] h-1.5 rounded-full overflow-hidden">
+                          <div className="w-20 bg-[#C9DCE3] h-1.5 rounded-full overflow-hidden">
                             <div
-                              className="bg-gradient-to-r from-[#0F274A] to-[#D4AF37] h-full rounded-full"
+                              className="bg-gradient-to-r from-[#235367] to-[#D4AF37] h-full rounded-full"
                               style={{ width: `${s.progress}%` }}
                             />
                           </div>
@@ -544,7 +544,7 @@ export const AdminDashboardPage: React.FC = () => {
                           onClick={() => toggleStudentStatus(s.id)}
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer hover:opacity-80 transition-opacity ${
                             s.status === 'متخرج'
-                              ? 'bg-[#EAF0F8] text-[#0F274A]'
+                              ? 'bg-[#E6F0F4] text-[#235367]'
                               : s.status === 'نشط'
                               ? 'bg-emerald-100 text-emerald-800'
                               : 'bg-amber-100 text-amber-800'
@@ -564,8 +564,8 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* Tab 3: Quizzes Bank */}
         {activeTab === 'quizzes' && (
-          <div className="bg-white rounded-3xl border border-[#D3DFEE] shadow-xs p-6 space-y-6 text-start">
-            <h3 className="text-lg font-bold text-[#0F274A]">
+          <div className="bg-white rounded-3xl border border-[#C9DCE3] shadow-xs p-6 space-y-6 text-start">
+            <h3 className="text-lg font-bold text-[#235367]">
               {language === 'ar'
                 ? 'بنك الاختبارات التعليمية ومعايير النجاح'
                 : 'Educational Quiz Bank & Passing Criteria'}
@@ -577,18 +577,18 @@ export const AdminDashboardPage: React.FC = () => {
                 return (
                   <div
                     key={c.quiz.id}
-                    className="p-5 rounded-2xl border border-[#D3DFEE] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#F5F8FC]/60"
+                    className="p-5 rounded-2xl border border-[#C9DCE3] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#F3F8FA]/60"
                   >
                     <div>
-                      <h4 className="font-bold text-sm text-[#162235]">{c.quiz.title}</h4>
-                      <p className="text-xs text-[#5B6B82] mt-0.5">
+                      <h4 className="font-bold text-sm text-[#142F3A]">{c.quiz.title}</h4>
+                      <p className="text-xs text-[#4C6B78] mt-0.5">
                         {language === 'ar'
                           ? `المقرر: ${titleDisplay} • ${c.quiz.questions.length} أسئلة موضوعية مع التصحيح التلقائي`
                           : `Course: ${titleDisplay} • ${c.quiz.questions.length} Objective questions with auto-grading`}
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="text-xs font-bold bg-[#EAF0F8] text-[#0F274A] px-3 py-1 rounded-full">
+                      <span className="text-xs font-bold bg-[#E6F0F4] text-[#235367] px-3 py-1 rounded-full">
                         {t('passScorePrefix')} {c.quiz.passingScore}%
                       </span>
                       <span className="text-xs font-bold text-[#9A7418]">
@@ -604,23 +604,23 @@ export const AdminDashboardPage: React.FC = () => {
 
         {/* Tab 4: Analytics */}
         {activeTab === 'analytics' && (
-          <div className="bg-white rounded-3xl border border-[#D3DFEE] shadow-xs p-6 space-y-6 text-start">
-            <h3 className="text-lg font-bold text-[#0F274A]">
+          <div className="bg-white rounded-3xl border border-[#C9DCE3] shadow-xs p-6 space-y-6 text-start">
+            <h3 className="text-lg font-bold text-[#235367]">
               {language === 'ar'
                 ? 'مؤشرات الجودة والاعتماد التعليمي'
                 : 'Quality & Accreditation Metrics'}
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-              <div className="p-5 rounded-2xl bg-[#F5F8FC] border border-[#D4AF37]/40 space-y-3">
-                <h4 className="font-bold text-[#0F274A]">
+              <div className="p-5 rounded-2xl bg-[#F3F8FA] border border-[#D4AF37]/40 space-y-3">
+                <h4 className="font-bold text-[#235367]">
                   {language === 'ar'
                     ? 'معايير الجودة والتقييم التعليمية:'
                     : 'Quality & Evaluation Standards:'}
                 </h4>
-                <ul className="space-y-2 text-xs text-[#162235]">
+                <ul className="space-y-2 text-xs text-[#142F3A]">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F274A]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#235367]" />
                     <span>
                       {language === 'ar'
                         ? 'الهوية البصرية الموحدة (الأزرق الكحلي وتدرجاته والذهب الملكي)'
@@ -628,7 +628,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F274A]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#235367]" />
                     <span>
                       {language === 'ar'
                         ? 'محرر أكواد حقيقي (Online IDE) مع المعاينة الحية المتجاوبة'
@@ -636,7 +636,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F274A]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#235367]" />
                     <span>
                       {language === 'ar'
                         ? 'مرشد ذكاء اصطناعي تفاعلي يقدم التلميحات دون كشف الحلول الفورية'
@@ -644,7 +644,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F274A]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#235367]" />
                     <span>
                       {language === 'ar'
                         ? 'حركة تفاعلية سلسة مدعومة بمحرك GSAP و ScrollTrigger و Lenis'
@@ -652,7 +652,7 @@ export const AdminDashboardPage: React.FC = () => {
                     </span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F274A]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#235367]" />
                     <span>
                       {language === 'ar'
                         ? 'دعم كامل للغتين العربية والإنجليزية مع تبديل الاتجاه (RTL/LTR)'
@@ -662,16 +662,16 @@ export const AdminDashboardPage: React.FC = () => {
                 </ul>
               </div>
 
-              <div className="p-5 rounded-2xl bg-[#EAF0F8] border border-[#0F274A]/20 space-y-3">
-                <h4 className="font-bold text-[#0F274A]">
+              <div className="p-5 rounded-2xl bg-[#E6F0F4] border border-[#235367]/20 space-y-3">
+                <h4 className="font-bold text-[#235367]">
                   {language === 'ar' ? 'حالة الاعتماد النهائي:' : 'Final Accreditation Status:'}
                 </h4>
-                <p className="text-xs text-[#162235] leading-relaxed">
+                <p className="text-xs text-[#142F3A] leading-relaxed">
                   {language === 'ar'
                     ? 'تم استيفاء جميع المتطلبات الوظيفية والتقنية للمنصة التعليمية بنجاح وفق أعلى المعايير الحديثة.'
                     : 'All functional, pedagogical, and technical requirements are fulfilled with distinction.'}
                 </p>
-                <div className="text-xs font-bold text-[#0F274A] pt-2">
+                <div className="text-xs font-bold text-[#235367] pt-2">
                   {language === 'ar'
                     ? 'ختم الاعتماد التعليمي: ✔️ معتمد لعام 2026'
                     : 'Quality Seal: ✔️ Accredited 2026'}
@@ -686,13 +686,13 @@ export const AdminDashboardPage: React.FC = () => {
       {isAddCourseOpen && (
         <div
           data-lenis-prevent
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#061124]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1E26]/70 backdrop-blur-xs"
         >
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-[#D3DFEE] max-h-[90vh] overflow-y-auto text-start">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl border border-[#C9DCE3] max-h-[90vh] overflow-y-auto text-start">
             <div className="flex justify-between items-center border-b border-[#E6EEF7] pb-4">
               <div>
-                <h3 className="text-lg font-bold text-[#0F274A]">{t('addCourseModalTitle')}</h3>
-                <p className="text-xs text-[#5B6B82]">
+                <h3 className="text-lg font-bold text-[#235367]">{t('addCourseModalTitle')}</h3>
+                <p className="text-xs text-[#4C6B78]">
                   {language === 'ar'
                     ? 'أدخل بيانات المقرر الجديد لتظهر للطلاب في دليل المقررات ومحرر الأكواد.'
                     : 'Enter the new course track details to publish into the catalog and workspace.'}
@@ -709,7 +709,7 @@ export const AdminDashboardPage: React.FC = () => {
             <form onSubmit={handleCreateCourse} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#162235] mb-1">
+                  <label className="block text-xs font-bold text-[#142F3A] mb-1">
                     {t('fieldCourseTitleAr')}
                   </label>
                   <input
@@ -720,12 +720,12 @@ export const AdminDashboardPage: React.FC = () => {
                       setNewCourseForm({ ...newCourseForm, titleAr: e.target.value })
                     }
                     placeholder="مثال: هندسة واجهات Vue.js الحديثة"
-                    className="w-full px-3.5 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                    className="w-full px-3.5 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#162235] mb-1">
+                  <label className="block text-xs font-bold text-[#142F3A] mb-1">
                     {t('fieldCourseTitleEn')}
                   </label>
                   <input
@@ -736,14 +736,14 @@ export const AdminDashboardPage: React.FC = () => {
                       setNewCourseForm({ ...newCourseForm, titleEn: e.target.value })
                     }
                     placeholder="e.g. Modern Vue.js Architecture"
-                    className="w-full px-3.5 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                    className="w-full px-3.5 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#162235] mb-1">
+                  <label className="block text-xs font-bold text-[#142F3A] mb-1">
                     {t('fieldCategory')}
                   </label>
                   <select
@@ -751,7 +751,7 @@ export const AdminDashboardPage: React.FC = () => {
                     onChange={(e) =>
                       setNewCourseForm({ ...newCourseForm, category: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden bg-white"
+                    className="w-full px-3 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden bg-white"
                   >
                     <option value="Frontend">Frontend</option>
                     <option value="Backend">Backend</option>
@@ -762,7 +762,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#162235] mb-1">
+                  <label className="block text-xs font-bold text-[#142F3A] mb-1">
                     {t('fieldLevel')}
                   </label>
                   <select
@@ -776,7 +776,7 @@ export const AdminDashboardPage: React.FC = () => {
                       } as const;
                       setNewCourseForm({ ...newCourseForm, level: val, levelEn: enMap[val] });
                     }}
-                    className="w-full px-3 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden bg-white"
+                    className="w-full px-3 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden bg-white"
                   >
                     <option value="مبتدئ">{language === 'ar' ? 'مبتدئ' : 'Beginner'}</option>
                     <option value="متوسط">{language === 'ar' ? 'متوسط' : 'Intermediate'}</option>
@@ -787,7 +787,7 @@ export const AdminDashboardPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#162235] mb-1">
+                  <label className="block text-xs font-bold text-[#142F3A] mb-1">
                     {t('fieldDuration')}
                   </label>
                   <input
@@ -797,13 +797,13 @@ export const AdminDashboardPage: React.FC = () => {
                       setNewCourseForm({ ...newCourseForm, duration: e.target.value })
                     }
                     placeholder="مثال: 18 ساعة تدريبية"
-                    className="w-full px-3 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                    className="w-full px-3 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#162235] mb-1">
+                <label className="block text-xs font-bold text-[#142F3A] mb-1">
                   {t('fieldImagePrompt')}
                 </label>
                 <div className="flex gap-2">
@@ -813,7 +813,7 @@ export const AdminDashboardPage: React.FC = () => {
                     onChange={(e) =>
                       setNewCourseForm({ ...newCourseForm, imageUrl: e.target.value })
                     }
-                    className="flex-1 px-3.5 py-2 border border-[#D3DFEE] rounded-xl text-xs font-mono focus:border-[#0F274A] outline-hidden"
+                    className="flex-1 px-3.5 py-2 border border-[#C9DCE3] rounded-xl text-xs font-mono focus:border-[#235367] outline-hidden"
                   />
                 </div>
                 <div className="flex flex-wrap gap-2 mt-2">
@@ -828,7 +828,7 @@ export const AdminDashboardPage: React.FC = () => {
                       key={preset.label}
                       type="button"
                       onClick={() => setNewCourseForm({ ...newCourseForm, imageUrl: preset.url })}
-                      className="text-[10px] px-2 py-1 bg-[#EAF0F8] text-[#0F274A] rounded-lg hover:bg-[#D3DFEE] cursor-pointer"
+                      className="text-[10px] px-2 py-1 bg-[#E6F0F4] text-[#235367] rounded-lg hover:bg-[#C9DCE3] cursor-pointer"
                     >
                       {preset.label}
                     </button>
@@ -837,7 +837,7 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#162235] mb-1">
+                <label className="block text-xs font-bold text-[#142F3A] mb-1">
                   {t('fieldDescAr')}
                 </label>
                 <textarea
@@ -848,13 +848,13 @@ export const AdminDashboardPage: React.FC = () => {
                     setNewCourseForm({ ...newCourseForm, descriptionAr: e.target.value })
                   }
                   placeholder="وصف مختصر لمحتوى المقرر وأهميته التعليمية..."
-                  className="w-full px-3.5 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                  className="w-full px-3.5 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#162235] mb-1">
+                  <label className="block text-xs font-bold text-[#142F3A] mb-1">
                     {t('fieldFirstLessonTitle')}
                   </label>
                   <input
@@ -864,12 +864,12 @@ export const AdminDashboardPage: React.FC = () => {
                     onChange={(e) =>
                       setNewCourseForm({ ...newCourseForm, firstLessonTitle: e.target.value })
                     }
-                    className="w-full px-3.5 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                    className="w-full px-3.5 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#162235] mb-1">
+                  <label className="block text-xs font-bold text-[#142F3A] mb-1">
                     {t('fieldFirstLessonObjective')}
                   </label>
                   <input
@@ -882,7 +882,7 @@ export const AdminDashboardPage: React.FC = () => {
                         firstLessonObjective: e.target.value,
                       })
                     }
-                    className="w-full px-3.5 py-2 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                    className="w-full px-3.5 py-2 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                   />
                 </div>
               </div>
@@ -891,7 +891,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddCourseOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#D3DFEE] text-[#5B6B82] hover:bg-[#F5F8FC] text-xs font-bold cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#C9DCE3] text-[#4C6B78] hover:bg-[#F3F8FA] text-xs font-bold cursor-pointer"
                 >
                   {t('cancelBtn')}
                 </button>

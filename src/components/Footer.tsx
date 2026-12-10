@@ -1,7 +1,8 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { BookOpen, GraduationCap, Code2, Award, Heart } from 'lucide-react';
+import { Code2, Award, Heart } from 'lucide-react';
 import { gsap } from '../lib/gsapSetup';
 import { SequentialText } from './SequentialText';
+import { Logo3D } from './Logo3D';
 
 interface FooterProps {
   setCurrentView: (view: string) => void;
@@ -99,17 +100,16 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
           {/* Brand & Project Info — glides from right */}
           <div className="space-y-4 footer-col-right">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0F274A] to-[#23549E] border border-[#D4AF37]/60 flex items-center justify-center relative shadow-md">
-                <BookOpen className="w-5 h-5 text-white" />
-                <GraduationCap className="w-3.5 h-3.5 text-[#D4AF37] absolute -top-1 -right-1" />
-              </div>
-              <div>
-                <span className="text-lg font-bold text-white block">منصة تعليمية</span>
-                <span className="text-[10px] tracking-wider text-[#E5C158] uppercase font-semibold">
-                  EDUCATIONAL PLATFORM
-                </span>
-              </div>
+            <div className="flex items-center">
+              <button
+                type="button"
+                onClick={() => setCurrentView('home')}
+                className="group cursor-pointer p-1 rounded-xl focus-visible:outline-2 focus-visible:outline-[#E5C158]"
+                aria-label="منصة تعليمية"
+                title="منصة تعليمية"
+              >
+                <Logo3D size="lg" />
+              </button>
             </div>
             <SequentialText
               as="p"

@@ -312,17 +312,17 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
   }, [activeTrackTab]);
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-12 overflow-x-hidden">
+    <div ref={pageRef} className="bg-[#F3F8FA] min-h-screen py-12 overflow-x-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
           <button
             onClick={() => setCurrentView('home')}
-            className="btn-navy-animated inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F274A] hover:text-[#1D4680] bg-white px-4 py-2.5 rounded-xl border border-[#D3DFEE] shadow-xs hover:border-[#0F274A]/50 cursor-pointer group"
+            className="btn-navy-animated inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#235367] hover:text-[#2B657D] bg-white px-4 py-2.5 rounded-xl border border-[#C9DCE3] shadow-xs hover:border-[#235367]/50 cursor-pointer group"
           >
             {isAr ? (
-              <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#0F274A]" />
+              <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#235367]" />
             ) : (
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#0F274A]" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#235367]" />
             )}
             <span>{isAr ? 'الرجوع إلى الصفحة السابقة (الرئيسية)' : 'Back to Home Page'}</span>
           </button>
@@ -367,13 +367,13 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
                 onClick={() => setActiveTrackTab(isSelected ? 'all' : (tr.id as any))}
                 className={`track-pillar-card bg-white rounded-3xl p-6 border transition-all cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 text-start ${
                   isSelected
-                    ? 'border-[#0F274A] ring-2 ring-[#0F274A]/20 bg-[#EAF0F8]/50'
-                    : 'border-[#D3DFEE]'
+                    ? 'border-[#235367] ring-2 ring-[#235367]/20 bg-[#E6F0F4]/50'
+                    : 'border-[#C9DCE3]'
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex justify-between items-start">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] text-[#D4AF37] flex items-center justify-center shadow-xs">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#13303D] to-[#2B657D] text-[#D4AF37] flex items-center justify-center shadow-xs">
                       <Icon className="w-6 h-6" />
                     </div>
                     <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FBF6E6] border border-[#D4AF37]/40 text-[#9A7418]">
@@ -381,16 +381,16 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#0F274A] leading-snug">
+                  <h3 className="text-base font-bold text-[#235367] leading-snug">
                     {isAr ? tr.titleAr : tr.titleEn}
                   </h3>
 
-                  <p className="text-xs text-[#5B6B82] leading-relaxed">
+                  <p className="text-xs text-[#4C6B78] leading-relaxed">
                     {isAr ? tr.descAr : tr.descEn}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E6EEF7] flex items-center justify-between text-xs font-bold text-[#0F274A]">
+                <div className="pt-3 border-t border-[#E6EEF7] flex items-center justify-between text-xs font-bold text-[#235367]">
                   <span>
                     {isSelected
                       ? isAr
@@ -407,12 +407,12 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#D3DFEE] shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#C9DCE3] shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#162235]">
+            <span className="text-xs font-bold text-[#142F3A]">
               {isAr ? 'عرض المستويات:' : 'Showing Levels:'}
             </span>
-            <span className="text-xs font-semibold text-[#5B6B82]">
+            <span className="text-xs font-semibold text-[#4C6B78]">
               {activeTrackTab === 'all'
                 ? isAr
                   ? 'كافة المستويات الـ 11'
@@ -430,8 +430,8 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
                 onClick={() => setActiveTrackTab(tab)}
                 className={`btn-navy-animated px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                   activeTrackTab === tab
-                    ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white'
-                    : 'bg-[#EAF0F8] text-[#0F274A] hover:bg-[#D3DFEE]'
+                    ? 'bg-gradient-to-r from-[#13303D] to-[#235367] text-white'
+                    : 'bg-[#E6F0F4] text-[#235367] hover:bg-[#C9DCE3]'
                 }`}
               >
                 {tab === 'all' && (isAr ? 'عرض الكل (11)' : 'Show All (11)')}
@@ -443,10 +443,10 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
           </div>
         </div>
 
-        <div className="timeline-container space-y-6 relative before:absolute before:inset-0 rtl:before:right-6 rtl:md:before:right-8 ltr:before:left-6 ltr:md:before:left-8 before:w-0.5 before:bg-[#D3DFEE]">
+        <div className="timeline-container space-y-6 relative before:absolute before:inset-0 rtl:before:right-6 rtl:md:before:right-8 ltr:before:left-6 ltr:md:before:left-8 before:w-0.5 before:bg-[#C9DCE3]">
           <div
             aria-hidden="true"
-            className="timeline-progress-line absolute top-0 bottom-0 rtl:right-6 rtl:md:right-8 ltr:left-6 ltr:md:left-8 w-0.5 bg-gradient-to-b from-[#D4AF37] via-[#0F274A] to-[#D4AF37] pointer-events-none"
+            className="timeline-progress-line absolute top-0 bottom-0 rtl:right-6 rtl:md:right-8 ltr:left-6 ltr:md:left-8 w-0.5 bg-gradient-to-b from-[#D4AF37] via-[#235367] to-[#D4AF37] pointer-events-none"
           />
 
           {filteredSteps.map((st) => (
@@ -454,47 +454,47 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
               key={st.step}
               className="timeline-step-item relative flex items-start gap-5 rtl:pr-2 rtl:md:pr-4 ltr:pl-2 ltr:md:pl-4 group"
             >
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] border-2 border-[#D4AF37] text-[#E5C158] flex items-center justify-center font-black text-sm md:text-base shrink-0 z-10 shadow-md shadow-[#0F274A]/25 group-hover:scale-110 transition-transform">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#13303D] to-[#2B657D] border-2 border-[#D4AF37] text-[#E5C158] flex items-center justify-center font-black text-sm md:text-base shrink-0 z-10 shadow-md shadow-[#235367]/25 group-hover:scale-110 transition-transform">
                 {st.step}
               </div>
 
-              <div className="flex-1 bg-white p-6 sm:p-7 rounded-3xl border border-[#D3DFEE] shadow-xs hover:shadow-lg transition-all space-y-4 text-start">
+              <div className="flex-1 bg-white p-6 sm:p-7 rounded-3xl border border-[#C9DCE3] shadow-xs hover:shadow-lg transition-all space-y-4 text-start">
                 <div className="flex flex-wrap justify-between items-center gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-bold text-[#9A7418] bg-[#FBF6E6] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/40">
                       {isAr ? st.levelAr : st.levelEn}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#0F274A] bg-[#EAF0F8] px-2.5 py-0.5 rounded-full uppercase">
+                    <span className="text-[11px] font-semibold text-[#235367] bg-[#E6F0F4] px-2.5 py-0.5 rounded-full uppercase">
                       {st.track}
                     </span>
                   </div>
 
-                  <span className="text-xs text-[#5B6B82] font-mono">
+                  <span className="text-xs text-[#4C6B78] font-mono">
                     {isAr ? `المدة المقدرة: ${st.durationAr}` : `Duration: ${st.durationEn}`}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#0F274A]">
+                  <h3 className="text-base sm:text-lg font-bold text-[#235367]">
                     {isAr ? st.titleAr : st.titleEn}
                   </h3>
-                  <div className="text-[11px] text-[#5B6B82] font-mono mt-0.5" dir="ltr">
+                  <div className="text-[11px] text-[#4C6B78] font-mono mt-0.5" dir="ltr">
                     {isAr ? st.titleEn : st.titleAr}
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#5B6B82] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#4C6B78] leading-relaxed">
                   {isAr ? st.descriptionAr : st.descriptionEn}
                 </p>
 
-                <div className="p-3.5 bg-[#F5F8FC] rounded-2xl border border-[#D4AF37]/40 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F274A]">
+                <div className="p-3.5 bg-[#F3F8FA] rounded-2xl border border-[#D4AF37]/40 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#235367]">
                     <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                     <span>
                       {isAr ? 'المشروع العملي التطبيقي للمستوى:' : 'Level Practical Project:'}
                     </span>
                   </div>
-                  <p className="text-xs text-[#162235] font-semibold leading-relaxed">
+                  <p className="text-xs text-[#142F3A] font-semibold leading-relaxed">
                     {isAr ? st.projectAr : st.projectEn}
                   </p>
                 </div>
@@ -509,7 +509,7 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
                   </button>
                   <button
                     onClick={() => setCurrentView('workspace')}
-                    className="btn-navy-animated px-4 py-2.5 rounded-xl border border-[#0F274A]/30 hover:bg-[#EAF0F8] text-xs font-bold text-[#0F274A] cursor-pointer flex items-center gap-1.5"
+                    className="btn-navy-animated px-4 py-2.5 rounded-xl border border-[#235367]/30 hover:bg-[#E6F0F4] text-xs font-bold text-[#235367] cursor-pointer flex items-center gap-1.5"
                   >
                     <Play className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>{isAr ? 'تطبيق في المحرر التفاعلي' : 'Practice in Code IDE'}</span>

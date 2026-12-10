@@ -1,9 +1,8 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { gsap } from '../lib/gsapSetup';
+import { Logo3D } from './Logo3D';
 import {
-  BookOpen,
-  GraduationCap,
   Code2,
   User as UserIcon,
   LogOut,
@@ -20,9 +19,10 @@ import {
 interface NavbarProps {
   currentView: string;
   setCurrentView: (view: string) => void;
-  openAuthModal: () => void;
+  openAuthModal: (tab?: 'login' | 'register') => void;
   onGoBack?: () => void;
   canGoBack?: boolean;
+  isAiActive?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -31,15 +31,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   openAuthModal,
   onGoBack,
   canGoBack,
+  isAiActive = false,
 }) => {
-  const {
-    userProfile,
-    signOutUser,
-    language,
-    setLanguage,
-    isAdmin,
-    t,
-  } = useAuth();
+  const { userProfile, signOutUser, language, setLanguage, isAdmin, t } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -93,130 +87,108 @@ export const Navbar: React.FC<NavbarProps> = ({
   const navLinks = [
     { id: 'home', label: t('navHome') },
     { id: 'courses', label: t('navCourses') },
-    { id: 'paths', label: t('navPaths') },
-    { id: 'about', label: t('navAbout') },
-    { id: 'contact', label: t('navContact') },
+    { id: 'workspace', label: t('navEditor') },
+    { id: 'ai-tutor', label: t('navAiTutor') },
+    { id: 'dashboard', label: t('navProgress') },
   ];
+
+  const isLinkActive = (id: string) => {
+    if (id === 'ai-tutor') return isAiActive;
+    if (id === 'workspace') return currentView === 'workspace' && !isAiActive;
+    return currentView === id;
+  };
 
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 bg-navy-header text-white border-b-2 border-[#D4AF37]/60 shadow-lg"
+      className="sticky top-0 z-40 w-full bg-navy-header text-white border-b-2 border-[#D4AF37]/65 shadow-lg"
     >
-      {/* Top Deep Navy Gradient Sub-bar */}
-      <div className="bg-gradient-to-r from-[#030916] via-[#07152E] to-[#0E2954] text-white text-xs py-1.5 px-4 sm:px-8 flex justify-between items-center border-b border-white/10">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-          <span className="font-medium text-slate-200">{t('universityTitle')}</span>
-        </div>
-        <div className="flex items-center gap-3 sm:gap-4">
-          <button
-            onClick={() => setLanguage(isAr ? 'en' : 'ar')}
-            className="btn-navy-animated flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#061226] text-white transition-colors cursor-pointer text-[11px] font-bold whitespace-nowrap"
-            title={isAr ? 'Switch to English' : 'التحويل إلى اللغة العربية'}
-          >
-            <Globe className="w-3.5 h-3.5" />
-            <span>{isAr ? 'English 🇺🇸' : 'العربية 🇸🇦'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main Gradient Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Logo & Back Button */}
-          <div className="flex items-center gap-3 nav-animate-right">
-            <div
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="flex justify-between items-center h-16 lg:h-[76px] gap-4 lg:gap-6">
+          {/* Brand Zone — Standalone Animated 3D Logo Without Text */}
+          <div className="flex items-center gap-3 nav-animate-right shrink-0">
+            <button
+              type="button"
               onClick={() => setCurrentView('home')}
-              className="flex items-center gap-3.5 cursor-pointer group select-none"
+              className="flex items-center justify-center cursor-pointer group select-none p-1 rounded-xl focus-visible:outline-2 focus-visible:outline-[#E5C158]"
+              aria-label={t('brandName')}
+              title={t('brandName')}
             >
-              <div className="relative w-12 h-12 rounded-xl bg-gradient-to-br from-[#0F274A] via-[#183E76] to-[#23549E] flex items-center justify-center shadow-md shadow-black/30 border border-[#D4AF37]/60 group-hover:scale-105 transition-transform shrink-0">
-                <BookOpen className="w-6 h-6 text-white absolute" />
-                <GraduationCap className="w-4 h-4 text-[#D4AF37] absolute -top-1.5 -right-1.5 transform rotate-12 drop-shadow" />
-                <Code2 className="w-3.5 h-3.5 text-[#E5C158] absolute -bottom-1 -left-1" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-xl font-bold tracking-tight text-white font-['Cairo'] flex items-center gap-1.5">
-                  {t('brandName')}
-                  <span className="text-[#061226] bg-[#E5C158] text-[10px] font-extrabold px-1.5 py-0.5 rounded">
-                    {t('brandTag')}
-                  </span>
-                </span>
-                <span className="text-[10px] tracking-widest text-slate-300 font-semibold uppercase">
-                  {t('brandSubtitle')}
-                </span>
-              </div>
-            </div>
+              <Logo3D size="md" />
+            </button>
 
             {canGoBack && onGoBack && (
               <button
                 onClick={onGoBack}
-                className="btn-navy-animated flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#D4AF37]/40 bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer shadow-2xs group shrink-0 whitespace-nowrap"
+                className="btn-navy-animated flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#D4AF37]/40 bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer shrink-0 whitespace-nowrap"
                 title={isAr ? 'الرجوع إلى الصفحة السابقة' : 'Go back to previous page'}
               >
                 {isAr ? (
-                  <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#E5C158]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#E5C158]" />
                 ) : (
-                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#E5C158]" />
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#E5C158]" />
                 )}
-                <span className="hidden sm:inline">{isAr ? 'رجوع للصفحة السابقة' : 'Back'}</span>
-                <span className="sm:hidden">{isAr ? 'رجوع' : 'Back'}</span>
+                <span className="hidden xl:inline">{isAr ? 'رجوع' : 'Back'}</span>
               </button>
             )}
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-1.5">
+          {/* Desktop Full Menu — Stretches Evenly Across Full Available Width */}
+          <nav
+            aria-label={isAr ? 'القائمة الرئيسية' : 'Main Navigation'}
+            className="hidden lg:flex flex-1 items-stretch justify-evenly h-full mx-2 xl:mx-6 border-x border-white/10"
+          >
             {navLinks.map((link) => {
-              const active = currentView === link.id;
+              const active = isLinkActive(link.id);
               return (
                 <button
                   key={link.id}
                   onClick={() => setCurrentView(link.id)}
-                  className={`nav-animate-item btn-navy-animated px-3.5 py-2 rounded-lg text-sm font-semibold cursor-pointer whitespace-nowrap ${
+                  className={`nav-animate-item relative flex-1 flex items-center justify-center px-3 xl:px-5 text-sm xl:text-[15px] font-semibold cursor-pointer whitespace-nowrap transition-colors duration-200 ${
                     active
-                      ? 'bg-white/15 text-[#E5C158] border border-[#D4AF37]/50 font-bold shadow-sm'
-                      : 'text-slate-100 hover:text-[#E5C158] hover:bg-white/10'
+                      ? 'text-[#E5C158] font-bold bg-white/[0.08]'
+                      : 'text-slate-100 hover:text-[#E5C158] hover:bg-white/[0.05]'
                   }`}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  <span
+                    className={`absolute bottom-0 inset-x-0 h-[3px] bg-[#D4AF37] transition-transform duration-300 origin-center ${
+                      active ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
                 </button>
               );
             })}
-
-            {/* Gold Quick Link to Interactive IDE */}
-            <button
-              onClick={() => setCurrentView('workspace')}
-              className={`nav-animate-item px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                currentView === 'workspace'
-                  ? 'btn-gold ring-2 ring-white/40'
-                  : 'btn-gold'
-              }`}
-            >
-              <Code2 className="w-4 h-4" />
-              <span>{t('navEditor')}</span>
-            </button>
           </nav>
 
-          {/* Right Action Buttons & User Menu */}
-          <div className="hidden md:flex items-center gap-3 nav-animate-left">
+          {/* Right Auth Actions & Language Toggle */}
+          <div className="hidden md:flex items-center gap-2.5 nav-animate-left shrink-0">
+            <button
+              onClick={() => setLanguage(isAr ? 'en' : 'ar')}
+              className="btn-navy-animated flex items-center gap-1 px-2.5 py-2 rounded-lg text-slate-200 hover:text-[#E5C158] hover:bg-white/10 transition-colors cursor-pointer text-xs font-bold whitespace-nowrap shrink-0"
+              title={isAr ? 'Switch to English' : 'التحويل إلى اللغة العربية'}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>{isAr ? 'EN' : 'عربي'}</span>
+            </button>
+
             {userProfile ? (
               <div className="relative">
                 <button
                   onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
                   className="btn-navy-animated flex items-center gap-2.5 px-3 py-1.5 rounded-xl border border-[#D4AF37]/40 hover:border-[#D4AF37] bg-white/10 backdrop-blur-xs cursor-pointer"
                 >
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ECCB62] to-[#B38A1F] text-[#061226] flex items-center justify-center font-extrabold text-sm">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#ECCB62] to-[#B38A1F] text-[#0B1E26] flex items-center justify-center font-extrabold text-sm">
                     {userProfile.displayName ? userProfile.displayName.charAt(0) : 'ط'}
                   </div>
                   <div className={isAr ? 'text-right' : 'text-left'}>
-                    <div className="text-xs font-bold text-white leading-tight flex items-center gap-1">
+                    <div className="text-xs font-bold text-white leading-tight flex items-center gap-1 whitespace-nowrap">
                       {userProfile.displayName}
                       {isAdmin && <ShieldCheck className="w-3.5 h-3.5 text-[#E5C158]" />}
                     </div>
-                    <div className="text-[10px] text-slate-300 flex items-center gap-1">
+                    <div className="text-[10px] text-slate-300 flex items-center gap-1 whitespace-nowrap">
                       <Award className="w-3 h-3 text-[#E5C158]" />
-                      <span>
+                      <span className="tabular-nums">
                         {userProfile.points} {t('pointsCount')}
                       </span>
                     </div>
@@ -224,19 +196,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <ChevronDown className="w-3.5 h-3.5 text-slate-300" />
                 </button>
 
-                {/* Profile Dropdown */}
                 {profileDropdownOpen && (
                   <div
                     className={`absolute ${
-                      isAr ? 'right-0' : 'left-0'
-                    } mt-2 w-60 bg-white text-[#162235] rounded-xl shadow-2xl border border-[#D3DFEE] py-2 z-50`}
+                      isAr ? 'left-0' : 'right-0'
+                    } mt-2 w-60 bg-white text-[#142F3A] rounded-xl shadow-2xl border border-[#C9DCE3] py-2 z-50`}
                   >
                     <div className="px-4 py-2 border-b border-[#E6EEF7]">
-                      <div className="text-xs text-[#5B6B82]">{t('personalAccountLabel')}</div>
-                      <div className="text-xs font-bold text-[#0F274A] truncate">
+                      <div className="text-xs text-[#4C6B78]">{t('personalAccountLabel')}</div>
+                      <div className="text-xs font-bold text-[#235367] truncate">
                         {userProfile.displayName}
                       </div>
-                      <div className="text-[11px] text-[#162235] mt-0.5 truncate">
+                      <div className="text-[11px] text-[#142F3A] mt-0.5 truncate">
                         {userProfile.email}
                       </div>
                     </div>
@@ -248,9 +219,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }}
                       className={`w-full ${
                         isAr ? 'text-right' : 'text-left'
-                      } px-4 py-2 text-sm text-[#162235] hover:bg-[#EAF0F8] hover:text-[#0F274A] flex items-center gap-2 cursor-pointer`}
+                      } px-4 py-2 text-sm text-[#142F3A] hover:bg-[#E6F0F4] hover:text-[#235367] flex items-center gap-2 cursor-pointer`}
                     >
-                      <UserIcon className="w-4 h-4 text-[#0F274A]" />
+                      <UserIcon className="w-4 h-4 text-[#235367]" />
                       <span>{t('studentDashboard')}</span>
                     </button>
 
@@ -287,16 +258,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5">
                 <button
-                  onClick={openAuthModal}
-                  className="btn-navy-animated px-4 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10 border border-white/25 cursor-pointer whitespace-nowrap"
+                  onClick={() => openAuthModal('login')}
+                  className="btn-navy-animated px-4 py-2 rounded-lg text-sm font-semibold text-white hover:bg-white/10 border border-white/25 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {t('signIn')}
                 </button>
                 <button
-                  onClick={openAuthModal}
-                  className="px-5 py-2 rounded-lg text-sm btn-gold cursor-pointer whitespace-nowrap"
+                  onClick={() => openAuthModal('register')}
+                  className="px-5 py-2 rounded-lg text-sm btn-gold cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {t('register')}
                 </button>
@@ -305,10 +276,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
+            <button
+              onClick={() => setLanguage(isAr ? 'en' : 'ar')}
+              className="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-white/10 cursor-pointer md:hidden"
+              aria-label="Toggle language"
+            >
+              {isAr ? 'EN' : 'عربي'}
+            </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg text-white hover:bg-white/10 transition-colors cursor-pointer"
+              aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -318,7 +297,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#07152B] px-4 pt-3 pb-6 space-y-2">
+        <div className="lg:hidden border-t border-white/10 bg-[#0F2630] px-4 pt-3 pb-6 space-y-2">
           {canGoBack && onGoBack && (
             <button
               onClick={() => {
@@ -333,62 +312,88 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
             </button>
           )}
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => {
-                setCurrentView(link.id);
-                setMobileMenuOpen(false);
-              }}
-              className={`w-full ${
-                isAr ? 'text-right' : 'text-left'
-              } px-3 py-2.5 rounded-lg text-sm font-semibold ${
-                currentView === link.id
-                  ? 'bg-white/15 text-[#E5C158] border border-[#D4AF37]/40'
-                  : 'text-slate-100 hover:bg-white/10'
-              }`}
-            >
-              {link.label}
-            </button>
-          ))}
-          <button
-            onClick={() => {
-              setCurrentView('workspace');
-              setMobileMenuOpen(false);
-            }}
-            className="w-full px-3 py-2.5 rounded-lg text-sm btn-gold flex items-center justify-between"
-          >
-            <span>{t('navEditor')}</span>
-            <Code2 className="w-4 h-4" />
-          </button>
+          {navLinks.map((link) => {
+            const active = isLinkActive(link.id);
+            return (
+              <button
+                key={link.id}
+                onClick={() => {
+                  setCurrentView(link.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`w-full ${
+                  isAr ? 'text-right' : 'text-left'
+                } px-3.5 py-2.5 rounded-lg text-sm font-semibold ${
+                  active
+                    ? 'bg-white/15 text-[#E5C158] border border-[#D4AF37]/40'
+                    : 'text-slate-100 hover:bg-white/10'
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
 
-          {userProfile && (
-            <button
-              onClick={() => {
-                setCurrentView('dashboard');
-                setMobileMenuOpen(false);
-              }}
-              className="w-full px-3 py-2.5 rounded-lg text-sm font-bold text-white border border-white/30 flex items-center justify-between"
-            >
-              <span>{t('studentDashboard')}</span>
-              <UserIcon className="w-4 h-4" />
-            </button>
-          )}
-
-          {isAdmin && (
-            <button
-              onClick={() => {
-                setCurrentView('admin');
-                setMobileMenuOpen(false);
-              }}
-              className="w-full px-3 py-2.5 rounded-lg text-sm font-bold text-[#E5C158] bg-white/10 border border-[#D4AF37]/40 flex items-center justify-between"
-            >
-              <span>{t('adminPortal')}</span>
-              <ShieldCheck className="w-4 h-4" />
-            </button>
+          {!userProfile ? (
+            <div className="grid grid-cols-2 gap-2 pt-2">
+              <button
+                onClick={() => {
+                  openAuthModal('login');
+                  setMobileMenuOpen(false);
+                }}
+                className="py-2.5 px-3 rounded-lg text-sm font-semibold text-white border border-white/25 hover:bg-white/10"
+              >
+                {t('signIn')}
+              </button>
+              <button
+                onClick={() => {
+                  openAuthModal('register');
+                  setMobileMenuOpen(false);
+                }}
+                className="py-2.5 px-3 rounded-lg text-sm btn-gold"
+              >
+                {t('register')}
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-2 pt-2">
+              <button
+                onClick={() => {
+                  setCurrentView('workspace');
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full px-3.5 py-2.5 rounded-lg text-sm btn-gold flex items-center justify-between"
+              >
+                <span>{t('navEditor')}</span>
+                <Code2 className="w-4 h-4" />
+              </button>
+              {isAdmin && (
+                <button
+                  onClick={() => {
+                    setCurrentView('admin');
+                    setMobileMenuOpen(false);
+                  }}
+                  className="w-full px-3.5 py-2.5 rounded-lg text-sm font-bold text-[#E5C158] bg-white/10 border border-[#D4AF37]/40 flex items-center justify-between"
+                >
+                  <span>{t('adminPortal')}</span>
+                  <ShieldCheck className="w-4 h-4" />
+                </button>
+              )}
+              <button
+                onClick={() => {
+                  signOutUser();
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full px-3.5 py-2.5 rounded-lg text-sm font-semibold text-red-300 border border-red-400/30 flex items-center justify-between"
+              >
+                <span>{t('signOut')}</span>
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
           )}
         </div>
       )}
     </header>
   );
 };
+

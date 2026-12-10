@@ -72,7 +72,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#0F274A', '#D4AF37', '#EAF0F8'],
+        colors: ['#235367', '#D4AF37', '#E6F0F4'],
       });
     }
 
@@ -92,14 +92,14 @@ export const QuizModal: React.FC<QuizModalProps> = ({
   return (
     <div
       data-lenis-prevent
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#061124]/70 backdrop-blur-xs p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1E26]/70 backdrop-blur-xs p-4 overflow-y-auto"
     >
       <div
         ref={modalCardRef}
-        className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-[#D3DFEE] overflow-hidden my-8"
+        className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-[#C9DCE3] overflow-hidden my-8"
       >
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#08172E] via-[#0F274A] to-[#1A3F73] text-white p-5 flex items-center justify-between border-b-4 border-[#D4AF37]">
+        <div className="bg-gradient-to-r from-[#102935] via-[#235367] to-[#235367] text-white p-5 flex items-center justify-between border-b-4 border-[#D4AF37]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#D4AF37]/40 flex items-center justify-center">
               <Award className="w-6 h-6 text-[#D4AF37]" />
@@ -126,13 +126,13 @@ export const QuizModal: React.FC<QuizModalProps> = ({
             <div
               className={`p-5 rounded-xl border flex flex-col sm:flex-row items-center justify-between gap-4 ${
                 passed
-                  ? 'bg-[#EAF0F8] border-[#0F274A] text-[#0F274A]'
+                  ? 'bg-[#E6F0F4] border-[#235367] text-[#235367]'
                   : 'bg-red-50 border-red-300 text-red-800'
               }`}
             >
               <div className="flex items-center gap-3">
                 {passed ? (
-                  <CheckCircle className="w-8 h-8 text-[#0F274A] shrink-0" />
+                  <CheckCircle className="w-8 h-8 text-[#235367] shrink-0" />
                 ) : (
                   <XCircle className="w-8 h-8 text-red-600 shrink-0" />
                 )}
@@ -169,14 +169,14 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                       ? isCorrect
                         ? 'border-emerald-300 bg-emerald-50/40'
                         : 'border-red-300 bg-red-50/40'
-                      : 'border-[#D3DFEE] bg-[#F5F8FC]/60 hover:border-[#0F274A]/40'
+                      : 'border-[#C9DCE3] bg-[#F3F8FA]/60 hover:border-[#235367]/40'
                   }`}
                 >
                   <div className="flex items-start gap-2.5 mb-3.5">
-                    <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#0B1F3E] to-[#1A3F73] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#13303D] to-[#235367] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                       {qIndex + 1}
                     </span>
-                    <h5 className="font-bold text-sm sm:text-base text-[#162235] leading-relaxed">
+                    <h5 className="font-bold text-sm sm:text-base text-[#142F3A] leading-relaxed">
                       {q.question}
                     </h5>
                   </div>
@@ -184,7 +184,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                   <div className="space-y-2 pr-8">
                     {q.options.map((opt, optIndex) => {
                       const isOptionSelected = selected === optIndex;
-                      let optionStyle = 'border-[#D3DFEE] bg-white hover:border-[#0F274A]/50';
+                      let optionStyle = 'border-[#C9DCE3] bg-white hover:border-[#235367]/50';
 
                       if (isSubmitted) {
                         if (optIndex === q.correctIndex) {
@@ -195,7 +195,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                           optionStyle = 'border-slate-200 opacity-60';
                         }
                       } else if (isOptionSelected) {
-                        optionStyle = 'border-[#0F274A] bg-[#EAF0F8] text-[#0F274A] font-bold shadow-xs';
+                        optionStyle = 'border-[#235367] bg-[#E6F0F4] text-[#235367] font-bold shadow-xs';
                       }
 
                       return (
@@ -219,10 +219,10 @@ export const QuizModal: React.FC<QuizModalProps> = ({
 
                   {/* Explanation after submit */}
                   {isSubmitted && (
-                    <div className="mt-3.5 pr-8 text-xs bg-white p-3 rounded-lg border border-[#D3DFEE] text-slate-700 leading-relaxed flex items-start gap-2">
+                    <div className="mt-3.5 pr-8 text-xs bg-white p-3 rounded-lg border border-[#C9DCE3] text-slate-700 leading-relaxed flex items-start gap-2">
                       <HelpCircle className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                       <div>
-                        <strong className="text-[#0F274A]">التفسير العلمي: </strong>
+                        <strong className="text-[#235367]">التفسير العلمي: </strong>
                         <span>{q.explanation}</span>
                       </div>
                     </div>
@@ -234,8 +234,8 @@ export const QuizModal: React.FC<QuizModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="bg-[#F5F8FC] px-6 py-4 border-t border-[#D3DFEE] flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-[#5B6B82]">
+        <div className="bg-[#F3F8FA] px-6 py-4 border-t border-[#C9DCE3] flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-[#4C6B78]">
             {isSubmitted ? (
               <span>تم تقييم الإجابات تلقائياً</span>
             ) : (
@@ -250,7 +250,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
               <>
                 <button
                   onClick={handleRetry}
-                  className="px-4 py-2 rounded-lg border border-[#0F274A] text-[#0F274A] text-xs font-bold hover:bg-[#EAF0F8] flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-[#235367] text-[#235367] text-xs font-bold hover:bg-[#E6F0F4] flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>إعادة الاختبار</span>

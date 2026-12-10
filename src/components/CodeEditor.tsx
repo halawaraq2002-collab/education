@@ -453,7 +453,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             onClick={() => setActiveTab('html')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'html'
-                ? 'bg-[#1D4680] text-white border border-[#D4AF37]/50 shadow-sm'
+                ? 'bg-[#2B657D] text-white border border-[#D4AF37]/50 shadow-sm'
                 : 'bg-[#102038] text-slate-400 hover:text-white hover:bg-[#172E4F]'
             }`}
           >
@@ -465,7 +465,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             onClick={() => setActiveTab('css')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'css'
-                ? 'bg-[#1D4680] text-white border border-[#D4AF37]/50 shadow-sm'
+                ? 'bg-[#2B657D] text-white border border-[#D4AF37]/50 shadow-sm'
                 : 'bg-[#102038] text-slate-400 hover:text-white hover:bg-[#172E4F]'
             }`}
           >
@@ -477,7 +477,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             onClick={() => setActiveTab('js')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'js'
-                ? 'bg-[#1D4680] text-white border border-[#D4AF37]/50 shadow-sm'
+                ? 'bg-[#2B657D] text-white border border-[#D4AF37]/50 shadow-sm'
                 : 'bg-[#102038] text-slate-400 hover:text-white hover:bg-[#172E4F]'
             }`}
           >
@@ -494,7 +494,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg btn-gold text-xs cursor-pointer"
             title="تشغيل الكود وتحديث المعاينة الحية فورياً (Ctrl + Enter)"
           >
-            <Play className="w-3.5 h-3.5 fill-[#07152B]" />
+            <Play className="w-3.5 h-3.5 fill-[#0F2630]" />
             <span>تشغيل الكود</span>
           </button>
 
@@ -544,7 +544,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
               onClick={() => setPreviewDevice('desktop')}
               className={`p-1 rounded cursor-pointer ${
                 previewDevice === 'desktop'
-                  ? 'bg-[#D4AF37] text-[#07152B]'
+                  ? 'bg-[#D4AF37] text-[#0F2630]'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="شاشة حاسوب كاملة"
@@ -555,7 +555,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
               onClick={() => setPreviewDevice('tablet')}
               className={`p-1 rounded cursor-pointer ${
                 previewDevice === 'tablet'
-                  ? 'bg-[#D4AF37] text-[#07152B]'
+                  ? 'bg-[#D4AF37] text-[#0F2630]'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="جهاز لوحي (768px)"
@@ -566,7 +566,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
               onClick={() => setPreviewDevice('mobile')}
               className={`p-1 rounded cursor-pointer ${
                 previewDevice === 'mobile'
-                  ? 'bg-[#D4AF37] text-[#07152B]'
+                  ? 'bg-[#D4AF37] text-[#0F2630]'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="هاتف ذكي (375px)"
@@ -581,7 +581,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
               onClick={() => setSplitOrientation('horizontal')}
               className={`p-1 rounded cursor-pointer ${
                 splitOrientation === 'horizontal'
-                  ? 'bg-[#1D4680] text-white'
+                  ? 'bg-[#2B657D] text-white'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="تقسيم جانبي"
@@ -592,7 +592,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
               onClick={() => setSplitOrientation('vertical')}
               className={`p-1 rounded cursor-pointer ${
                 splitOrientation === 'vertical'
-                  ? 'bg-[#1D4680] text-white'
+                  ? 'bg-[#2B657D] text-white'
                   : 'text-slate-400 hover:text-white'
               }`}
               title="تقسيم رأسي"
@@ -776,7 +776,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
                 }}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
                   isConsoleOpen && activeBottomTab === 'console'
-                    ? 'bg-[#1D4680] text-white shadow-xs'
+                    ? 'bg-[#2B657D] text-white shadow-xs'
                     : 'bg-[#102038] text-slate-400 hover:text-white'
                 }`}
                 title="عرض مخرجات الكونسول وسجل الأخطاء"
@@ -792,7 +792,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
                 }}
                 className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition-colors ${
                   isConsoleOpen && activeBottomTab === 'network'
-                    ? 'bg-[#1D4680] text-white shadow-xs'
+                    ? 'bg-[#2B657D] text-white shadow-xs'
                     : 'bg-[#102038] text-slate-400 hover:text-white'
                 }`}
                 title="عرض سجل أحداث الشبكة وطلبات HTTP"
@@ -817,7 +817,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             className="flex-1 bg-[#ffffff] overflow-auto flex justify-center items-start p-2 relative"
           >
             {runSuccessToast && (
-              <div className="absolute top-4 z-20 bg-[#0F274A] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg flex items-center gap-2 border border-[#D4AF37]/60">
+              <div className="absolute top-4 z-20 bg-[#235367] text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg flex items-center gap-2 border border-[#D4AF37]/60">
                 <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
                 <span>{runSuccessToast}</span>
               </div>

@@ -62,7 +62,7 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen overflow-x-hidden">
+    <div ref={pageRef} className="bg-[#F3F8FA] min-h-screen overflow-x-hidden">
       {/* Navy Gradient Hero Header */}
       <div className="bg-navy-hero text-white py-12 border-b-4 border-[#D4AF37]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -78,17 +78,17 @@ export const ContactPage: React.FC = () => {
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="contact-form-left max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-sm">
+        <div className="contact-form-left max-w-2xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-[#C9DCE3] shadow-sm">
           {submitted ? (
             <div className="p-8 text-center space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-[#0F274A] mx-auto" />
-              <h4 className="font-bold text-lg text-[#0F274A]">{t('messageSuccessTitle')}</h4>
-              <p className="text-xs text-[#5B6B82]">{t('messageSuccessDesc')}</p>
+              <CheckCircle2 className="w-12 h-12 text-[#235367] mx-auto" />
+              <h4 className="font-bold text-lg text-[#235367]">{t('messageSuccessTitle')}</h4>
+              <p className="text-xs text-[#4C6B78]">{t('messageSuccessDesc')}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4 text-start">
               <div>
-                <label className="block text-xs font-bold text-[#162235] mb-1">
+                <label className="block text-xs font-bold text-[#142F3A] mb-1">
                   {t('fullNameLabel')}
                 </label>
                 <input
@@ -97,12 +97,12 @@ export const ContactPage: React.FC = () => {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder={language === 'ar' ? 'م. أحمد محمد' : 'Eng. Alex Smith'}
-                  className="w-full px-3.5 py-2.5 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                  className="w-full px-3.5 py-2.5 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#162235] mb-1">
+                <label className="block text-xs font-bold text-[#142F3A] mb-1">
                   {t('emailLabel')}
                 </label>
                 <input
@@ -111,12 +111,12 @@ export const ContactPage: React.FC = () => {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="student@platform.edu"
-                  className="w-full px-3.5 py-2.5 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                  className="w-full px-3.5 py-2.5 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#162235] mb-1">
+                <label className="block text-xs font-bold text-[#142F3A] mb-1">
                   {t('subjectLabel')}
                 </label>
                 <input
@@ -129,12 +129,12 @@ export const ContactPage: React.FC = () => {
                       ? 'استفسار بخصوص الدروس أو التطبيق العملي'
                       : 'Course or lab assignment inquiry'
                   }
-                  className="w-full px-3.5 py-2.5 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                  className="w-full px-3.5 py-2.5 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#162235] mb-1">
+                <label className="block text-xs font-bold text-[#142F3A] mb-1">
                   {t('messageLabel')}
                 </label>
                 <textarea
@@ -145,7 +145,7 @@ export const ContactPage: React.FC = () => {
                   placeholder={
                     language === 'ar' ? 'اكتب استفسارك بالتفصيل...' : 'Write your detailed question...'
                   }
-                  className="w-full px-3.5 py-2.5 border border-[#D3DFEE] rounded-xl text-xs sm:text-sm focus:border-[#0F274A] outline-hidden"
+                  className="w-full px-3.5 py-2.5 border border-[#C9DCE3] rounded-xl text-xs sm:text-sm focus:border-[#235367] outline-hidden"
                 />
               </div>
 

@@ -180,7 +180,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
   const maxHours = Math.max(...weeklyActivity.map((d) => d.hours));
 
   return (
-    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10 overflow-x-hidden">
+    <div ref={pageRef} className="bg-[#F3F8FA] min-h-screen py-10 overflow-x-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Welcome Banner */}
         <div
@@ -189,7 +189,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
           }`}
         >
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-[#D4AF37] text-[#07152B] flex items-center justify-center text-2xl font-black shadow-md shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-[#D4AF37] text-[#0F2630] flex items-center justify-center text-2xl font-black shadow-md shrink-0">
               {profile.displayName ? profile.displayName.charAt(0) : 'S'}
             </div>
             <div>
@@ -225,59 +225,59 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 
         {/* 4 Overview Statistics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#5B6B82]">
+              <span className="text-xs font-semibold text-[#4C6B78]">
                 {t('overallProgressCard')}
               </span>
-              <div className="p-2 rounded-lg bg-[#EAF0F8] text-[#0F274A]">
+              <div className="p-2 rounded-lg bg-[#E6F0F4] text-[#235367]">
                 <TrendingUp className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#0F274A]">{overallProgress}%</div>
-            <div className="w-full bg-[#EAF0F8] h-1.5 rounded-full mt-3 overflow-hidden">
+            <div className="text-2xl font-black text-[#235367]">{overallProgress}%</div>
+            <div className="w-full bg-[#E6F0F4] h-1.5 rounded-full mt-3 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-[#0F274A] to-[#D4AF37] h-full rounded-full"
+                className="bg-gradient-to-r from-[#235367] to-[#D4AF37] h-full rounded-full"
                 style={{ width: `${overallProgress}%` }}
               />
             </div>
           </div>
 
-          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#5B6B82]">
+              <span className="text-xs font-semibold text-[#4C6B78]">
                 {t('enrolledCoursesCard')}
               </span>
               <div className="p-2 rounded-lg bg-[#FBF6E6] text-[#9A7418]">
                 <BookOpen className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#162235]">
+            <div className="text-2xl font-black text-[#142F3A]">
               {enrolledCourses.length}{' '}
-              <span className="text-xs font-normal text-[#5B6B82]">/ {courses.length}</span>
+              <span className="text-xs font-normal text-[#4C6B78]">/ {courses.length}</span>
             </div>
-            <p className="text-[11px] text-[#5B6B82] mt-2">{t('activeSpecializedTracks')}</p>
+            <p className="text-[11px] text-[#4C6B78] mt-2">{t('activeSpecializedTracks')}</p>
           </div>
 
-          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#5B6B82]">
+              <span className="text-xs font-semibold text-[#4C6B78]">
                 {t('completedLessonsCard')}
               </span>
-              <div className="p-2 rounded-lg bg-[#EAF0F8] text-[#0F274A]">
+              <div className="p-2 rounded-lg bg-[#E6F0F4] text-[#235367]">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#0F274A]">
+            <div className="text-2xl font-black text-[#235367]">
               {completedCount}{' '}
-              <span className="text-xs font-normal text-[#5B6B82]">{t('lessonsCountSuffix')}</span>
+              <span className="text-xs font-normal text-[#4C6B78]">{t('lessonsCountSuffix')}</span>
             </div>
-            <p className="text-[11px] text-[#5B6B82] mt-2">{t('successfullyApplied')}</p>
+            <p className="text-[11px] text-[#4C6B78] mt-2">{t('successfullyApplied')}</p>
           </div>
 
-          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
+          <div className="dash-kpi-card bg-white p-5 rounded-2xl border border-[#C9DCE3] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#5B6B82]">
+              <span className="text-xs font-semibold text-[#4C6B78]">
                 {t('pointsAndBadgesCard')}
               </span>
               <div className="p-2 rounded-lg bg-[#FBF6E6] text-[#9A7418]">
@@ -286,9 +286,9 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             </div>
             <div className="text-2xl font-black text-[#9A7418]">
               {profile.points}{' '}
-              <span className="text-xs font-normal text-[#5B6B82]">{t('pointsCount')}</span>
+              <span className="text-xs font-normal text-[#4C6B78]">{t('pointsCount')}</span>
             </div>
-            <p className="text-[11px] text-[#5B6B82] mt-2">
+            <p className="text-[11px] text-[#4C6B78] mt-2">
               {profile.badges.length} {t('honoraryBadgesCount')}
             </p>
           </div>
@@ -296,15 +296,15 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 
         {/* Middle Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="dash-col-right lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
+          <div className="dash-col-right lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border border-[#C9DCE3] shadow-xs space-y-6">
             <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
-              <h2 className="text-lg font-bold text-[#0F274A] flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#235367] flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-[#D4AF37]" />
                 <span>{t('currentCoursesHeading')}</span>
               </h2>
               <button
                 onClick={() => setCurrentView('courses')}
-                className="text-xs font-bold text-[#0F274A] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#235367] hover:underline cursor-pointer"
               >
                 {t('browseAllCoursesLink')}
               </button>
@@ -332,24 +332,24 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                   return (
                     <div
                       key={course.id}
-                      className="p-5 rounded-2xl border border-[#D3DFEE] hover:border-[#0F274A] transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#F5F8FC]/60"
+                      className="p-5 rounded-2xl border border-[#C9DCE3] hover:border-[#235367] transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#F3F8FA]/60"
                     >
                       <div className="space-y-1.5 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EAF0F8] text-[#0F274A]">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E6F0F4] text-[#235367]">
                             {isAr ? course.level : course.levelEn}
                           </span>
-                          <h4 className="text-sm sm:text-base font-bold text-[#162235]">
+                          <h4 className="text-sm sm:text-base font-bold text-[#142F3A]">
                             {isAr ? course.title : course.titleEn}
                           </h4>
                         </div>
-                        <div className="w-full max-w-md bg-[#D3DFEE] h-2 rounded-full overflow-hidden">
+                        <div className="w-full max-w-md bg-[#C9DCE3] h-2 rounded-full overflow-hidden">
                           <div
-                            className="bg-gradient-to-r from-[#0F274A] to-[#D4AF37] h-full rounded-full"
+                            className="bg-gradient-to-r from-[#235367] to-[#D4AF37] h-full rounded-full"
                             style={{ width: `${progress}%` }}
                           />
                         </div>
-                        <div className="text-[11px] text-[#5B6B82] flex items-center gap-3">
+                        <div className="text-[11px] text-[#4C6B78] flex items-center gap-3">
                           <span>
                             {isAr
                               ? `${courseCompletedCount} من ${courseLessonsCount} دروس مكتملة`
@@ -371,12 +371,12 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                           }}
                           className="px-4 py-2 rounded-xl btn-gold group text-xs flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Play className="w-3.5 h-3.5 fill-[#07152B] transition-transform duration-300 group-hover:scale-110" />
+                          <Play className="w-3.5 h-3.5 fill-[#0F2630] transition-transform duration-300 group-hover:scale-110" />
                           <span>{t('continueBtn')}</span>
                         </button>
                         <button
                           onClick={() => onSelectCourse(course.id)}
-                          className="px-3 py-2 rounded-xl border border-[#D3DFEE] bg-white btn-navy-animated text-xs font-bold text-[#0F274A] cursor-pointer"
+                          className="px-3 py-2 rounded-xl border border-[#C9DCE3] bg-white btn-navy-animated text-xs font-bold text-[#235367] cursor-pointer"
                         >
                           {t('detailsBtn')}
                         </button>
@@ -390,13 +390,13 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 
           <div className="dash-col-left lg:col-span-4 space-y-6">
             {/* Weekly Activity Bar Chart */}
-            <div className="bg-white p-6 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-4">
+            <div className="bg-white p-6 rounded-3xl border border-[#C9DCE3] shadow-xs space-y-4">
               <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
-                <h3 className="text-sm font-bold text-[#0F274A] flex items-center gap-1.5">
+                <h3 className="text-sm font-bold text-[#235367] flex items-center gap-1.5">
                   <Calendar className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('weeklyActivityHeading')}</span>
                 </h3>
-                <span className="text-[11px] text-[#5B6B82]">{t('weeklyHoursCount')}</span>
+                <span className="text-[11px] text-[#4C6B78]">{t('weeklyHoursCount')}</span>
               </div>
 
               <div className="h-44 flex items-end justify-between gap-2 pt-6 pb-2">
@@ -407,9 +407,9 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                       <div className="text-[10px] text-slate-500 font-mono opacity-0 group-hover:opacity-100 transition-opacity">
                         {d.hours}h
                       </div>
-                      <div className="w-full bg-[#EAF0F8] rounded-t-lg h-32 relative overflow-hidden flex items-end">
+                      <div className="w-full bg-[#E6F0F4] rounded-t-lg h-32 relative overflow-hidden flex items-end">
                         <div
-                          className="w-full bg-gradient-to-t from-[#0B1F3E] to-[#1D4680] group-hover:from-[#B58E24] group-hover:to-[#E5C158] transition-all rounded-t-lg"
+                          className="w-full bg-gradient-to-t from-[#13303D] to-[#2B657D] group-hover:from-[#B58E24] group-hover:to-[#E5C158] transition-all rounded-t-lg"
                           style={{ height: `${heightPercent}%` }}
                         />
                       </div>
@@ -423,8 +423,8 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             </div>
 
             {/* Quiz Scores Overview */}
-            <div className="bg-white p-6 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-3">
-              <h3 className="text-sm font-bold text-[#0F274A] flex items-center gap-1.5 pb-2 border-b border-[#E6EEF7]">
+            <div className="bg-white p-6 rounded-3xl border border-[#C9DCE3] shadow-xs space-y-3">
+              <h3 className="text-sm font-bold text-[#235367] flex items-center gap-1.5 pb-2 border-b border-[#E6EEF7]">
                 <FileQuestion className="w-4 h-4 text-[#D4AF37]" />
                 <span>{t('quizResultsHeading')}</span>
               </h3>
@@ -437,12 +437,12 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                     return (
                       <div
                         key={cId}
-                        className="flex justify-between items-center text-xs p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E6EEF7]"
+                        className="flex justify-between items-center text-xs p-2.5 rounded-xl bg-[#F3F8FA] border border-[#E6EEF7]"
                       >
-                        <span className="font-bold text-[#162235] truncate">
+                        <span className="font-bold text-[#142F3A] truncate">
                           {c ? (isAr ? c.title : c.titleEn) : cId}
                         </span>
-                        <span className="font-mono font-bold text-[#0F274A] bg-[#EAF0F8] px-2 py-0.5 rounded">
+                        <span className="font-mono font-bold text-[#235367] bg-[#E6F0F4] px-2 py-0.5 rounded">
                           {score}%
                         </span>
                       </div>
@@ -455,14 +455,14 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
         </div>
 
         {/* Badges Section */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
+        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#C9DCE3] shadow-xs space-y-6">
           <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
             <div>
-              <h2 className="text-lg font-bold text-[#0F274A] flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#235367] flex items-center gap-2">
                 <Award className="w-5 h-5 text-[#D4AF37]" />
                 <span>{t('badgesHeading')}</span>
               </h2>
-              <p className="text-xs text-[#5B6B82] mt-0.5">{t('badgesSub')}</p>
+              <p className="text-xs text-[#4C6B78] mt-0.5">{t('badgesSub')}</p>
             </div>
           </div>
 
@@ -482,21 +482,21 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                   <div
                     className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 shadow-xs ${
                       isUnlocked
-                        ? 'bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] text-[#D4AF37]'
+                        ? 'bg-gradient-to-br from-[#13303D] to-[#2B657D] text-[#D4AF37]'
                         : 'bg-slate-400 text-white'
                     }`}
                   >
                     <Award className="w-6 h-6" />
                   </div>
-                  <h4 className="text-xs font-bold text-[#162235] mb-1">
+                  <h4 className="text-xs font-bold text-[#142F3A] mb-1">
                     {isAr ? badge.title : badge.titleEn}
                   </h4>
-                  <p className="text-[10px] text-[#5B6B82] leading-tight line-clamp-2">
+                  <p className="text-[10px] text-[#4C6B78] leading-tight line-clamp-2">
                     {badge.description}
                   </p>
                   <span
                     className={`text-[9px] font-bold mt-2 px-2 py-0.5 rounded-full ${
-                      isUnlocked ? 'bg-[#EAF0F8] text-[#0F274A]' : 'bg-slate-200 text-slate-500'
+                      isUnlocked ? 'bg-[#E6F0F4] text-[#235367]' : 'bg-slate-200 text-slate-500'
                     }`}
                   >
                     {isUnlocked ? t('badgeUnlockedBadge') : t('badgeInProgressBadge')}
