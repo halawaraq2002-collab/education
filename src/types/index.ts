@@ -86,12 +86,47 @@ export interface UserProfile {
   email: string;
   displayName: string;
   role: 'student' | 'admin';
-  academicId?: string;
-  university?: string;
   avatarUrl?: string;
   enrolledCourseIds: string[];
   completedLessonIds: string[];
+  completedExerciseIds?: string[];
   quizScores: Record<string, number>;
   points: number;
   badges: string[];
+  createdAt?: string;
+  updatedAt?: string;
 }
+
+export interface UserProject {
+  id: string;
+  ownerId: string;
+  name: string;
+  description?: string;
+  html: string;
+  css: string;
+  js: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LessonCodeState {
+  lessonId: string;
+  courseId: string;
+  ownerId: string;
+  html: string;
+  css: string;
+  js: string;
+  updatedAt: string;
+}
+
+export interface ExerciseResult {
+  lessonId: string;
+  courseId: string;
+  ownerId: string;
+  status: 'completed';
+  html: string;
+  css: string;
+  js: string;
+  completedAt: string;
+}
+

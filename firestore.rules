@@ -7,7 +7,7 @@ service cloud.firestore {
     }
 
     function isValidId(id) {
-      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
     function incoming() {
@@ -46,11 +46,16 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
-      
+
       allow create: if isValidId(userId) && isOwner(userId) &&
         incoming().uid == userId &&
         incoming().email is string &&
+        incoming().email.size() >= 3 &&
         incoming().email.size() <= 256 &&
+        incoming().displayName is string &&
+        incoming().displayName.size() >= 1 &&
+        incoming().displayName.size() <= 120 &&
+        (!('points' in incoming()) || (incoming().points is number && incoming().points >= 0)) &&
         (incoming().role == 'student' || isAdmin());
 
       allow update: if isValidId(userId) && (
@@ -59,11 +64,63 @@ service cloud.firestore {
           isOwner(userId) &&
           incoming().uid == existing().uid &&
           incoming().email == existing().email &&
-          incoming().role == existing().role
+          incoming().role == existing().role &&
+          (!('points' in incoming()) || (incoming().points is number && incoming().points >= 0))
         )
       );
 
       allow delete: if isValidId(userId) && isAdmin();
+
+      // Private personal projects owned strictly by this user
+      match /projects/{projectId} {
+        allow read: if isValidId(userId) && isValidId(projectId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(projectId) && isOwner(userId) &&
+          incoming().id == projectId &&
+          incoming().ownerId == userId &&
+          incoming().name is string &&
+          incoming().name.size() >= 1 &&
+          incoming().name.size() <= 120 &&
+          incoming().html is string && incoming().html.size() <= 200000 &&
+          incoming().css is string && incoming().css.size() <= 200000 &&
+          incoming().js is string && incoming().js.size() <= 200000;
+        allow update: if isValidId(userId) && isValidId(projectId) && isOwner(userId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().name is string &&
+          incoming().name.size() >= 1 &&
+          incoming().name.size() <= 120 &&
+          incoming().html is string && incoming().html.size() <= 200000 &&
+          incoming().css is string && incoming().css.size() <= 200000 &&
+          incoming().js is string && incoming().js.size() <= 200000;
+        allow delete: if isValidId(userId) && isValidId(projectId) && isOwner(userId);
+      }
+
+      // Private saved lesson codes owned strictly by this user
+      match /lessonCodes/{lessonId} {
+        allow read: if isValidId(userId) && isValidId(lessonId) && isOwner(userId);
+        allow create, update: if isValidId(userId) && isValidId(lessonId) && isOwner(userId) &&
+          incoming().ownerId == userId &&
+          incoming().lessonId == lessonId &&
+          incoming().courseId is string && incoming().courseId.size() <= 128 &&
+          incoming().html is string && incoming().html.size() <= 200000 &&
+          incoming().css is string && incoming().css.size() <= 200000 &&
+          incoming().js is string && incoming().js.size() <= 200000;
+        allow delete: if isValidId(userId) && isValidId(lessonId) && isOwner(userId);
+      }
+
+      // Private practical exercise completion records owned strictly by this user
+      match /exerciseResults/{lessonId} {
+        allow read: if isValidId(userId) && isValidId(lessonId) && isOwner(userId);
+        allow create, update: if isValidId(userId) && isValidId(lessonId) && isOwner(userId) &&
+          incoming().ownerId == userId &&
+          incoming().lessonId == lessonId &&
+          incoming().courseId is string && incoming().courseId.size() <= 128 &&
+          incoming().status == 'completed' &&
+          incoming().html is string && incoming().html.size() <= 200000 &&
+          incoming().css is string && incoming().css.size() <= 200000 &&
+          incoming().js is string && incoming().js.size() <= 200000;
+        allow delete: if isValidId(userId) && isValidId(lessonId) && isOwner(userId);
+      }
 
       match /progress/{courseId} {
         allow read, write: if isValidId(userId) && isValidId(courseId) && (isOwner(userId) || isAdmin());
@@ -73,7 +130,11 @@ service cloud.firestore {
     match /quizSubmissions/{submissionId} {
       allow get: if isValidId(submissionId) && isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
-      allow create: if isValidId(submissionId) && isSignedIn() && incoming().userId == request.auth.uid;
+      allow create: if isValidId(submissionId) && isSignedIn() &&
+        incoming().userId == request.auth.uid &&
+        incoming().courseId is string &&
+        incoming().score is number &&
+        incoming().score >= 0 && incoming().score <= 100;
       allow update, delete: if isValidId(submissionId) && isAdmin();
     }
   }

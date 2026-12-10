@@ -1,16 +1,17 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { badgesList } from '../data/coursesData';
 import { Badge } from '../types';
 import { useAuth } from '../context/AuthContext';
-import { 
-  Award, 
-  BookOpen, 
-  CheckCircle2, 
-  Play, 
-  TrendingUp, 
-  Calendar, 
-  Code2, 
-  FileQuestion 
+import { gsap } from '../lib/gsapSetup';
+import {
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Play,
+  TrendingUp,
+  Calendar,
+  Code2,
+  FileQuestion,
 } from 'lucide-react';
 
 interface StudentDashboardPageProps {
@@ -26,13 +27,36 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 }) => {
   const { userProfile, courses, language, t } = useAuth();
   const isAr = language === 'ar';
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.dash-card-reveal',
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      }, pageRef);
+      return () => ctx.revert();
+    });
+    return () => mm.revert();
+  }, []);
 
   const profile = userProfile || {
     uid: 'guest',
     displayName: isAr ? 'أحمد بن عبد الرحمن' : 'Ahmed Al-Mansour',
-    email: 'student@university.edu.sa',
+    email: 'student@platform.edu',
     academicId: 'CS-2026-8841',
-    university: 'الجامعة الوطنية الخاصة',
+    university: 'منصة تطوير الويب',
     role: 'student' as const,
     enrolledCourseIds: ['html-fundamentals', 'css-responsive', 'javascript-programming'],
     completedLessonIds: ['html-1'],
@@ -41,10 +65,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
     badges: ['first-step', 'html-master'],
   };
 
-  // Calculate stats
-  const enrolledCourses = courses.filter((c) =>
-    profile.enrolledCourseIds.includes(c.id)
-  );
+  const enrolledCourses = courses.filter((c) => profile.enrolledCourseIds.includes(c.id));
 
   let totalAvailableLessons = 0;
   courses.forEach((c) => {
@@ -58,50 +79,59 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
     ? Math.round((completedCount / totalAvailableLessons) * 100)
     : 0;
 
-  // Mock weekly activity data
-  const weeklyActivity = isAr ? [
-    { day: 'السبت', hours: 2.5 },
-    { day: 'الأحد', hours: 4.0 },
-    { day: 'الإثنين', hours: 3.2 },
-    { day: 'الثلاثاء', hours: 5.5 },
-    { day: 'الأربعاء', hours: 2.0 },
-    { day: 'الخميس', hours: 4.8 },
-    { day: 'الجمعة', hours: 1.5 },
-  ] : [
-    { day: 'Sat', hours: 2.5 },
-    { day: 'Sun', hours: 4.0 },
-    { day: 'Mon', hours: 3.2 },
-    { day: 'Tue', hours: 5.5 },
-    { day: 'Wed', hours: 2.0 },
-    { day: 'Thu', hours: 4.8 },
-    { day: 'Fri', hours: 1.5 },
-  ];
+  const weeklyActivity = isAr
+    ? [
+        { day: 'السبت', hours: 2.5 },
+        { day: 'الأحد', hours: 4.0 },
+        { day: 'الإثنين', hours: 3.2 },
+        { day: 'الثلاثاء', hours: 5.5 },
+        { day: 'الأربعاء', hours: 2.0 },
+        { day: 'الخميس', hours: 4.8 },
+        { day: 'الجمعة', hours: 1.5 },
+      ]
+    : [
+        { day: 'Sat', hours: 2.5 },
+        { day: 'Sun', hours: 4.0 },
+        { day: 'Mon', hours: 3.2 },
+        { day: 'Tue', hours: 5.5 },
+        { day: 'Wed', hours: 2.0 },
+        { day: 'Thu', hours: 4.8 },
+        { day: 'Fri', hours: 1.5 },
+      ];
 
   const maxHours = Math.max(...weeklyActivity.map((d) => d.hours));
 
   return (
-    <div className="bg-[#FAF8F2] min-h-screen py-10">
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
         {/* Welcome Banner */}
-        <div className={`bg-white rounded-3xl border border-[#dbe6df] shadow-xs p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${isAr ? 'text-right' : 'text-left'}`}>
+        <div
+          className={`dash-card-reveal bg-gradient-to-r from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white rounded-3xl border-b-4 border-[#D4AF37] shadow-lg p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 ${
+            isAr ? 'text-right' : 'text-left'
+          }`}
+        >
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#176B45] to-[#0f482e] text-white flex items-center justify-center text-2xl font-black shadow-md shadow-[#176B45]/20 shrink-0">
+            <div className="w-16 h-16 rounded-2xl bg-[#D4AF37] text-[#07152B] flex items-center justify-center text-2xl font-black shadow-md shrink-0">
               {profile.displayName ? profile.displayName.charAt(0) : 'S'}
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-extrabold text-[#252B27]">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="text-xl sm:text-2xl font-extrabold text-white">
                   {t('welcomeStudentPrefix')} {profile.displayName}
                 </h1>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E8F2EC] text-[#176B45] border border-[#176B45]/30">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-[#E5C158] border border-[#D4AF37]/40">
                   {t('regularStudentBadge')}
                 </span>
               </div>
-              <p className="text-xs text-[#747C76] mt-1 flex flex-wrap items-center gap-3">
-                <span>{t('academicIdPrefix')} <strong className="font-mono text-[#176B45]">{profile.academicId || 'CS-2026-8841'}</strong></span>
+              <p className="text-xs text-slate-200 mt-1 flex flex-wrap items-center gap-3">
+                <span>
+                  {t('academicIdPrefix')}{' '}
+                  <strong className="font-mono text-[#E5C158]">
+                    {profile.academicId || 'CS-2026-8841'}
+                  </strong>
+                </span>
                 <span>•</span>
-                <span>{profile.university || (isAr ? 'الجامعة الوطنية الخاصة' : 'National Private University')}</span>
+                <span>{profile.email}</span>
               </p>
             </div>
           </div>
@@ -109,7 +139,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={() => setCurrentView('workspace')}
-              className="px-5 py-2.5 rounded-xl bg-[#176B45] hover:bg-[#0f482e] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#176B45]/20 flex items-center gap-2 cursor-pointer transition-all"
+              className="px-5 py-2.5 rounded-xl btn-gold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
             >
               <Code2 className="w-4 h-4" />
               <span>{t('continueInIdeBtn')}</span>
@@ -119,72 +149,86 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 
         {/* 4 Overview Statistics Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="bg-white p-5 rounded-2xl border border-[#dbe6df] shadow-xs">
+          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#747C76]">{t('overallProgressCard')}</span>
-              <div className="p-2 rounded-lg bg-[#E8F2EC] text-[#176B45]">
+              <span className="text-xs font-semibold text-[#5B6B82]">
+                {t('overallProgressCard')}
+              </span>
+              <div className="p-2 rounded-lg bg-[#EAF0F8] text-[#0F274A]">
                 <TrendingUp className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#176B45]">{overallProgress}%</div>
-            <div className="w-full bg-[#E8F2EC] h-1.5 rounded-full mt-3 overflow-hidden">
-              <div className="bg-[#176B45] h-full rounded-full" style={{ width: `${overallProgress}%` }}></div>
+            <div className="text-2xl font-black text-[#0F274A]">{overallProgress}%</div>
+            <div className="w-full bg-[#EAF0F8] h-1.5 rounded-full mt-3 overflow-hidden">
+              <div
+                className="bg-gradient-to-r from-[#0F274A] to-[#D4AF37] h-full rounded-full"
+                style={{ width: `${overallProgress}%` }}
+              />
             </div>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#dbe6df] shadow-xs">
+          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#747C76]">{t('enrolledCoursesCard')}</span>
-              <div className="p-2 rounded-lg bg-[#FAF8F2] text-[#C6A34A]">
+              <span className="text-xs font-semibold text-[#5B6B82]">
+                {t('enrolledCoursesCard')}
+              </span>
+              <div className="p-2 rounded-lg bg-[#FBF6E6] text-[#9A7418]">
                 <BookOpen className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#252B27]">
-              {enrolledCourses.length} <span className="text-xs font-normal text-gray-500">/ {courses.length}</span>
+            <div className="text-2xl font-black text-[#162235]">
+              {enrolledCourses.length}{' '}
+              <span className="text-xs font-normal text-[#5B6B82]">/ {courses.length}</span>
             </div>
-            <p className="text-[11px] text-[#747C76] mt-2">{t('activeSpecializedTracks')}</p>
+            <p className="text-[11px] text-[#5B6B82] mt-2">{t('activeSpecializedTracks')}</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#dbe6df] shadow-xs">
+          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#747C76]">{t('completedLessonsCard')}</span>
-              <div className="p-2 rounded-lg bg-[#E8F2EC] text-[#176B45]">
+              <span className="text-xs font-semibold text-[#5B6B82]">
+                {t('completedLessonsCard')}
+              </span>
+              <div className="p-2 rounded-lg bg-[#EAF0F8] text-[#0F274A]">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#176B45]">
-              {completedCount} <span className="text-xs font-normal text-gray-500">{t('lessonsCountSuffix')}</span>
+            <div className="text-2xl font-black text-[#0F274A]">
+              {completedCount}{' '}
+              <span className="text-xs font-normal text-[#5B6B82]">{t('lessonsCountSuffix')}</span>
             </div>
-            <p className="text-[11px] text-[#747C76] mt-2">{t('successfullyApplied')}</p>
+            <p className="text-[11px] text-[#5B6B82] mt-2">{t('successfullyApplied')}</p>
           </div>
 
-          <div className="bg-white p-5 rounded-2xl border border-[#dbe6df] shadow-xs">
+          <div className="dash-card-reveal bg-white p-5 rounded-2xl border border-[#D3DFEE] shadow-xs">
             <div className="flex justify-between items-start mb-2">
-              <span className="text-xs font-semibold text-[#747C76]">{t('pointsAndBadgesCard')}</span>
-              <div className="p-2 rounded-lg bg-[#FAF8F2] text-[#C6A34A]">
+              <span className="text-xs font-semibold text-[#5B6B82]">
+                {t('pointsAndBadgesCard')}
+              </span>
+              <div className="p-2 rounded-lg bg-[#FBF6E6] text-[#9A7418]">
                 <Award className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#C6A34A]">
-              {profile.points} <span className="text-xs font-normal text-gray-500">{t('pointsCount')}</span>
+            <div className="text-2xl font-black text-[#9A7418]">
+              {profile.points}{' '}
+              <span className="text-xs font-normal text-[#5B6B82]">{t('pointsCount')}</span>
             </div>
-            <p className="text-[11px] text-[#747C76] mt-2">{profile.badges.length} {t('honoraryBadgesCount')}</p>
+            <p className="text-[11px] text-[#5B6B82] mt-2">
+              {profile.badges.length} {t('honoraryBadgesCount')}
+            </p>
           </div>
         </div>
 
-        {/* Middle Section: Enrolled Courses & Learning Activity Chart */}
+        {/* Middle Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Enrolled Courses List */}
-          <div className="lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border border-[#dbe6df] shadow-xs space-y-6">
-            <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-              <h2 className="text-lg font-bold text-[#176B45] flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-[#C6A34A]" />
+          <div className="dash-card-reveal lg:col-span-8 bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
+            <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
+              <h2 className="text-lg font-bold text-[#0F274A] flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[#D4AF37]" />
                 <span>{t('currentCoursesHeading')}</span>
               </h2>
               <button
                 onClick={() => setCurrentView('courses')}
-                className="text-xs font-bold text-[#176B45] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#0F274A] hover:underline cursor-pointer"
               >
                 {t('browseAllCoursesLink')}
               </button>
@@ -192,7 +236,7 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
 
             <div className="space-y-4">
               {enrolledCourses.length === 0 ? (
-                <div className="text-center py-8 text-gray-500 text-xs">
+                <div className="text-center py-8 text-slate-500 text-xs">
                   {t('noEnrolledCoursesYet')}
                 </div>
               ) : (
@@ -212,44 +256,51 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                   return (
                     <div
                       key={course.id}
-                      className="p-5 rounded-2xl border border-gray-200 hover:border-[#176B45] transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#FAF8F2]/30"
+                      className="p-5 rounded-2xl border border-[#D3DFEE] hover:border-[#0F274A] transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-[#F5F8FC]/60"
                     >
                       <div className="space-y-1.5 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E8F2EC] text-[#176B45]">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EAF0F8] text-[#0F274A]">
                             {isAr ? course.level : course.levelEn}
                           </span>
-                          <h4 className="text-sm sm:text-base font-bold text-[#252B27]">
+                          <h4 className="text-sm sm:text-base font-bold text-[#162235]">
                             {isAr ? course.title : course.titleEn}
                           </h4>
                         </div>
-                        <div className="w-full max-w-md bg-gray-200 h-2 rounded-full overflow-hidden">
+                        <div className="w-full max-w-md bg-[#D3DFEE] h-2 rounded-full overflow-hidden">
                           <div
-                            className="bg-[#176B45] h-full rounded-full"
+                            className="bg-gradient-to-r from-[#0F274A] to-[#D4AF37] h-full rounded-full"
                             style={{ width: `${progress}%` }}
-                          ></div>
+                          />
                         </div>
-                        <div className="text-[11px] text-[#747C76] flex items-center gap-3">
-                          <span>{isAr ? `${courseCompletedCount} من ${courseLessonsCount} دروس مكتملة` : `${courseCompletedCount} of ${courseLessonsCount} lessons completed`}</span>
+                        <div className="text-[11px] text-[#5B6B82] flex items-center gap-3">
+                          <span>
+                            {isAr
+                              ? `${courseCompletedCount} من ${courseLessonsCount} دروس مكتملة`
+                              : `${courseCompletedCount} of ${courseLessonsCount} lessons completed`}
+                          </span>
                           <span>•</span>
-                          <span>{t('progressRatePrefix')} {progress}%</span>
+                          <span>
+                            {t('progressRatePrefix')} {progress}%
+                          </span>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => {
-                            const firstIncomplete = course.modules?.[0]?.lessons?.[0]?.id || 'html-1';
+                            const firstIncomplete =
+                              course.modules?.[0]?.lessons?.[0]?.id || 'html-1';
                             onStartLesson(course.id, firstIncomplete);
                           }}
-                          className="px-4 py-2 rounded-xl bg-[#176B45] hover:bg-[#0f482e] text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-xl btn-gold text-xs flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Play className="w-3.5 h-3.5 fill-white" />
+                          <Play className="w-3.5 h-3.5 fill-[#07152B]" />
                           <span>{t('continueBtn')}</span>
                         </button>
                         <button
                           onClick={() => onSelectCourse(course.id)}
-                          className="px-3 py-2 rounded-xl border border-gray-200 hover:bg-white text-xs font-bold text-[#252B27] cursor-pointer"
+                          className="px-3 py-2 rounded-xl border border-[#D3DFEE] hover:bg-white text-xs font-bold text-[#0F274A] cursor-pointer"
                         >
                           {t('detailsBtn')}
                         </button>
@@ -261,17 +312,15 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             </div>
           </div>
 
-          {/* Activity & Quiz Performance */}
-          <div className="lg:col-span-4 space-y-6">
-            
+          <div className="dash-card-reveal lg:col-span-4 space-y-6">
             {/* Weekly Activity Bar Chart */}
-            <div className="bg-white p-6 rounded-3xl border border-[#dbe6df] shadow-xs space-y-4">
-              <div className="flex justify-between items-center pb-2 border-b border-gray-100">
-                <h3 className="text-sm font-bold text-[#176B45] flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 text-[#C6A34A]" />
+            <div className="bg-white p-6 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-4">
+              <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
+                <h3 className="text-sm font-bold text-[#0F274A] flex items-center gap-1.5">
+                  <Calendar className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('weeklyActivityHeading')}</span>
                 </h3>
-                <span className="text-[11px] text-[#747C76]">{t('weeklyHoursCount')}</span>
+                <span className="text-[11px] text-[#5B6B82]">{t('weeklyHoursCount')}</span>
               </div>
 
               <div className="h-44 flex items-end justify-between gap-2 pt-6 pb-2">
@@ -279,16 +328,16 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                   const heightPercent = Math.round((d.hours / maxHours) * 100);
                   return (
                     <div key={i} className="flex-1 flex flex-col items-center gap-2 group">
-                      <div className="text-[10px] text-gray-500 font-mono opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="text-[10px] text-slate-500 font-mono opacity-0 group-hover:opacity-100 transition-opacity">
                         {d.hours}h
                       </div>
-                      <div className="w-full bg-[#E8F2EC] rounded-t-lg h-32 relative overflow-hidden flex items-end">
+                      <div className="w-full bg-[#EAF0F8] rounded-t-lg h-32 relative overflow-hidden flex items-end">
                         <div
-                          className="w-full bg-[#176B45] group-hover:bg-[#C6A34A] transition-all rounded-t-lg"
+                          className="w-full bg-gradient-to-t from-[#0B1F3E] to-[#1D4680] group-hover:from-[#B58E24] group-hover:to-[#E5C158] transition-all rounded-t-lg"
                           style={{ height: `${heightPercent}%` }}
-                        ></div>
+                        />
                       </div>
-                      <span className="text-[10px] font-semibold text-gray-600 truncate">
+                      <span className="text-[10px] font-semibold text-slate-600 truncate">
                         {d.day}
                       </span>
                     </div>
@@ -298,23 +347,26 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             </div>
 
             {/* Quiz Scores Overview */}
-            <div className="bg-white p-6 rounded-3xl border border-[#dbe6df] shadow-xs space-y-3">
-              <h3 className="text-sm font-bold text-[#176B45] flex items-center gap-1.5 pb-2 border-b border-gray-100">
-                <FileQuestion className="w-4 h-4 text-[#C6A34A]" />
+            <div className="bg-white p-6 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-3">
+              <h3 className="text-sm font-bold text-[#0F274A] flex items-center gap-1.5 pb-2 border-b border-[#E6EEF7]">
+                <FileQuestion className="w-4 h-4 text-[#D4AF37]" />
                 <span>{t('quizResultsHeading')}</span>
               </h3>
               <div className="space-y-2.5">
                 {Object.keys(profile.quizScores).length === 0 ? (
-                  <p className="text-xs text-gray-500 italic">{t('noQuizzesTakenYet')}</p>
+                  <p className="text-xs text-slate-500 italic">{t('noQuizzesTakenYet')}</p>
                 ) : (
                   Object.entries(profile.quizScores).map(([cId, score]) => {
                     const c = courses.find((item) => item.id === cId);
                     return (
-                      <div key={cId} className="flex justify-between items-center text-xs p-2.5 rounded-xl bg-[#FAF8F2] border border-gray-100">
-                        <span className="font-bold text-[#252B27] truncate">
+                      <div
+                        key={cId}
+                        className="flex justify-between items-center text-xs p-2.5 rounded-xl bg-[#F5F8FC] border border-[#E6EEF7]"
+                      >
+                        <span className="font-bold text-[#162235] truncate">
                           {c ? (isAr ? c.title : c.titleEn) : cId}
                         </span>
-                        <span className="font-mono font-bold text-[#176B45] bg-[#E8F2EC] px-2 py-0.5 rounded">
+                        <span className="font-mono font-bold text-[#0F274A] bg-[#EAF0F8] px-2 py-0.5 rounded">
                           {score}%
                         </span>
                       </div>
@@ -323,22 +375,18 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                 )}
               </div>
             </div>
-
           </div>
-
         </div>
 
         {/* Badges Section */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-[#dbe6df] shadow-xs space-y-6">
-          <div className="flex justify-between items-center pb-2 border-b border-gray-100">
+        <div className="dash-card-reveal bg-white p-6 sm:p-8 rounded-3xl border border-[#D3DFEE] shadow-xs space-y-6">
+          <div className="flex justify-between items-center pb-2 border-b border-[#E6EEF7]">
             <div>
-              <h2 className="text-lg font-bold text-[#176B45] flex items-center gap-2">
-                <Award className="w-5 h-5 text-[#C6A34A]" />
+              <h2 className="text-lg font-bold text-[#0F274A] flex items-center gap-2">
+                <Award className="w-5 h-5 text-[#D4AF37]" />
                 <span>{t('badgesHeading')}</span>
               </h2>
-              <p className="text-xs text-[#747C76] mt-0.5">
-                {t('badgesSub')}
-              </p>
+              <p className="text-xs text-[#5B6B82] mt-0.5">{t('badgesSub')}</p>
             </div>
           </div>
 
@@ -351,26 +399,28 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
                   key={badge.id}
                   className={`p-4 rounded-2xl border text-center transition-all flex flex-col items-center justify-between ${
                     isUnlocked
-                      ? 'bg-gradient-to-b from-[#FAF8F2] to-white border-[#C6A34A]/50 shadow-xs'
-                      : 'bg-gray-50 border-gray-200 opacity-40 grayscale'
+                      ? 'bg-gradient-to-b from-[#FBF6E6] to-white border-[#D4AF37]/60 shadow-xs'
+                      : 'bg-slate-50 border-slate-200 opacity-40 grayscale'
                   }`}
                 >
                   <div
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 text-white shadow-xs ${
-                      isUnlocked ? 'bg-[#176B45]' : 'bg-gray-400'
+                    className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-3 shadow-xs ${
+                      isUnlocked
+                        ? 'bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] text-[#D4AF37]'
+                        : 'bg-slate-400 text-white'
                     }`}
                   >
-                    <Award className="w-6 h-6 text-[#C6A34A]" />
+                    <Award className="w-6 h-6" />
                   </div>
-                  <h4 className="text-xs font-bold text-[#252B27] mb-1">
+                  <h4 className="text-xs font-bold text-[#162235] mb-1">
                     {isAr ? badge.title : badge.titleEn}
                   </h4>
-                  <p className="text-[10px] text-[#747C76] leading-tight line-clamp-2">
+                  <p className="text-[10px] text-[#5B6B82] leading-tight line-clamp-2">
                     {badge.description}
                   </p>
                   <span
                     className={`text-[9px] font-bold mt-2 px-2 py-0.5 rounded-full ${
-                      isUnlocked ? 'bg-[#E8F2EC] text-[#176B45]' : 'bg-gray-200 text-gray-500'
+                      isUnlocked ? 'bg-[#EAF0F8] text-[#0F274A]' : 'bg-slate-200 text-slate-500'
                     }`}
                   >
                     {isUnlocked ? t('badgeUnlockedBadge') : t('badgeInProgressBadge')}
@@ -380,7 +430,6 @@ export const StudentDashboardPage: React.FC<StudentDashboardPageProps> = ({
             })}
           </div>
         </div>
-
       </div>
     </div>
   );

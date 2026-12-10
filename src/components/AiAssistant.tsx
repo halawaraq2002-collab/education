@@ -1,17 +1,17 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { 
-  Sparkles, 
-  Send, 
-  AlertTriangle, 
-  Lightbulb, 
-  Wrench, 
-  BookOpen, 
-  X, 
-  Bot, 
-  User, 
-  Copy, 
-  Check 
+import {
+  Sparkles,
+  Send,
+  AlertTriangle,
+  Lightbulb,
+  Wrench,
+  BookOpen,
+  X,
+  Bot,
+  User,
+  Copy,
+  Check,
 } from 'lucide-react';
 
 interface AiAssistantProps {
@@ -47,7 +47,10 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
       id: 'welcome',
       sender: 'ai',
       text: t('aiWelcomeMessage'),
-      timestamp: new Date().toLocaleTimeString(language === 'ar' ? 'ar-SA' : 'en-US', { hour: '2-digit', minute: '2-digit' }),
+      timestamp: new Date().toLocaleTimeString(language === 'ar' ? 'ar-SA' : 'en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
     },
   ]);
   const [inputText, setInputText] = useState('');
@@ -64,7 +67,10 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
     scrollToBottom();
   }, [messages, isLoading]);
 
-  const sendQuery = async (mode: 'analyze' | 'explain' | 'hint' | 'debug' | 'chat', promptText?: string) => {
+  const sendQuery = async (
+    mode: 'analyze' | 'explain' | 'hint' | 'debug' | 'chat',
+    promptText?: string
+  ) => {
     const textToSend = promptText || inputText;
     if (!textToSend.trim() && mode === 'chat') return;
 
@@ -94,7 +100,12 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
       });
 
       const data = await response.json();
-      const aiReply = data.reply || data.error || (language === 'ar' ? 'عذراً، حدث خطأ أثناء معالجة الرد البرمجي.' : 'Sorry, an error occurred while processing the response.');
+      const aiReply =
+        data.reply ||
+        data.error ||
+        (language === 'ar'
+          ? 'عذراً، حدث خطأ أثناء معالجة الرد البرمجي.'
+          : 'Sorry, an error occurred while processing the response.');
 
       setMessages((prev) => [
         ...prev,
@@ -113,9 +124,10 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
         {
           id: `ai-err-${Date.now()}`,
           sender: 'ai',
-          text: language === 'ar'
-            ? `عذراً، تعذر الاتصال بمحرك الذكاء الاصطناعي: ${error?.message || 'يرجى التحقق من الاتصال بالشبكة'}.`
-            : `Sorry, unable to connect to the academic AI engine: ${error?.message || 'Please verify network connection'}.`,
+          text:
+            language === 'ar'
+              ? `عذراً، تعذر الاتصال بمحرك الذكاء الاصطناعي: ${error?.message || 'يرجى التحقق من الاتصال بالشبكة'}.`
+              : `Sorry, unable to connect to the AI engine: ${error?.message || 'Please verify network connection'}.`,
           timestamp: new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -127,19 +139,29 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
   const getModeLabel = (mode: string) => {
     if (language === 'en') {
       switch (mode) {
-        case 'analyze': return '🔍 Analyze my code and find potential bugs';
-        case 'hint': return '💡 Give me a pedagogical hint to solve the exercise';
-        case 'debug': return '🛠️ How do I fix this code step-by-step?';
-        case 'explain': return '📖 Explain how this code works in plain English';
-        default: return '';
+        case 'analyze':
+          return '🔍 Analyze my code and find potential bugs';
+        case 'hint':
+          return '💡 Give me a pedagogical hint to solve the exercise';
+        case 'debug':
+          return '🛠️ How do I fix this code step-by-step?';
+        case 'explain':
+          return '📖 Explain how this code works in plain English';
+        default:
+          return '';
       }
     }
     switch (mode) {
-      case 'analyze': return '🔍 فحص الكود واكتشاف الأخطاء البرمجية';
-      case 'hint': return '💡 أحتاج تلميحاً ذكياً لمساعدتي في الحل';
-      case 'debug': return '🛠️ كيف أصلح الكود خطوة بخطوة؟';
-      case 'explain': return '📖 اشرح لي طريقة عمل هذا الكود ببساطة';
-      default: return '';
+      case 'analyze':
+        return '🔍 فحص الكود واكتشاف الأخطاء البرمجية';
+      case 'hint':
+        return '💡 أحتاج تلميحاً ذكياً لمساعدتي في الحل';
+      case 'debug':
+        return '🛠️ كيف أصلح الكود خطوة بخطوة؟';
+      case 'explain':
+        return '📖 اشرح لي طريقة عمل هذا الكود ببساطة';
+      default:
+        return '';
     }
   };
 
@@ -150,21 +172,21 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-xl border border-[#dbe6df] shadow-2xl overflow-hidden">
-      {/* Top Header */}
-      <div className="bg-gradient-to-r from-[#176B45] to-[#125537] text-white p-4 flex items-center justify-between shadow-xs">
+    <div className="flex flex-col h-full bg-white rounded-xl border border-[#D3DFEE] shadow-2xl overflow-hidden">
+      {/* Top Navy Gradient Header */}
+      <div className="bg-gradient-to-r from-[#08172E] via-[#0F274A] to-[#1A3F73] text-white p-4 flex items-center justify-between shadow-xs border-b-2 border-[#D4AF37]">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-full bg-[#C6A34A] text-white flex items-center justify-center shadow-inner">
+          <div className="w-9 h-9 rounded-full bg-[#D4AF37] text-[#07152B] flex items-center justify-center shadow-inner">
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
             <h3 className="font-bold text-sm flex items-center gap-2">
               {t('aiAssistantTitle')}
-              <span className="text-[10px] bg-white/20 text-white px-1.5 py-0.5 rounded font-normal font-mono">
-                Gemini 3.8
+              <span className="text-[10px] bg-white/15 text-[#E5C158] px-1.5 py-0.5 rounded font-normal font-mono">
+                AI Tutor
               </span>
             </h3>
-            <p className="text-[11px] text-white/80">{t('aiAssistantSub')}</p>
+            <p className="text-[11px] text-slate-200">{t('aiAssistantSub')}</p>
           </div>
         </div>
         {onClose && (
@@ -178,29 +200,29 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
       </div>
 
       {/* Quick Action Suggestion Buttons */}
-      <div className="bg-[#FAF8F2] border-b border-[#E8F2EC] p-2.5 flex flex-wrap gap-1.5 select-none text-xs">
+      <div className="bg-[#F5F8FC] border-b border-[#D3DFEE] p-2.5 flex flex-wrap gap-1.5 select-none text-xs">
         <button
           onClick={() => sendQuery('analyze')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-[#C6A34A]/40 text-[#252B27] hover:bg-[#C6A34A] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#D4AF37]/50 text-[#162235] hover:bg-[#D4AF37] hover:text-[#07152B] transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
-          <AlertTriangle className="w-3.5 h-3.5 text-[#C6A34A]" />
+          <AlertTriangle className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>{t('actionAnalyzeErrors')}</span>
         </button>
 
         <button
           onClick={() => sendQuery('hint')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-[#176B45]/30 text-[#176B45] hover:bg-[#176B45] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#0F274A]/30 text-[#0F274A] hover:bg-[#0F274A] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
-          <Lightbulb className="w-3.5 h-3.5 text-yellow-600" />
+          <Lightbulb className="w-3.5 h-3.5 text-[#D4AF37]" />
           <span>{t('actionSmartHint')}</span>
         </button>
 
         <button
           onClick={() => sendQuery('debug')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-gray-300 text-gray-700 hover:bg-[#176B45] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#D3DFEE] text-[#162235] hover:bg-[#0F274A] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
           <Wrench className="w-3.5 h-3.5" />
           <span>{t('actionDebugSteps')}</span>
@@ -209,15 +231,15 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
         <button
           onClick={() => sendQuery('explain')}
           disabled={isLoading}
-          className="px-2.5 py-1 rounded-full bg-white border border-gray-300 text-gray-700 hover:bg-[#176B45] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
+          className="px-2.5 py-1 rounded-full bg-white border border-[#D3DFEE] text-[#162235] hover:bg-[#0F274A] hover:text-white transition-all font-medium flex items-center gap-1 cursor-pointer disabled:opacity-50"
         >
-          <BookOpen className="w-3.5 h-3.5 text-blue-600" />
+          <BookOpen className="w-3.5 h-3.5 text-[#1D4680]" />
           <span>{t('actionExplainConcept')}</span>
         </button>
       </div>
 
       {/* Chat Messages Body */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F9FAF9]">
+      <div data-lenis-prevent className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F5F8FC]">
         {messages.map((msg) => (
           <div
             key={msg.id}
@@ -226,8 +248,10 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
             }`}
           >
             <div
-              className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-white text-xs ${
-                msg.sender === 'user' ? 'bg-[#176B45]' : 'bg-[#C6A34A]'
+              className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 text-xs ${
+                msg.sender === 'user'
+                  ? 'bg-[#0F274A] text-white'
+                  : 'bg-[#D4AF37] text-[#07152B]'
               }`}
             >
               {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
@@ -236,8 +260,8 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
             <div
               className={`max-w-[85%] rounded-2xl p-3.5 text-sm shadow-xs ${
                 msg.sender === 'user'
-                  ? 'bg-[#176B45] text-white rounded-tr-none'
-                  : 'bg-white text-[#252B27] border border-[#dbe6df] rounded-tl-none'
+                  ? 'bg-gradient-to-br from-[#0B1F3E] to-[#1A3F73] text-white rounded-tr-none'
+                  : 'bg-white text-[#162235] border border-[#D3DFEE] rounded-tl-none'
               }`}
             >
               <div className="whitespace-pre-wrap leading-relaxed font-sans select-text text-start">
@@ -245,18 +269,18 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
               </div>
               <div
                 className={`flex items-center justify-between mt-2 pt-1 border-t text-[10px] ${
-                  msg.sender === 'user' ? 'border-white/10 text-white/70' : 'border-gray-100 text-gray-400'
+                  msg.sender === 'user' ? 'border-white/10 text-white/70' : 'border-[#E6EEF7] text-slate-400'
                 }`}
               >
                 <span>{msg.timestamp}</span>
                 {msg.sender === 'ai' && (
                   <button
                     onClick={() => copyToClipboard(msg.text, msg.id)}
-                    className="hover:text-[#176B45] flex items-center gap-1 cursor-pointer"
+                    className="hover:text-[#0F274A] flex items-center gap-1 cursor-pointer"
                     title={t('copyReplyBtn')}
                   >
                     {copiedId === msg.id ? (
-                      <Check className="w-3 h-3 text-green-600" />
+                      <Check className="w-3 h-3 text-emerald-600" />
                     ) : (
                       <Copy className="w-3 h-3" />
                     )}
@@ -270,14 +294,14 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
 
         {isLoading && (
           <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-full bg-[#C6A34A] text-white flex items-center justify-center">
+            <div className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#07152B] flex items-center justify-center">
               <Bot className="w-4 h-4" />
             </div>
-            <div className="bg-white border border-[#dbe6df] rounded-2xl rounded-tl-none p-3 shadow-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#176B45] animate-bounce"></span>
-              <span className="w-2 h-2 rounded-full bg-[#176B45] animate-bounce [animation-delay:0.2s]"></span>
-              <span className="w-2 h-2 rounded-full bg-[#176B45] animate-bounce [animation-delay:0.4s]"></span>
-              <span className="text-xs text-gray-500 font-medium mx-2">{t('aiThinkingMessage')}</span>
+            <div className="bg-white border border-[#D3DFEE] rounded-2xl rounded-tl-none p-3 shadow-xs flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#0F274A] animate-bounce" />
+              <span className="w-2 h-2 rounded-full bg-[#0F274A] animate-bounce [animation-delay:0.2s]" />
+              <span className="w-2 h-2 rounded-full bg-[#0F274A] animate-bounce [animation-delay:0.4s]" />
+              <span className="text-xs text-slate-500 font-medium mx-2">{t('aiThinkingMessage')}</span>
             </div>
           </div>
         )}
@@ -291,7 +315,7 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
           e.preventDefault();
           sendQuery('chat');
         }}
-        className="p-3 bg-white border-t border-[#E8F2EC] flex items-center gap-2"
+        className="p-3 bg-white border-t border-[#D3DFEE] flex items-center gap-2"
       >
         <input
           type="text"
@@ -299,12 +323,12 @@ export const AiAssistant: React.FC<AiAssistantProps> = ({
           onChange={(e) => setInputText(e.target.value)}
           placeholder={t('aiInputPlaceholder')}
           disabled={isLoading}
-          className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#dbe6df] focus:outline-hidden focus:border-[#176B45] text-sm text-[#252B27] placeholder:text-gray-400"
+          className="flex-1 px-3.5 py-2.5 rounded-xl border border-[#D3DFEE] focus:outline-hidden focus:border-[#0F274A] text-sm text-[#162235] placeholder:text-slate-400"
         />
         <button
           type="submit"
           disabled={isLoading || !inputText.trim()}
-          className="p-2.5 rounded-xl bg-[#176B45] hover:bg-[#0f482e] text-white disabled:opacity-40 transition-colors shadow-xs cursor-pointer"
+          className="p-2.5 rounded-xl btn-gold disabled:opacity-40 transition-colors cursor-pointer"
           title={language === 'ar' ? 'إرسال' : 'Send'}
         >
           <Send className="w-4 h-4 rtl:rotate-180" />

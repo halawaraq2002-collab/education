@@ -1,18 +1,17 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { 
-  BookOpen, 
-  Sparkles, 
-  Code2, 
-  CheckCircle2, 
-  ArrowLeft, 
+import { gsap } from '../lib/gsapSetup';
+import {
+  BookOpen,
+  Sparkles,
+  Code2,
+  CheckCircle2,
+  ArrowLeft,
   ArrowRight,
-  GraduationCap, 
-  Terminal, 
-  Award, 
-  Star, 
-  Play,
-  Layers
+  GraduationCap,
+  Terminal,
+  Award,
+  Star,
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -24,51 +23,305 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({
   setCurrentView,
   onSelectCourse,
-  openAuthModal,
 }) => {
   const { courses, language, t } = useAuth();
   const isAr = language === 'ar';
+  const pageRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        // 1. Hero Entrance Stagger
+        gsap.fromTo(
+          '.hero-stagger',
+          { y: 26, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.09,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        gsap.fromTo(
+          '.hero-ide-card',
+          { y: 36, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.85,
+            delay: 0.2,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        // 2. Hero Parallax Orbs & IDE Card Scrub
+        gsap.to('.hero-orb-1', {
+          yPercent: 32,
+          xPercent: -12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-section',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+
+        gsap.to('.hero-orb-2', {
+          yPercent: -28,
+          xPercent: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-section',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+
+        gsap.to('.hero-parallax-ide', {
+          y: -44,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.hero-section',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        });
+
+        // 3. Stats Counter & Reveal
+        gsap.fromTo(
+          '.stat-card',
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.stats-section',
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+
+        document.querySelectorAll<HTMLElement>('.gsap-counter').forEach((el) => {
+          const target = Number(el.dataset.target || '0');
+          const suffix = el.dataset.suffix || '';
+          const obj = { val: 0 };
+          gsap.to(obj, {
+            val: target,
+            duration: 1.5,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.stats-section',
+              start: 'top 86%',
+              once: true,
+            },
+            onUpdate: () => {
+              el.textContent = `${Math.round(obj.val).toLocaleString('en-US')}${suffix}`;
+            },
+          });
+        });
+
+        // 4. Core Pillars Stagger
+        gsap.fromTo(
+          '.pillar-card',
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.pillars-grid',
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+
+        // 5. Course Cards ScrollTrigger Stagger + Header Image Parallax
+        gsap.fromTo(
+          '.course-card',
+          { y: 34, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.courses-grid',
+              start: 'top 85%',
+              once: true,
+            },
+          }
+        );
+
+        document.querySelectorAll<HTMLElement>('.parallax-img').forEach((img) => {
+          gsap.fromTo(
+            img,
+            { yPercent: -8, scale: 1.12 },
+            {
+              yPercent: 8,
+              scale: 1.12,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: img.parentElement,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            }
+          );
+        });
+
+        // 6. Why Choose Us Stagger
+        gsap.fromTo(
+          '.feature-card',
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.features-grid',
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+
+        // 7. AI Banner Reveal + Parallax Orb
+        gsap.fromTo(
+          '.ai-banner-card',
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.ai-banner-card',
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+
+        gsap.to('.ai-banner-orb', {
+          xPercent: 20,
+          yPercent: -20,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.ai-banner-card',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
+        });
+
+        // 8. Testimonials Stagger
+        gsap.fromTo(
+          '.testimonial-card',
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '.testimonials-grid',
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+      }, pageRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, [courses.length]);
 
   return (
-    <div className="bg-white">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-12 pb-20 md:py-24 bg-gradient-to-b from-[#FAF8F2] via-white to-white border-b border-[#E8F2EC]">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#E8F2EC]/60 rounded-full blur-3xl -z-10 transform translate-x-1/2 -translate-y-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#C6A34A]/10 rounded-full blur-3xl -z-10"></div>
+    <div ref={pageRef} className="bg-[#F5F8FC]">
+      {/* Hero Section — Rich Deep Navy Gradient + Gold CTAs + Parallax */}
+      <section className="hero-section relative overflow-hidden pt-14 pb-24 md:py-24 bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white border-b-4 border-[#D4AF37]">
+        <div className="hero-orb-1 absolute -top-24 right-0 w-[440px] h-[440px] bg-[#24569E]/30 rounded-full blur-3xl pointer-events-none" />
+        <div className="hero-orb-2 absolute -bottom-24 left-0 w-[380px] h-[380px] bg-[#D4AF37]/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            
             {/* Main Text & CTAs */}
-            <div className={`lg:col-span-7 space-y-6 text-center ${isAr ? 'lg:text-right' : 'lg:text-left'}`}>
-              
-              {/* Academic Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E8F2EC] border border-[#176B45]/20 text-[#176B45] text-xs font-bold shadow-2xs">
-                <GraduationCap className="w-4 h-4 text-[#C6A34A]" />
+            <div
+              className={`lg:col-span-7 space-y-6 text-center ${
+                isAr ? 'lg:text-right' : 'lg:text-left'
+              }`}
+            >
+              {/* Badge */}
+              <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-bold shadow-2xs backdrop-blur-xs">
+                <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
                 <span>{t('heroBadge')}</span>
               </div>
 
               {/* Main Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#252B27] tracking-tight leading-[1.25] font-['Cairo']">
+              <h1 className="hero-stagger text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.25] font-['Cairo']">
                 {t('heroHeadlineStart')}{' '}
-                <span className="text-[#176B45] relative inline-block">
+                <span className="text-[#E5C158] relative inline-block">
                   {t('heroHeadlineEnd')}
-                  <svg className="absolute w-full h-3 -bottom-1 right-0 text-[#C6A34A] opacity-60" viewBox="0 0 100 20" preserveAspectRatio="none">
-                    <path d="M0,15 Q50,0 100,15" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+                  <svg
+                    className="absolute w-full h-3 -bottom-1 right-0 text-[#D4AF37] opacity-80"
+                    viewBox="0 0 100 20"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M0,15 Q50,0 100,15"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                    />
                   </svg>
                 </span>
               </h1>
 
               {/* Supporting Copy */}
-              <p className="text-base sm:text-lg text-[#747C76] leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              <p className="hero-stagger text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0">
                 {t('heroSubtext')}
               </p>
 
-              {/* CTA Buttons */}
-              <div className={`flex flex-col sm:flex-row items-center justify-center ${isAr ? 'lg:justify-start' : 'lg:justify-start'} gap-3.5 pt-2`}>
+              {/* CTA Gold Buttons */}
+              <div
+                className={`hero-stagger flex flex-col sm:flex-row items-center justify-center ${
+                  isAr ? 'lg:justify-start' : 'lg:justify-start'
+                } gap-3.5 pt-2`}
+              >
                 <button
                   onClick={() => setCurrentView('courses')}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#176B45] hover:bg-[#0f482e] text-white font-bold text-base shadow-lg shadow-[#176B45]/25 hover:shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer group active:scale-95"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl btn-gold text-base flex items-center justify-center gap-2 cursor-pointer group"
                 >
                   <span>{t('exploreCoursesBtn')}</span>
                   {isAr ? (
@@ -80,249 +333,289 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <button
                   onClick={() => setCurrentView('workspace')}
-                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-[#FAF8F2] text-[#176B45] font-bold text-base border-2 border-[#176B45] shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-[#D4AF37]/60 backdrop-blur-xs shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
-                  <Code2 className="w-5 h-5 text-[#C6A34A]" />
+                  <Code2 className="w-5 h-5 text-[#E5C158]" />
                   <span>{t('startFreeBtn')}</span>
                 </button>
               </div>
 
               {/* Trust Indicators */}
-              <div className={`pt-4 flex flex-wrap items-center justify-center ${isAr ? 'lg:justify-start' : 'lg:justify-start'} gap-6 text-xs text-[#747C76]`}>
+              <div
+                className={`hero-stagger pt-4 flex flex-wrap items-center justify-center ${
+                  isAr ? 'lg:justify-start' : 'lg:justify-start'
+                } gap-6 text-xs text-slate-300`}
+              >
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#176B45]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('badgeBuiltinIde')}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#176B45]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('badgeSmartTutor')}</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#176B45]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('badgeAccreditedCert')}</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: High-Tech Interactive IDE Visual */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                
-                {/* Visual Glassmorphism Card */}
-                <div className="rounded-2xl bg-[#1a201c] p-4 sm:p-5 shadow-2xl border-2 border-[#C6A34A]/40 text-white relative">
-                  
+            {/* Right Column: High-Tech Interactive IDE Visual with Parallax */}
+            <div className="lg:col-span-5 relative hero-parallax-ide">
+              <div className="hero-ide-card relative mx-auto max-w-md lg:max-w-none">
+                {/* Visual Midnight Navy Card */}
+                <div className="rounded-2xl bg-[#071122] p-4 sm:p-5 shadow-2xl border-2 border-[#D4AF37]/50 text-white relative">
                   {/* Window Bar */}
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-xs">
                     <div className="flex items-center gap-1.5">
-                      <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                      <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                      <div className="w-3 h-3 rounded-full bg-green-500"></div>
+                      <div className="w-3 h-3 rounded-full bg-red-500" />
+                      <div className="w-3 h-3 rounded-full bg-yellow-400" />
+                      <div className="w-3 h-3 rounded-full bg-emerald-400" />
                     </div>
-                    <div className="text-gray-400 font-mono text-[11px] flex items-center gap-1">
-                      <Terminal className="w-3.5 h-3.5 text-[#C6A34A]" />
+                    <div className="text-slate-400 font-mono text-[11px] flex items-center gap-1">
+                      <Terminal className="w-3.5 h-3.5 text-[#D4AF37]" />
                       <span>workspace/main.js</span>
                     </div>
-                    <span className="text-[10px] bg-[#176B45] text-white px-2 py-0.5 rounded font-bold">
+                    <span className="text-[10px] bg-[#D4AF37] text-[#07152B] px-2 py-0.5 rounded font-extrabold">
                       LIVE IDE
                     </span>
                   </div>
 
                   {/* Code Snippet */}
-                  <div className="font-mono text-xs text-left leading-relaxed text-gray-300 pb-3" dir="ltr">
-                    <div className="text-gray-500">// Computer Science Graduation Project 2026</div>
-                    <div><span className="text-[#C6A34A]">const</span> student = <span className="text-[#1f8a5a]">new</span> <span className="text-yellow-300">WebDeveloper</span>();</div>
-                    <div>student.<span className="text-blue-400">learnCourse</span>(<span className="text-green-300">'HTML, CSS, JS, React'</span>);</div>
-                    <div>student.<span className="text-blue-400">askAiAssistant</span>(<span className="text-green-300">'Diagnose & Optimize Code'</span>);</div>
-                    <div className="text-gray-400">// Grade: First-Class Honors (GPA 4.0) ⭐</div>
+                  <div
+                    className="font-mono text-xs text-left leading-relaxed text-slate-300 pb-3"
+                    dir="ltr"
+                  >
+                    <div className="text-slate-500">// Full-Stack Web Engineering 2026</div>
+                    <div>
+                      <span className="text-[#E5C158]">const</span> student ={' '}
+                      <span className="text-sky-400">new</span>{' '}
+                      <span className="text-amber-300">WebDeveloper</span>();
+                    </div>
+                    <div>
+                      student.<span className="text-sky-300">learnCourse</span>(
+                      <span className="text-emerald-300">'HTML, CSS, JS, React'</span>);
+                    </div>
+                    <div>
+                      student.<span className="text-sky-300">askAiAssistant</span>(
+                      <span className="text-emerald-300">'Diagnose &amp; Optimize Code'</span>);
+                    </div>
+                    <div className="text-slate-400">// Mastery Level: Honor Grade (A+)</div>
                   </div>
 
                   {/* Live Mini Preview Box */}
-                  <div className={`mt-2 p-3 bg-white text-[#252B27] rounded-xl ${isAr ? 'text-right' : 'text-left'}`}>
+                  <div
+                    className={`mt-2 p-3 bg-white text-[#162235] rounded-xl ${
+                      isAr ? 'text-right' : 'text-left'
+                    }`}
+                  >
                     <div className="flex justify-between items-center mb-1 text-[11px]">
-                      <span className="font-bold text-[#176B45]">
+                      <span className="font-bold text-[#0F274A]">
                         {isAr ? 'معاينة حية للمشروع' : 'Live Responsive Output'}
                       </span>
-                      <span className="text-[10px] bg-[#E8F2EC] text-[#176B45] px-1.5 py-0.2 rounded font-semibold">
+                      <span className="text-[10px] bg-[#EAF0F8] text-[#0F274A] px-1.5 py-0.5 rounded font-semibold">
                         {isAr ? 'استجابة 100%' : '100% Mobile Ready'}
                       </span>
                     </div>
-                    <div className="bg-[#FAF8F2] border border-[#C6A34A]/30 p-2.5 rounded-lg flex items-center justify-between">
-                      <div className="text-xs font-bold text-[#252B27]">
-                        {isAr ? 'الجامعة الوطنية الخاصة' : 'National Private University'}
+                    <div className="bg-[#F5F8FC] border border-[#D4AF37]/40 p-2.5 rounded-lg flex items-center justify-between">
+                      <div className="text-xs font-bold text-[#0F274A]">
+                        {isAr ? 'منصة تطوير الويب التفاعلية' : 'Interactive Web Platform'}
                       </div>
-                      <div className="w-6 h-6 rounded-full bg-[#176B45] text-white flex items-center justify-center text-[10px] font-bold">
+                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] text-[#E5C158] flex items-center justify-center text-[10px] font-bold">
                         A+
                       </div>
                     </div>
                   </div>
 
                   {/* Floating AI Notification Card */}
-                  <div className={`absolute -bottom-6 ${isAr ? '-right-6 sm:-right-8' : '-left-6 sm:-left-8'} bg-white text-[#252B27] p-3.5 rounded-xl shadow-xl border border-[#dbe6df] flex items-center gap-3`}>
-                    <div className="w-9 h-9 rounded-lg bg-[#C6A34A] text-white flex items-center justify-center shrink-0">
+                  <div
+                    className={`absolute -bottom-6 ${
+                      isAr ? '-right-4 sm:-right-7' : '-left-4 sm:-left-7'
+                    } bg-white text-[#162235] p-3.5 rounded-xl shadow-xl border border-[#D3DFEE] flex items-center gap-3`}
+                  >
+                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#E5C158] to-[#B88E24] text-[#07152B] flex items-center justify-center shrink-0">
                       <Sparkles className="w-5 h-5" />
                     </div>
                     <div className={isAr ? 'text-right' : 'text-left'}>
-                      <div className="text-xs font-bold text-[#176B45]">
-                        {isAr ? 'مساعد الذكاء الاصطناعي' : 'Gemini AI Assistant'}
+                      <div className="text-xs font-bold text-[#0F274A]">
+                        {isAr ? 'مساعد الذكاء الاصطناعي' : 'Smart AI Assistant'}
                       </div>
-                      <div className="text-[11px] text-[#747C76]">
-                        {isAr ? 'كودك سليم ومتوافق مع المعايير العالمية!' : 'Syntax verified against W3C standards!'}
+                      <div className="text-[11px] text-[#5B6B82]">
+                        {isAr
+                          ? 'كودك سليم ومتوافق مع المعايير العالمية!'
+                          : 'Syntax verified against W3C standards!'}
                       </div>
                     </div>
                   </div>
                 </div>
-
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* Statistics Section */}
-      <section className="py-12 bg-white border-b border-[#E8F2EC]">
+      {/* Statistics Section with ScrollTrigger Count-up */}
+      <section className="stats-section py-12 bg-white border-b border-[#D3DFEE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            
-            <div className="p-4 rounded-xl bg-[#FAF8F2] border border-[#C6A34A]/20">
-              <div className="text-3xl sm:text-4xl font-black text-[#176B45] font-['Cairo']">
+            <div className="stat-card p-5 rounded-2xl bg-[#F5F8FC] border border-[#D3DFEE] shadow-2xs">
+              <div
+                className="gsap-counter text-3xl sm:text-4xl font-black text-[#0F274A] font-['Cairo']"
+                data-target="12500"
+                data-suffix="+"
+              >
                 12,500+
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#747C76] mt-1">
+              <div className="text-xs sm:text-sm font-semibold text-[#5B6B82] mt-1">
                 {t('statStudents')}
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#E8F2EC] border border-[#176B45]/20">
-              <div className="text-3xl sm:text-4xl font-black text-[#176B45] font-['Cairo']">
+            <div className="stat-card p-5 rounded-2xl bg-[#EAF0F8] border border-[#0F274A]/15 shadow-2xs">
+              <div
+                className="gsap-counter text-3xl sm:text-4xl font-black text-[#0F274A] font-['Cairo']"
+                data-target={String(courses.length)}
+                data-suffix=""
+              >
                 {courses.length}
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#747C76] mt-1">
+              <div className="text-xs sm:text-sm font-semibold text-[#5B6B82] mt-1">
                 {t('statTracks')}
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#FAF8F2] border border-[#C6A34A]/20">
-              <div className="text-3xl sm:text-4xl font-black text-[#C6A34A] font-['Cairo']">
+            <div className="stat-card p-5 rounded-2xl bg-[#FBF6E6] border border-[#D4AF37]/40 shadow-2xs">
+              <div
+                className="gsap-counter text-3xl sm:text-4xl font-black text-[#9A7418] font-['Cairo']"
+                data-target="140"
+                data-suffix="+"
+              >
                 140+
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#747C76] mt-1">
+              <div className="text-xs sm:text-sm font-semibold text-[#5B6B82] mt-1">
                 {t('statLessons')}
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#E8F2EC] border border-[#176B45]/20">
-              <div className="text-3xl sm:text-4xl font-black text-[#176B45] font-['Cairo']">
+            <div className="stat-card p-5 rounded-2xl bg-[#EAF0F8] border border-[#0F274A]/15 shadow-2xs">
+              <div
+                className="gsap-counter text-3xl sm:text-4xl font-black text-[#0F274A] font-['Cairo']"
+                data-target="48000"
+                data-suffix="+"
+              >
                 48,000+
               </div>
-              <div className="text-xs sm:text-sm font-semibold text-[#747C76] mt-1">
+              <div className="text-xs sm:text-sm font-semibold text-[#5B6B82] mt-1">
                 {t('statExercises')}
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* Featured Courses Section with Images */}
+      {/* Featured Courses Section with Parallax Images */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-bold text-[#C6A34A] tracking-wider uppercase px-3 py-1 rounded-full bg-[#FAF8F2] border border-[#C6A34A]/30">
+            <span className="text-xs font-bold text-[#9A7418] tracking-wider uppercase px-3 py-1 rounded-full bg-[#FBF6E6] border border-[#D4AF37]/40 inline-block">
               {t('curriculumTag')}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#252B27]">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F274A]">
               {t('featuredCoursesTitle')}
             </h2>
-            <p className="text-sm sm:text-base text-[#747C76]">
-              {t('featuredCoursesSub')}
-            </p>
+            <p className="text-sm sm:text-base text-[#5B6B82]">{t('featuredCoursesSub')}</p>
           </div>
 
           {/* 3 Core Tracks Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14 text-start">
+          <div className="pillars-grid grid grid-cols-1 md:grid-cols-3 gap-6 mb-14 text-start">
             <div
               onClick={() => setCurrentView('paths')}
-              className="p-6 rounded-3xl bg-[#FAF8F2] border border-[#dbe6df] hover:border-[#176B45] transition-all cursor-pointer shadow-2xs space-y-3 group"
+              className="pillar-card p-6 rounded-3xl bg-[#F5F8FC] border border-[#D3DFEE] hover:border-[#0F274A] transition-all cursor-pointer shadow-2xs space-y-3 group"
             >
               <div className="flex justify-between items-center">
                 <span className="text-2xl">🎨</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#176B45] text-white">
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white">
                   {isAr ? 'المسار 1' : 'Track 1'}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-[#176B45] group-hover:text-[#0f482e] transition-colors">
+              <h3 className="text-lg font-bold text-[#0F274A] group-hover:text-[#1D4680] transition-colors">
                 {isAr ? 'مسار الواجهات (Frontend)' : 'Frontend Track'}
               </h3>
-              <p className="text-xs text-[#747C76] leading-relaxed">
-                {isAr ? 'HTML5 و CSS3 و JavaScript الحديثة وتصميم المواقع المتجاوبة وأطر العمل بـ React.js.' : 'Modern HTML5, CSS3, ES6+ JavaScript, Responsive Design, and React.js components.'}
+              <p className="text-xs text-[#5B6B82] leading-relaxed">
+                {isAr
+                  ? 'HTML5 و CSS3 و JavaScript الحديثة وتصميم المواقع المتجاوبة وأطر العمل بـ React.js.'
+                  : 'Modern HTML5, CSS3, ES6+ JavaScript, Responsive Design, and React.js components.'}
               </p>
             </div>
 
             <div
               onClick={() => setCurrentView('paths')}
-              className="p-6 rounded-3xl bg-[#FAF8F2] border border-[#dbe6df] hover:border-[#176B45] transition-all cursor-pointer shadow-2xs space-y-3 group"
+              className="pillar-card p-6 rounded-3xl bg-[#F5F8FC] border border-[#D3DFEE] hover:border-[#0F274A] transition-all cursor-pointer shadow-2xs space-y-3 group"
             >
               <div className="flex justify-between items-center">
                 <span className="text-2xl">⚙️</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#176B45] text-white">
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white">
                   {isAr ? 'المسار 2' : 'Track 2'}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-[#176B45] group-hover:text-[#0f482e] transition-colors">
+              <h3 className="text-lg font-bold text-[#0F274A] group-hover:text-[#1D4680] transition-colors">
                 {isAr ? 'مسار الخادم والبيانات (Backend)' : 'Backend & DB Track'}
               </h3>
-              <p className="text-xs text-[#747C76] leading-relaxed">
-                {isAr ? 'إدارة الإصدارات بـ Git/GitHub، بناء خوادم Node.js و Express، ومخططات قواعد البيانات و SQL.' : 'Git & GitHub, Node.js & Express REST APIs, and relational SQL database modeling.'}
+              <p className="text-xs text-[#5B6B82] leading-relaxed">
+                {isAr
+                  ? 'إدارة الإصدارات بـ Git/GitHub، بناء خوادم Node.js و Express، ومخططات قواعد البيانات و SQL.'
+                  : 'Git & GitHub, Node.js & Express REST APIs, and relational SQL database modeling.'}
               </p>
             </div>
 
             <div
               onClick={() => setCurrentView('paths')}
-              className="p-6 rounded-3xl bg-[#FAF8F2] border border-[#dbe6df] hover:border-[#C6A34A] transition-all cursor-pointer shadow-2xs space-y-3 group"
+              className="pillar-card p-6 rounded-3xl bg-[#F5F8FC] border border-[#D3DFEE] hover:border-[#D4AF37] transition-all cursor-pointer shadow-2xs space-y-3 group"
             >
               <div className="flex justify-between items-center">
                 <span className="text-2xl">🚀</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C6A34A] text-white">
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#07152B]">
                   {isAr ? 'المسار 3' : 'Track 3'}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-[#176B45] group-hover:text-[#0f482e] transition-colors">
+              <h3 className="text-lg font-bold text-[#0F274A] group-hover:text-[#1D4680] transition-colors">
                 {isAr ? 'التطوير الشامل والنشر (Full-Stack)' : 'Full-Stack & Cloud'}
               </h3>
-              <p className="text-xs text-[#747C76] leading-relaxed">
-                {isAr ? 'دمج الواجهات مع الخادم وقاعدة البيانات، فحص الجودة والأمان، والنشر السحابي المباشر.' : 'End-to-end integration, automated testing, cloud deployment, and live capstone defense.'}
+              <p className="text-xs text-[#5B6B82] leading-relaxed">
+                {isAr
+                  ? 'دمج الواجهات مع الخادم وقاعدة البيانات، فحص الجودة والأمان، والنشر السحابي المباشر.'
+                  : 'End-to-end integration, automated testing, cloud deployment, and live capstone defense.'}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="courses-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {courses.slice(0, 6).map((course) => (
               <div
                 key={course.id}
-                className="bg-white rounded-2xl border border-[#dbe6df] overflow-hidden shadow-xs hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col group"
+                className="course-card bg-white rounded-2xl border border-[#D3DFEE] overflow-hidden shadow-xs hover:shadow-xl transition-all hover:-translate-y-1.5 flex flex-col group"
               >
-                {/* Course Visual Image Header */}
-                <div className="relative h-48 w-full bg-[#176B45] overflow-hidden">
+                {/* Course Visual Image Header with Parallax */}
+                <div className="relative h-48 w-full bg-[#0F274A] overflow-hidden">
                   {course.imageUrl ? (
                     <img
                       src={course.imageUrl}
                       alt={isAr ? course.title : course.titleEn}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="parallax-img w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#176B45] to-[#0f482e] flex items-center justify-center text-white">
-                      <BookOpen className="w-12 h-12 text-[#C6A34A]" />
+                    <div className="w-full h-full bg-gradient-to-br from-[#08172E] to-[#1A3F73] flex items-center justify-center text-white">
+                      <BookOpen className="w-12 h-12 text-[#D4AF37]" />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                  
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#061124]/90 via-[#0B1F3E]/35 to-transparent" />
+
                   <div className="absolute top-3 inset-x-3 flex justify-between items-center">
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-white border border-white/30">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#07152B]/70 backdrop-blur-md text-white border border-white/25">
                       {course.category}
                     </span>
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#C6A34A] text-white shadow-xs">
+                    <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#07152B] shadow-xs">
                       {isAr ? course.level : course.levelEn}
                     </span>
                   </div>
@@ -336,17 +629,19 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 {/* Course Content */}
                 <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <p className="text-sm text-[#747C76] line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-[#5B6B82] line-clamp-3 leading-relaxed">
                     {isAr ? course.shortDescription : course.shortDescriptionEn}
                   </p>
 
-                  <div className="pt-4 border-t border-[#f1f4f2] flex items-center justify-between text-xs text-[#747C76]">
+                  <div className="pt-4 border-t border-[#E6EEF7] flex items-center justify-between text-xs text-[#5B6B82]">
                     <div className="flex items-center gap-1.5">
-                      <BookOpen className="w-4 h-4 text-[#176B45]" />
-                      <span>{course.totalLessons} {t('lessonsCountSuffix')}</span>
+                      <BookOpen className="w-4 h-4 text-[#0F274A]" />
+                      <span>
+                        {course.totalLessons} {t('lessonsCountSuffix')}
+                      </span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <GraduationCap className="w-4 h-4 text-[#C6A34A]" />
+                      <GraduationCap className="w-4 h-4 text-[#D4AF37]" />
                       <span>{course.duration}</span>
                     </div>
                   </div>
@@ -354,13 +649,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div className="pt-2 flex items-center gap-2">
                     <button
                       onClick={() => onSelectCourse(course.id)}
-                      className="flex-1 py-2.5 px-4 rounded-xl bg-[#176B45] hover:bg-[#0f482e] text-white text-xs sm:text-sm font-bold transition-all text-center cursor-pointer shadow-xs"
+                      className="flex-1 py-2.5 px-4 rounded-xl btn-gold text-xs sm:text-sm text-center cursor-pointer"
                     >
                       {t('courseDetailsBtn')}
                     </button>
                     <button
                       onClick={() => setCurrentView('workspace')}
-                      className="py-2.5 px-3.5 rounded-xl border border-[#176B45] text-[#176B45] hover:bg-[#E8F2EC] text-xs font-bold transition-all cursor-pointer"
+                      className="py-2.5 px-3.5 rounded-xl border border-[#0F274A] text-[#0F274A] hover:bg-[#EAF0F8] text-xs font-bold transition-all cursor-pointer"
                       title={t('startFreeBtn')}
                     >
                       <Code2 className="w-4 h-4" />
@@ -374,106 +669,94 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="text-center mt-12">
             <button
               onClick={() => setCurrentView('courses')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border-2 border-[#176B45] text-[#176B45] font-bold text-sm hover:bg-[#E8F2EC] transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl btn-gold text-sm cursor-pointer"
             >
               <span>{t('viewAllCoursesBtn')}</span>
               {isAr ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
             </button>
           </div>
-
         </div>
       </section>
 
       {/* Why Choose Our Platform Section */}
-      <section className="py-20 bg-[#FAF8F2] border-y border-[#E8F2EC]">
+      <section className="py-20 bg-[#F5F8FC] border-y border-[#D3DFEE]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#252B27]">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F274A]">
               {t('whyChooseTitle')}
             </h2>
-            <p className="text-sm sm:text-base text-[#747C76]">
-              {t('whyChooseSub')}
-            </p>
+            <p className="text-sm sm:text-base text-[#5B6B82]">{t('whyChooseSub')}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <div className="bg-white p-8 rounded-2xl border border-[#dbe6df] shadow-xs hover:shadow-lg transition-all space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#E8F2EC] flex items-center justify-center text-[#176B45]">
+          <div className="features-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="feature-card bg-white p-8 rounded-2xl border border-[#D3DFEE] shadow-xs hover:shadow-lg transition-all space-y-4">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF0F8] flex items-center justify-center text-[#0F274A]">
                 <Code2 className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-[#176B45]">
-                {t('featureIdeTitle')}
-              </h3>
-              <p className="text-sm text-[#747C76] leading-relaxed">
-                {t('featureIdeDesc')}
-              </p>
+              <h3 className="text-lg font-bold text-[#0F274A]">{t('featureIdeTitle')}</h3>
+              <p className="text-sm text-[#5B6B82] leading-relaxed">{t('featureIdeDesc')}</p>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl border border-[#dbe6df] shadow-xs hover:shadow-lg transition-all space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#FAF8F2] border border-[#C6A34A]/30 flex items-center justify-center text-[#C6A34A]">
+            <div className="feature-card bg-white p-8 rounded-2xl border border-[#D3DFEE] shadow-xs hover:shadow-lg transition-all space-y-4">
+              <div className="w-12 h-12 rounded-xl bg-[#FBF6E6] border border-[#D4AF37]/40 flex items-center justify-center text-[#9A7418]">
                 <Sparkles className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-[#176B45]">
-                {t('featureAiTitle')}
-              </h3>
-              <p className="text-sm text-[#747C76] leading-relaxed">
-                {t('featureAiDesc')}
-              </p>
+              <h3 className="text-lg font-bold text-[#0F274A]">{t('featureAiTitle')}</h3>
+              <p className="text-sm text-[#5B6B82] leading-relaxed">{t('featureAiDesc')}</p>
             </div>
 
-            <div className="bg-white p-8 rounded-2xl border border-[#dbe6df] shadow-xs hover:shadow-lg transition-all space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#E8F2EC] flex items-center justify-center text-[#176B45]">
+            <div className="feature-card bg-white p-8 rounded-2xl border border-[#D3DFEE] shadow-xs hover:shadow-lg transition-all space-y-4">
+              <div className="w-12 h-12 rounded-xl bg-[#EAF0F8] flex items-center justify-center text-[#0F274A]">
                 <Award className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold text-[#176B45]">
-                {t('featureAssessmentTitle')}
-              </h3>
-              <p className="text-sm text-[#747C76] leading-relaxed">
+              <h3 className="text-lg font-bold text-[#0F274A]">{t('featureAssessmentTitle')}</h3>
+              <p className="text-sm text-[#5B6B82] leading-relaxed">
                 {t('featureAssessmentDesc')}
               </p>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* AI Assistant Promotional Section */}
+      {/* AI Assistant Promotional Section — Deep Navy Gradient + Gold Button */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-r from-[#176B45] to-[#114b31] rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden border-2 border-[#C6A34A]/50">
-            <div className="absolute -left-20 -bottom-20 w-80 h-80 bg-[#C6A34A]/15 rounded-full blur-2xl"></div>
+          <div className="ai-banner-card bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#1A3F73] rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden border-2 border-[#D4AF37]/60">
+            <div className="ai-banner-orb absolute -left-20 -bottom-20 w-80 h-80 bg-[#D4AF37]/20 rounded-full blur-2xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
               <div className="lg:col-span-8 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-[#FAF8F2] text-xs font-bold">
-                  <Sparkles className="w-4 h-4 text-[#C6A34A]" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-bold">
+                  <Sparkles className="w-4 h-4 text-[#D4AF37]" />
                   <span>{t('aiBannerTag')}</span>
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-extrabold font-['Cairo']">
                   {t('aiBannerTitle')}
                 </h2>
-                <p className="text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
                   {t('aiBannerSub')}
                 </p>
                 <div className="pt-2 flex flex-wrap gap-4 text-xs font-semibold">
-                  <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
+                  <span className="flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-lg">
                     {t('aiPoint1')}
                   </span>
-                  <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
+                  <span className="flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-lg">
                     {t('aiPoint2')}
                   </span>
-                  <span className="flex items-center gap-1.5 bg-black/20 px-3 py-1.5 rounded-lg">
+                  <span className="flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-lg">
                     {t('aiPoint3')}
                   </span>
                 </div>
               </div>
 
-              <div className={`lg:col-span-4 text-center ${isAr ? 'lg:text-left' : 'lg:text-right'}`}>
+              <div
+                className={`lg:col-span-4 text-center ${
+                  isAr ? 'lg:text-left' : 'lg:text-right'
+                }`}
+              >
                 <button
                   onClick={() => setCurrentView('workspace')}
-                  className="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#C6A34A] hover:bg-[#b59239] text-white font-extrabold text-base shadow-lg transition-all cursor-pointer active:scale-95"
+                  className="w-full sm:w-auto px-8 py-4 rounded-xl btn-gold text-base cursor-pointer"
                 >
                   {t('tryAiBtn')}
                 </button>
@@ -484,101 +767,96 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* Student Testimonials */}
-      <section className="py-20 bg-[#FAF8F2]">
+      <section className="py-20 bg-[#F5F8FC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-            <span className="text-xs font-bold text-[#176B45] tracking-wider uppercase px-3 py-1 rounded-full bg-[#E8F2EC]">
+            <span className="text-xs font-bold text-[#0F274A] tracking-wider uppercase px-3 py-1 rounded-full bg-[#EAF0F8] border border-[#D3DFEE] inline-block">
               {t('testimonialsTag')}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#252B27]">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F274A]">
               {t('testimonialsTitle')}
             </h2>
-            <p className="text-sm sm:text-base text-[#747C76]">
-              {t('testimonialsSub')}
-            </p>
+            <p className="text-sm sm:text-base text-[#5B6B82]">{t('testimonialsSub')}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <div className="bg-white p-6 rounded-2xl border border-[#dbe6df] shadow-xs space-y-4">
-              <div className="flex items-center gap-1 text-[#C6A34A]">
+          <div className="testimonials-grid grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="testimonial-card bg-white p-6 rounded-2xl border border-[#D3DFEE] shadow-xs space-y-4">
+              <div className="flex items-center gap-1 text-[#D4AF37]">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-current" />
                 ))}
               </div>
-              <p className="text-sm text-[#252B27] leading-relaxed italic">
+              <p className="text-sm text-[#162235] leading-relaxed italic">
                 {isAr
                   ? '"المحرر التفاعلي مع المساعد الذكي وفّر علي ساعات من البحث. فكرة شرح الأخطاء بالعربية مع الحفاظ على المصطلحات ممتازة جداً."'
-                  : '"The interactive IDE with Gemini AI saved me hours of debugging. Having errors explained step-by-step is truly phenomenal."'}
+                  : '"The interactive IDE with AI guidance saved me hours of debugging. Having errors explained step-by-step is truly phenomenal."'}
               </p>
-              <div className="pt-2 border-t border-gray-100 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#176B45] text-white font-bold flex items-center justify-center text-sm">
+              <div className="pt-2 border-t border-[#E6EEF7] flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] text-white font-bold flex items-center justify-center text-sm">
                   {isAr ? 'ع' : 'A'}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#252B27]">
+                  <h4 className="text-xs font-bold text-[#0F274A]">
                     {isAr ? 'عبد الرحمن الغامدي' : 'Abdulrahman Al-Ghamdi'}
                   </h4>
-                  <p className="text-[11px] text-[#747C76]">
-                    {isAr ? 'طالب هندسة برمجيات — جامعة الملك سعود' : 'Software Engineering Student — KSU'}
+                  <p className="text-[11px] text-[#5B6B82]">
+                    {isAr ? 'طالب هندسة برمجيات' : 'Software Engineering Student'}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-[#dbe6df] shadow-xs space-y-4">
-              <div className="flex items-center gap-1 text-[#C6A34A]">
+            <div className="testimonial-card bg-white p-6 rounded-2xl border border-[#D3DFEE] shadow-xs space-y-4">
+              <div className="flex items-center gap-1 text-[#D4AF37]">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-current" />
                 ))}
               </div>
-              <p className="text-sm text-[#252B27] leading-relaxed italic">
+              <p className="text-sm text-[#162235] leading-relaxed italic">
                 {isAr
                   ? '"أفضل منصة تعليمية ساعدتني في إتقان تطوير الويب وبناء موقع حقيقي بجدارة. التدرج من HTML حتى React واضح وسلس للغاية."'
                   : '"The best educational platform that guided me to master web development and build a production web application. Smooth progression from HTML to React."'}
               </p>
-              <div className="pt-2 border-t border-gray-100 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#C6A34A] text-white font-bold flex items-center justify-center text-sm">
+              <div className="pt-2 border-t border-[#E6EEF7] flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#D4AF37] text-[#07152B] font-bold flex items-center justify-center text-sm">
                   {isAr ? 'س' : 'S'}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#252B27]">
+                  <h4 className="text-xs font-bold text-[#0F274A]">
                     {isAr ? 'سارة القحطاني' : 'Sara Al-Qahtani'}
                   </h4>
-                  <p className="text-[11px] text-[#747C76]">
-                    {isAr ? 'خريجة علوم حاسب — الجامعة الوطنية الخاصة' : 'Computer Science Graduate — National Private University'}
+                  <p className="text-[11px] text-[#5B6B82]">
+                    {isAr ? 'مطورة واجهات أمامية' : 'Frontend Web Developer'}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl border border-[#dbe6df] shadow-xs space-y-4">
-              <div className="flex items-center gap-1 text-[#C6A34A]">
+            <div className="testimonial-card bg-white p-6 rounded-2xl border border-[#D3DFEE] shadow-xs space-y-4">
+              <div className="flex items-center gap-1 text-[#D4AF37]">
                 {[...Array(5)].map((_, i) => (
                   <Star key={i} className="w-4 h-4 fill-current" />
                 ))}
               </div>
-              <p className="text-sm text-[#252B27] leading-relaxed italic">
+              <p className="text-sm text-[#162235] leading-relaxed italic">
                 {isAr
                   ? '"نظام الاختبارات التفاعلية والدرجات الفورية يعطي حافزاً كبيراً للاستمرار وجمع النقاط والشارات التعليمية."'
                   : '"The interactive quizzes and automated grading give immense motivation to study and earn honors badges."'}
               </p>
-              <div className="pt-2 border-t border-gray-100 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#176B45] text-white font-bold flex items-center justify-center text-sm">
+              <div className="pt-2 border-t border-[#E6EEF7] flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] text-white font-bold flex items-center justify-center text-sm">
                   {isAr ? 'ي' : 'Y'}
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-[#252B27]">
+                  <h4 className="text-xs font-bold text-[#0F274A]">
                     {isAr ? 'يوسف النجار' : 'Youssef El-Naggar'}
                   </h4>
-                  <p className="text-[11px] text-[#747C76]">
-                    {isAr ? 'طالب تقنية معلومات — جامعة القاهرة' : 'IT Student — Cairo University'}
+                  <p className="text-[11px] text-[#5B6B82]">
+                    {isAr ? 'طالب تقنية معلومات' : 'IT Student'}
                   </p>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>

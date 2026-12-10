@@ -2,22 +2,44 @@
 
 @layer base {
   :root {
-    --color-primary: #176B45;
-    --color-primary-dark: #0f482e;
-    --color-primary-light: #1f8a5a;
-    --color-secondary-green: #E8F2EC;
-    --color-gold: #C6A34A;
-    --color-gold-light: #F4EEDC;
-    --color-charcoal: #252B27;
-    --color-gray-subtle: #747C76;
+    --color-primary: #0F274A;
+    --color-primary-dark: #07152B;
+    --color-primary-mid: #163868;
+    --color-primary-light: #1F4E8C;
+    --color-secondary-navy: #EAF0F8;
+    --color-border-navy: #D3DFEE;
+    --color-gold: #D4AF37;
+    --color-gold-bright: #E5C158;
+    --color-gold-dark: #B58E24;
+    --color-gold-light: #FBF6E6;
+    --color-charcoal: #162235;
+    --color-gray-subtle: #5B6B82;
     --color-surface: #FFFFFF;
-    --color-surface-soft: #F9FAF9;
+    --color-surface-soft: #F5F8FC;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
   }
 
   body {
     font-family: 'Cairo', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: var(--color-charcoal);
-    background-color: #ffffff;
+    background-color: var(--color-surface-soft);
+    overflow-x: hidden;
   }
 
   code, pre, .font-mono {
@@ -27,18 +49,40 @@
   }
 }
 
-/* Custom scrollbars */
+/* Custom Navy & Gold Scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f4f2;
+  background: #EAF0F8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c2d1c7;
+  background: #8FA7C7;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #176B45;
+  background: #0F274A;
+}
+
+/* Metallic Gold CTA Button & Subtle Navy Gradient Helpers */
+.btn-gold {
+  background-image: linear-gradient(135deg, #E6C35A 0%, #D4AF37 52%, #B88E24 100%);
+  color: #07152B;
+  font-weight: 800;
+  box-shadow: 0 8px 20px -6px rgba(212, 175, 55, 0.45);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.2s ease;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 24px -6px rgba(212, 175, 55, 0.55);
+}
+
+.btn-gold:active {
+  transform: scale(0.97);
+}
+
+.bg-navy-gradient {
+  background-image: linear-gradient(135deg, #061124 0%, #0B1F3E 48%, #16396B 100%);
 }

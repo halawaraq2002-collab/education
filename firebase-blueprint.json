@@ -2,21 +2,23 @@
   "entities": {
     "User": {
       "title": "User",
-      "description": "Student or Admin user profile",
+      "description": "Personal user account profile",
       "type": "object",
       "properties": {
         "uid": { "type": "string", "maxLength": 128 },
         "email": { "type": "string", "maxLength": 256 },
         "displayName": { "type": "string", "maxLength": 100 },
         "role": { "type": "string", "enum": ["student", "admin"] },
-        "enrolledCourses": { "type": "array" },
-        "completedLessons": { "type": "array" },
+        "enrolledCourseIds": { "type": "array" },
+        "completedLessonIds": { "type": "array" },
+        "completedExerciseIds": { "type": "array" },
+        "quizScores": { "type": "object" },
         "points": { "type": "number" },
         "badges": { "type": "array" },
         "createdAt": { "type": "string" },
         "updatedAt": { "type": "string" }
       },
-      "required": ["uid", "email", "role"]
+      "required": ["uid", "email", "displayName", "role"]
     },
     "Course": {
       "title": "Course",
@@ -38,23 +40,57 @@
       },
       "required": ["id", "title", "titleEn"]
     },
-    "CourseProgress": {
-      "title": "CourseProgress",
-      "description": "Student progress for a specific course",
+    "UserProject": {
+      "title": "UserProject",
+      "description": "Private personal web project owned by an authenticated user",
       "type": "object",
       "properties": {
-        "userId": { "type": "string", "maxLength": 128 },
-        "courseId": { "type": "string", "maxLength": 64 },
-        "completedLessonIds": { "type": "array" },
-        "lastLessonId": { "type": "string", "maxLength": 64 },
-        "quizScore": { "type": "number" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "html": { "type": "string", "maxLength": 200000 },
+        "css": { "type": "string", "maxLength": 200000 },
+        "js": { "type": "string", "maxLength": 200000 },
+        "createdAt": { "type": "string" },
         "updatedAt": { "type": "string" }
       },
-      "required": ["userId", "courseId"]
+      "required": ["id", "ownerId", "name", "html", "css", "js"]
+    },
+    "LessonCode": {
+      "title": "LessonCode",
+      "description": "User's saved HTML, CSS, JS code for a specific curriculum lesson",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "html": { "type": "string", "maxLength": 200000 },
+        "css": { "type": "string", "maxLength": 200000 },
+        "js": { "type": "string", "maxLength": 200000 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["lessonId", "courseId", "ownerId", "html", "css", "js"]
+    },
+    "ExerciseResult": {
+      "title": "ExerciseResult",
+      "description": "Completed practical exercise record and code snapshot for a user",
+      "type": "object",
+      "properties": {
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "courseId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["completed"] },
+        "html": { "type": "string", "maxLength": 200000 },
+        "css": { "type": "string", "maxLength": 200000 },
+        "js": { "type": "string", "maxLength": 200000 },
+        "completedAt": { "type": "string" }
+      },
+      "required": ["lessonId", "courseId", "ownerId", "status"]
     },
     "QuizSubmission": {
       "title": "QuizSubmission",
-      "description": "Submitted answers and score for a quiz",
+      "description": "Submitted score for a course quiz",
       "type": "object",
       "properties": {
         "userId": { "type": "string", "maxLength": 128 },
@@ -70,15 +106,23 @@
   "firestore": {
     "/users/{userId}": {
       "schema": "User",
-      "description": "User profile documents keyed by Firebase Auth UID"
+      "description": "Personal user profile documents keyed by Firebase Auth UID"
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": "UserProject",
+      "description": "Private web projects created and edited by the user"
+    },
+    "/users/{userId}/lessonCodes/{lessonId}": {
+      "schema": "LessonCode",
+      "description": "Saved per-lesson HTML/CSS/JS workspace state for the user"
+    },
+    "/users/{userId}/exerciseResults/{lessonId}": {
+      "schema": "ExerciseResult",
+      "description": "Saved practical exercise completion records for the user"
     },
     "/courses/{courseId}": {
       "schema": "Course",
-      "description": "Managed academic courses available in the platform"
-    },
-    "/users/{userId}/progress/{courseId}": {
-      "schema": "CourseProgress",
-      "description": "Per-course progress for a student"
+      "description": "Educational courses available in the platform"
     },
     "/quizSubmissions/{submissionId}": {
       "schema": "QuizSubmission",

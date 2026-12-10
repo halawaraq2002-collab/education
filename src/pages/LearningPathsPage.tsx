@@ -1,16 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useLayoutEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { 
-  Milestone, 
-  ArrowLeft, 
-  ArrowRight, 
+import { gsap, ScrollTrigger } from '../lib/gsapSetup';
+import {
+  Milestone,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
   Code2,
   Server,
   Rocket,
   Sparkles,
-  CheckCircle2,
-  Play
+  Play,
 } from 'lucide-react';
 
 interface LearningPathsPageProps {
@@ -22,8 +22,9 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
   onSelectCourse,
   setCurrentView,
 }) => {
-  const { language, t } = useAuth();
+  const { language } = useAuth();
   const [activeTrackTab, setActiveTrackTab] = useState<'all' | 'frontend' | 'backend' | 'fullstack'>('all');
+  const pageRef = useRef<HTMLDivElement>(null);
 
   const isAr = language === 'ar';
 
@@ -37,7 +38,6 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
       descAr: 'بناء هياكل الويب، التنسيق المتقدم، التفاعل بـ JavaScript، التصميم المتجاوب، وهندسة المكونات بـ React.js.',
       descEn: 'Semantic HTML5, CSS layouts, interactive JavaScript, mobile-first responsive design, and React.js components.',
       icon: Code2,
-      color: 'bg-emerald-700'
     },
     {
       id: 'backend',
@@ -48,7 +48,6 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
       descAr: 'إدارة الإصدارات بـ Git/GitHub، بناء خوادم Node.js و Express، مسارات RESTful APIs، وهندسة قواعد البيانات و SQL.',
       descEn: 'Git & GitHub version control, Node.js and Express servers, RESTful APIs, and relational SQL database design.',
       icon: Server,
-      color: 'bg-blue-800'
     },
     {
       id: 'fullstack',
@@ -59,8 +58,7 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
       descAr: 'دمج الواجهات مع الخادم وقاعدة البيانات، فحص الأمان واختبار الجودة، والنشر السحابي المباشر لمشروع التخرج.',
       descEn: 'End-to-end integration, automated testing, cloud deployment pipelines, domain setup, and live capstone defense.',
       icon: Rocket,
-      color: 'bg-amber-700'
-    }
+    },
   ];
 
   const steps = [
@@ -236,35 +234,96 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
     return st.track === activeTrackTab;
   });
 
+  useLayoutEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.track-pillar-card',
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+
+        // Timeline line progress scrub
+        gsap.fromTo(
+          '.timeline-progress-line',
+          { scaleY: 0, transformOrigin: 'top center' },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.timeline-container',
+              start: 'top 75%',
+              end: 'bottom 85%',
+              scrub: 0.6,
+            },
+          }
+        );
+
+        document.querySelectorAll<HTMLElement>('.timeline-step-item').forEach((item) => {
+          gsap.fromTo(
+            item,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top 88%',
+                once: true,
+              },
+            }
+          );
+        });
+      }, pageRef);
+      return () => ctx.revert();
+    });
+    ScrollTrigger.refresh();
+    return () => mm.revert();
+  }, [activeTrackTab]);
+
   return (
-    <div className="bg-[#FAF8F2] min-h-screen py-12">
+    <div ref={pageRef} className="bg-[#F5F8FC] min-h-screen py-12">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
         {/* Back Button */}
         <div>
           <button
             onClick={() => setCurrentView('home')}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#176B45] hover:text-[#0f482e] bg-white px-4 py-2.5 rounded-xl border border-[#dbe6df] shadow-xs hover:shadow-sm hover:border-[#176B45]/50 transition-all cursor-pointer group"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F274A] hover:text-[#1D4680] bg-white px-4 py-2.5 rounded-xl border border-[#D3DFEE] shadow-xs hover:shadow-sm hover:border-[#0F274A]/50 transition-all cursor-pointer group"
           >
             {isAr ? (
-              <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#176B45]" />
+              <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#0F274A]" />
             ) : (
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#176B45]" />
+              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#0F274A]" />
             )}
-            <span>{isAr ? "الرجوع إلى الصفحة السابقة (الرئيسية)" : "Back to Home Page"}</span>
+            <span>{isAr ? 'الرجوع إلى الصفحة السابقة (الرئيسية)' : 'Back to Home Page'}</span>
           </button>
         </div>
 
         {/* Header */}
-        <div className="bg-white p-8 sm:p-10 rounded-3xl border border-[#dbe6df] shadow-xs text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F2EC] text-[#176B45] text-xs font-bold">
-            <Milestone className="w-4 h-4 text-[#C6A34A]" />
-            <span>{isAr ? 'المنهج التعليمي الكامل لتطوير مواقع الويب' : 'Full Web Development Learning Path'}</span>
+        <div className="bg-gradient-to-br from-[#061124] via-[#0B1F3E] to-[#173A6E] text-white p-8 sm:p-10 rounded-3xl border-b-4 border-[#D4AF37] shadow-lg text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-bold">
+            <Milestone className="w-4 h-4 text-[#D4AF37]" />
+            <span>
+              {isAr ? 'المنهج التعليمي الكامل لتطوير مواقع الويب' : 'Full Web Development Learning Path'}
+            </span>
           </div>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#252B27] font-['Cairo']">
-            {isAr ? 'خارطة الطريق: من الصفر إلى إطلاق موقع حقيقي متكامل' : 'Roadmap: From Zero to a Live, Deployed Web Application'}
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-white font-['Cairo']">
+            {isAr
+              ? 'خارطة الطريق: من الصفر إلى إطلاق موقع حقيقي متكامل'
+              : 'Roadmap: From Zero to a Live, Deployed Web Application'}
           </h1>
-          <p className="text-xs sm:text-sm text-[#747C76] max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-200 max-w-3xl mx-auto leading-relaxed">
             {isAr
               ? 'رحلة تعليمية عملية منظمة في 11 مستوى و 3 مسارات رئيسية، لا تكتفي بتقديم المعلومات النظرية بل تتضمن تطبيقات عملية واختبارات ومشروعاً تطبيقياً في نهاية كل مرحلة.'
               : 'A structured learning path spanning 11 progressive levels across 3 core tracks, culminating in hands-on projects and a live deployed website.'}
@@ -280,31 +339,41 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
               <div
                 key={tr.id}
                 onClick={() => setActiveTrackTab(isSelected ? 'all' : (tr.id as any))}
-                className={`bg-white rounded-3xl p-6 border transition-all cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 text-start ${
-                  isSelected ? 'border-[#176B45] ring-2 ring-[#176B45]/20 bg-[#FAF8F2]/60' : 'border-[#dbe6df]'
+                className={`track-pillar-card bg-white rounded-3xl p-6 border transition-all cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 text-start ${
+                  isSelected
+                    ? 'border-[#0F274A] ring-2 ring-[#0F274A]/20 bg-[#EAF0F8]/50'
+                    : 'border-[#D3DFEE]'
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex justify-between items-start">
-                    <div className="w-12 h-12 rounded-2xl bg-[#E8F2EC] text-[#176B45] flex items-center justify-center shadow-xs">
-                      <Icon className="w-6 h-6 text-[#176B45]" />
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] text-[#D4AF37] flex items-center justify-center shadow-xs">
+                      <Icon className="w-6 h-6" />
                     </div>
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FAF8F2] border border-[#C6A34A]/40 text-[#C6A34A]">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FBF6E6] border border-[#D4AF37]/40 text-[#9A7418]">
                       {isAr ? tr.badgeAr : tr.badgeEn}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#176B45] leading-snug">
+                  <h3 className="text-base font-bold text-[#0F274A] leading-snug">
                     {isAr ? tr.titleAr : tr.titleEn}
                   </h3>
 
-                  <p className="text-xs text-[#747C76] leading-relaxed">
+                  <p className="text-xs text-[#5B6B82] leading-relaxed">
                     {isAr ? tr.descAr : tr.descEn}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-[#176B45]">
-                  <span>{isSelected ? (isAr ? '✓ المسار محدد' : '✓ Selected') : (isAr ? 'استعراض مستويات المسار' : 'View Levels')}</span>
+                <div className="pt-3 border-t border-[#E6EEF7] flex items-center justify-between text-xs font-bold text-[#0F274A]">
+                  <span>
+                    {isSelected
+                      ? isAr
+                        ? '✓ المسار محدد'
+                        : '✓ Selected'
+                      : isAr
+                      ? 'استعراض مستويات المسار'
+                      : 'View Levels'}
+                  </span>
                   <span>←</span>
                 </div>
               </div>
@@ -313,101 +382,98 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
         </div>
 
         {/* Filter Indicator */}
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#dbe6df] shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#D3DFEE] shadow-2xs">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#252B27]">
+            <span className="text-xs font-bold text-[#162235]">
               {isAr ? 'عرض المستويات:' : 'Showing Levels:'}
             </span>
-            <span className="text-xs font-semibold text-[#747C76]">
+            <span className="text-xs font-semibold text-[#5B6B82]">
               {activeTrackTab === 'all'
-                ? (isAr ? 'كافة المستويات الـ 11' : 'All 11 Levels')
-                : (isAr ? `مستويات المسار المحدد (${filteredSteps.length})` : `Filtered Track Levels (${filteredSteps.length})`)}
+                ? isAr
+                  ? 'كافة المستويات الـ 11'
+                  : 'All 11 Levels'
+                : isAr
+                ? `مستويات المسار المحدد (${filteredSteps.length})`
+                : `Filtered Track Levels (${filteredSteps.length})`}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setActiveTrackTab('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                activeTrackTab === 'all' ? 'bg-[#176B45] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              {isAr ? 'عرض الكل (11)' : 'Show All (11)'}
-            </button>
-            <button
-              onClick={() => setActiveTrackTab('frontend')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                activeTrackTab === 'frontend' ? 'bg-[#176B45] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              Frontend
-            </button>
-            <button
-              onClick={() => setActiveTrackTab('backend')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                activeTrackTab === 'backend' ? 'bg-[#176B45] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              Backend
-            </button>
-            <button
-              onClick={() => setActiveTrackTab('fullstack')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
-                activeTrackTab === 'fullstack' ? 'bg-[#176B45] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              Full-Stack
-            </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            {(['all', 'frontend', 'backend', 'fullstack'] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTrackTab(tab)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  activeTrackTab === tab
+                    ? 'bg-gradient-to-r from-[#0B1F3E] to-[#1A3F73] text-white'
+                    : 'bg-[#EAF0F8] text-[#0F274A] hover:bg-[#D3DFEE]'
+                }`}
+              >
+                {tab === 'all' && (isAr ? 'عرض الكل (11)' : 'Show All (11)')}
+                {tab === 'frontend' && 'Frontend'}
+                {tab === 'backend' && 'Backend'}
+                {tab === 'fullstack' && 'Full-Stack'}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Timeline Path 11 Steps */}
-        <div className="space-y-6 relative before:absolute before:inset-0 rtl:before:right-6 rtl:md:before:right-8 ltr:before:left-6 ltr:md:before:left-8 before:w-0.5 before:bg-[#176B45]/20">
+        {/* Timeline Path 11 Steps with Animated GSAP Progress Line */}
+        <div className="timeline-container space-y-6 relative before:absolute before:inset-0 rtl:before:right-6 rtl:md:before:right-8 ltr:before:left-6 ltr:md:before:left-8 before:w-0.5 before:bg-[#D3DFEE]">
+          <div
+            aria-hidden="true"
+            className="timeline-progress-line absolute top-0 bottom-0 rtl:right-6 rtl:md:right-8 ltr:left-6 ltr:md:left-8 w-0.5 bg-gradient-to-b from-[#D4AF37] via-[#0F274A] to-[#D4AF37] pointer-events-none"
+          />
+
           {filteredSteps.map((st) => (
-            <div key={st.step} className="relative flex items-start gap-5 rtl:pr-2 rtl:md:pr-4 ltr:pl-2 ltr:md:pl-4 group">
-              
+            <div
+              key={st.step}
+              className="timeline-step-item relative flex items-start gap-5 rtl:pr-2 rtl:md:pr-4 ltr:pl-2 ltr:md:pl-4 group"
+            >
               {/* Step Number Circle */}
-              <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-[#176B45] text-white flex items-center justify-center font-black text-sm md:text-base shrink-0 z-10 shadow-md shadow-[#176B45]/20 group-hover:scale-110 transition-transform">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-[#0B1F3E] to-[#1D4680] border-2 border-[#D4AF37] text-[#E5C158] flex items-center justify-center font-black text-sm md:text-base shrink-0 z-10 shadow-md shadow-[#0F274A]/25 group-hover:scale-110 transition-transform">
                 {st.step}
               </div>
 
               {/* Step Card */}
-              <div className="flex-1 bg-white p-6 sm:p-7 rounded-3xl border border-[#dbe6df] shadow-xs hover:shadow-lg transition-all space-y-4 text-start">
+              <div className="flex-1 bg-white p-6 sm:p-7 rounded-3xl border border-[#D3DFEE] shadow-xs hover:shadow-lg transition-all space-y-4 text-start">
                 <div className="flex flex-wrap justify-between items-center gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-[#C6A34A] bg-[#FAF8F2] px-2.5 py-0.5 rounded-full border border-[#C6A34A]/30">
+                    <span className="text-xs font-bold text-[#9A7418] bg-[#FBF6E6] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/40">
                       {isAr ? st.levelAr : st.levelEn}
                     </span>
-                    <span className="text-[11px] font-semibold text-[#176B45] bg-[#E8F2EC] px-2.5 py-0.5 rounded-full uppercase">
+                    <span className="text-[11px] font-semibold text-[#0F274A] bg-[#EAF0F8] px-2.5 py-0.5 rounded-full uppercase">
                       {st.track}
                     </span>
                   </div>
 
-                  <span className="text-xs text-[#747C76] font-mono">
+                  <span className="text-xs text-[#5B6B82] font-mono">
                     {isAr ? `المدة المقدرة: ${st.durationAr}` : `Duration: ${st.durationEn}`}
                   </span>
                 </div>
 
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-[#176B45]">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F274A]">
                     {isAr ? st.titleAr : st.titleEn}
                   </h3>
-                  <div className="text-[11px] text-[#747C76] font-mono mt-0.5" dir="ltr">
+                  <div className="text-[11px] text-[#5B6B82] font-mono mt-0.5" dir="ltr">
                     {isAr ? st.titleEn : st.titleAr}
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#747C76] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5B6B82] leading-relaxed">
                   {isAr ? st.descriptionAr : st.descriptionEn}
                 </p>
 
                 {/* Practical Project Highlight */}
-                <div className="p-3.5 bg-[#FAF8F2] rounded-2xl border border-[#C6A34A]/30 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#176B45]">
-                    <Sparkles className="w-4 h-4 text-[#C6A34A]" />
-                    <span>{isAr ? 'المشروع العملي التطبيقي للمستوى:' : 'Level Practical Project:'}</span>
+                <div className="p-3.5 bg-[#F5F8FC] rounded-2xl border border-[#D4AF37]/40 space-y-1">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#0F274A]">
+                    <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+                    <span>
+                      {isAr ? 'المشروع العملي التطبيقي للمستوى:' : 'Level Practical Project:'}
+                    </span>
                   </div>
-                  <p className="text-xs text-[#252B27] font-semibold leading-relaxed">
+                  <p className="text-xs text-[#162235] font-semibold leading-relaxed">
                     {isAr ? st.projectAr : st.projectEn}
                   </p>
                 </div>
@@ -415,25 +481,23 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({
                 <div className="pt-2 flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => onSelectCourse(st.courseId)}
-                    className="px-4 py-2.5 rounded-xl bg-[#176B45] hover:bg-[#0f482e] text-white text-xs font-bold transition-colors cursor-pointer shadow-sm flex items-center gap-1.5"
+                    className="px-4 py-2.5 rounded-xl btn-gold text-xs flex items-center gap-1.5 cursor-pointer"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>{isAr ? 'استعراض وحدات المنهج' : 'View Syllabus & Lessons'}</span>
                   </button>
                   <button
                     onClick={() => setCurrentView('workspace')}
-                    className="px-4 py-2.5 rounded-xl border border-gray-200 hover:bg-[#FAF8F2] text-xs font-bold text-[#252B27] cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2.5 rounded-xl border border-[#0F274A]/30 hover:bg-[#EAF0F8] text-xs font-bold text-[#0F274A] cursor-pointer flex items-center gap-1.5 transition-colors"
                   >
-                    <Play className="w-3.5 h-3.5 text-[#176B45]" />
+                    <Play className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>{isAr ? 'تطبيق في المحرر التفاعلي' : 'Practice in Code IDE'}</span>
                   </button>
                 </div>
               </div>
-
             </div>
           ))}
         </div>
-
       </div>
     </div>
   );
