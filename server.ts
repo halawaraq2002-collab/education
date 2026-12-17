@@ -11,7 +11,10 @@ const __dirname = path.dirname(__filename);
 
 async function startServer() {
   const app = express();
-  const PORT = Number(process.env.PORT) || 3000;
+  const PORT =
+    process.env.NODE_ENV === 'production' && !process.env.NGINX_PORT
+      ? Number(process.env.PORT) || 3000
+      : Number(process.env.DEFAULT_APP_PORT) || 3000;
 
   app.use(express.json());
 

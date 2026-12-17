@@ -80,7 +80,7 @@ export const CourseSlider3D: React.FC<CourseSlider3DProps> = ({
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
       aria-roledescription="carousel"
-      aria-label={isAr ? 'سلايدر المقررات الدراسية ثلاثي الأبعاد' : '3D Featured Courses Slider'}
+      aria-label={isAr ? 'سلايدر الدروس ثلاثي الأبعاد' : '3D Featured Courses Slider'}
     >
       {/* 3D Perspective Stage — Transparent Background */}
       <div className="slider-3d-stage relative w-full h-[460px] sm:h-[480px] flex items-center justify-center overflow-visible bg-transparent">

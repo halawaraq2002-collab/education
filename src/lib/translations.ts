@@ -42,7 +42,7 @@ export const translations = {
 
     // Featured Courses Section
     curriculumTag: 'المناهج التعليمية المعتمدة',
-    featuredCoursesTitle: 'المقررات الدراسية التخصصية',
+    featuredCoursesTitle: 'الدروس التخصصية',
     featuredCoursesSub: 'خطة دراسية متكاملة تبدأ من أسس الويب وتتدرج بك خطوة بخطوة حتى بناء تطبيقات الويب المتكاملة.',
     viewAllCoursesBtn: 'عرض جميع المسارات والمقررات',
     lessonsCountSuffix: 'دروس تفاعلية',
@@ -191,7 +191,7 @@ export const translations = {
     successfullyApplied: 'تم تطبيقها بنجاح',
     pointsAndBadgesCard: 'النقاط والأوسمة',
     honoraryBadgesCount: 'أوسمة فخرية',
-    currentCoursesHeading: 'المقررات الدراسية الحالية',
+    currentCoursesHeading: 'الدروس الحالية',
     browseAllCoursesLink: 'تصفح كافة المقررات',
     noEnrolledCoursesYet: 'لم تقم بالتسجيل في أي مقرر بعد. تصفح المقررات وابدأ التعلم الآن.',
     lessonsCompletedRatio: (completed: number, total: number) => `${completed} من ${total} دروس مكتملة`,
